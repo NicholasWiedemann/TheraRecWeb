@@ -379,7 +379,7 @@
        ========================================================================== */
     .hero-stage {
       position: relative;
-      min-height: 108vh;
+      min-height: 116vh;
       padding: 110px 24px 120px;
       display: flex;
       flex-direction: column;
@@ -392,8 +392,8 @@
 
     .orbit-wrapper {
       position: relative;
-      width: min(980px, 100%);
-      min-height: 660px;
+      width: min(1160px, 100%);
+      min-height: 780px;
       display: grid;
       place-items: center;
     }
@@ -420,7 +420,7 @@
     .hero-center {
       position: relative;
       z-index: 5;
-      max-width: 530px;
+      max-width: 590px;
       padding: 24px;
     }
 
@@ -450,7 +450,7 @@
     .hero-center h1 {
       margin: 0 0 18px;
       font-family: var(--serif);
-      font-size: clamp(34px, 4.4vw, 54px);
+      font-size: clamp(36px, 4.8vw, 62px);
       font-weight: 300;
       line-height: 1.12;
       letter-spacing: -0.02em;
@@ -539,8 +539,8 @@
     }
 
     .orbit-shot {
-      width: 68px;
-      height: 116px;
+      width: 108px;
+      height: 188px;
       padding: 3px;
       background: #fff;
       border: 1px solid var(--line);
@@ -555,14 +555,14 @@
     }
 
     /* Zielkoordinaten auf dem Ring + Einflug-Startvektor (--fly-x, --fly-y) */
-    .pos-1 { top: 2%; left: 46%; --fly-x: 0px; --fly-y: 140px; transition-delay: 0.22s; }
-    .pos-2 { top: 10%; right: 16%; --fly-x: -140px; --fly-y: 110px; transition-delay: 0.30s; }
-    .pos-3 { top: 34%; right: 3%; --fly-x: -180px; --fly-y: 20px; transition-delay: 0.38s; }
-    .pos-4 { bottom: 24%; right: 6%; --fly-x: -160px; --fly-y: -80px; transition-delay: 0.46s; }
-    .pos-5 { bottom: 3%; right: 24%; --fly-x: -110px; --fly-y: -140px; transition-delay: 0.54s; }
-    .pos-6 { bottom: 2%; left: 36%; --fly-x: 50px; --fly-y: -150px; transition-delay: 0.62s; }
-    .pos-7 { bottom: 21%; left: 7%; --fly-x: 160px; --fly-y: -90px; transition-delay: 0.70s; }
-    .pos-8 { top: 23%; left: 6%; --fly-x: 165px; --fly-y: 75px; transition-delay: 0.78s; }
+    .pos-1 { top: 1%; left: 45%; --fly-x: 0px; --fly-y: 140px; transition-delay: 0.22s; }
+    .pos-2 { top: 9%; right: 13%; --fly-x: -140px; --fly-y: 110px; transition-delay: 0.30s; }
+    .pos-3 { top: 34%; right: 1%; --fly-x: -180px; --fly-y: 20px; transition-delay: 0.38s; }
+    .pos-4 { bottom: 23%; right: 3%; --fly-x: -160px; --fly-y: -80px; transition-delay: 0.46s; }
+    .pos-5 { bottom: 1%; right: 20%; --fly-x: -110px; --fly-y: -140px; transition-delay: 0.54s; }
+    .pos-6 { bottom: 1%; left: 34%; --fly-x: 50px; --fly-y: -150px; transition-delay: 0.62s; }
+    .pos-7 { bottom: 22%; left: 3%; --fly-x: 160px; --fly-y: -90px; transition-delay: 0.70s; }
+    .pos-8 { top: 22%; left: 2%; --fly-x: 165px; --fly-y: 75px; transition-delay: 0.78s; }
 
     .tile-pos-1 { top: 13%; left: 24%; --fly-x: 95px; --fly-y: 95px; transition-delay: 0.28s; }
     .tile-pos-2 { top: 47%; right: 13%; width: 18px; height: 26px; --fly-x: -110px; --fly-y: 0px; transition-delay: 0.44s; }
@@ -781,7 +781,7 @@
     }
 
     .shot-card {
-      flex: 0 0 270px;
+      flex: 0 0 350px;
       scroll-snap-align: start;
       margin: 0;
       position: relative;
@@ -1422,10 +1422,10 @@
       padding: 24px;
     }
     .lightbox.open { display: grid; }
-    .lightbox-inner { position: relative; max-width: 420px; width: 100%; text-align: center; }
+    .lightbox-inner { position: relative; max-width: min(680px, 92vw); width: 100%; text-align: center; }
     .lightbox-inner img {
       width: 100%;
-      max-height: 80vh;
+      max-height: 88vh;
       object-fit: contain;
       background: #fff;
       border: 1px solid rgba(255, 255, 255, 0.2);
@@ -1481,9 +1481,662 @@
       .editorial-sheet { padding: 24px; }
       .bottom-dock { width: calc(100% - 32px); justify-content: space-between; }
     }
+
+
+    /* ======================================================================
+       CINEMATIC SCROLL PASS – scroll-linked routes, depth and larger media
+       ====================================================================== */
+    main, footer {
+      position: relative;
+      z-index: 3;
+    }
+
+    .page-progress {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 95;
+      height: 3px;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .page-progress span {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: var(--lime);
+      box-shadow: 0 0 14px rgba(216, 229, 82, 0.65);
+      transform: scaleX(0);
+      transform-origin: left center;
+      will-change: transform;
+    }
+
+    .scroll-flight-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0.88;
+    }
+    .flight-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .flight-track,
+    .flight-trace {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vector-effect: non-scaling-stroke;
+    }
+    .flight-track {
+      stroke: rgba(92, 117, 102, 0.23);
+      stroke-width: 1;
+      stroke-dasharray: 2 7;
+      opacity: 0.7;
+    }
+    .flight-trace {
+      stroke-width: 1.25;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      opacity: 0.68;
+      filter: drop-shadow(0 0 4px rgba(92, 117, 102, 0.18));
+      transition: opacity 0.2s ease;
+    }
+    .route-sage { stroke: var(--tile-sage); }
+    .route-lime { stroke: #b6c52d; }
+    .route-ochre { stroke: var(--tile-ochre); }
+
+    .flight-token {
+      position: absolute;
+      left: 0;
+      top: 0;
+      opacity: 0;
+      will-change: left, top, transform, opacity;
+      filter: drop-shadow(0 10px 18px rgba(27, 29, 27, 0.15));
+    }
+    .flight-note {
+      width: 58px;
+      height: 43px;
+      border: 1px solid rgba(27, 29, 27, 0.18);
+      border-radius: 10px;
+      background: rgba(250, 247, 240, 0.92);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 26px rgba(27, 29, 27, 0.12);
+    }
+    .note-dot {
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--lime);
+      border: 1px solid rgba(27, 29, 27, 0.3);
+    }
+    .note-line {
+      position: absolute;
+      left: 22px;
+      height: 2px;
+      border-radius: 2px;
+      background: rgba(27, 29, 27, 0.3);
+    }
+    .note-line-one { top: 12px; width: 25px; }
+    .note-line-two { top: 21px; left: 9px; width: 36px; opacity: 0.62; }
+
+    .flight-spark {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+    }
+    .flight-spark span {
+      display: block;
+      width: 24px;
+      height: 24px;
+      background: var(--lime);
+      border: 1px solid rgba(27, 29, 27, 0.36);
+      clip-path: polygon(50% 0%, 62% 35%, 100% 50%, 62% 64%, 50% 100%, 37% 64%, 0% 50%, 37% 35%);
+    }
+    .flight-orbit {
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(79, 102, 114, 0.72);
+      border-radius: 50%;
+      background: rgba(250, 247, 240, 0.58);
+      backdrop-filter: blur(4px);
+      display: grid;
+      place-items: center;
+    }
+    .flight-orbit span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--tile-slate);
+      box-shadow: 0 0 0 5px rgba(79, 102, 114, 0.12);
+    }
+
+    /* Die vorhandenen Karten bekommen mehr Tiefe und echte Scroll-Parallax. */
+    .hero-stage {
+      min-height: 116vh;
+    }
+    .orbit-wrapper {
+      width: min(1160px, 100%);
+      min-height: 780px;
+    }
+    .hero-center { max-width: 590px; }
+    .hero-center h1 { font-size: clamp(36px, 4.8vw, 62px); }
+    .orbit-shot {
+      width: 108px;
+      height: 188px;
+      border-radius: 7px;
+      padding: 4px;
+      box-shadow: 0 16px 38px rgba(27, 29, 27, 0.14);
+      transition: box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .orbit-shot img { border-radius: 3px; }
+    .orbit-shot:hover { box-shadow: 0 24px 48px rgba(27, 29, 27, 0.22); }
+
+    .screenshot-strip {
+      gap: 34px;
+      padding: 20px 8px 42px;
+      scroll-padding-inline: 8px;
+    }
+    .shot-card {
+      flex-basis: 350px;
+      filter: blur(7px);
+      transition: opacity 0.9s var(--ease-editorial), transform 1s var(--ease-editorial), filter 0.9s var(--ease-editorial);
+    }
+    .shot-card.is-in { filter: blur(0); }
+    .shot-frame {
+      transform: translate3d(0, var(--parallax-y, 0px), 0);
+      transform-origin: 50% 50%;
+      will-change: transform;
+      border-radius: 3px;
+      padding: 14px;
+      box-shadow: 0 18px 42px rgba(27, 29, 27, 0.075);
+    }
+    .shot-card:nth-child(3n + 1) .shot-frame { rotate: -1deg; }
+    .shot-card:nth-child(3n + 2) .shot-frame { rotate: 0.8deg; }
+    .shot-card:nth-child(3n) .shot-frame { rotate: -0.45deg; }
+    .shot-card:hover .shot-frame {
+      transform: translate3d(0, calc(var(--parallax-y, 0px) - 7px), 0);
+      box-shadow: 0 24px 52px rgba(27, 29, 27, 0.13);
+    }
+    .shot-frame img { border-radius: 1px; }
+
+    .radial-card {
+      opacity: 0;
+      transform: translate3d(0, 48px, 0) scale(0.96);
+      filter: blur(5px);
+      transition: opacity 0.9s var(--ease-editorial), transform 1s var(--ease-editorial), filter 0.9s ease;
+    }
+    .radial-card.is-in {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      filter: blur(0);
+    }
+    .radial-card:nth-child(2) { transition-delay: 0.12s; }
+    .radial-card:nth-child(3) { transition-delay: 0.24s; }
+
+    .editorial-row,
+    .privacy-card,
+    .roadmap-card {
+      transition: border-color 0.45s ease, background-color 0.45s ease, transform 0.65s var(--ease-editorial), box-shadow 0.45s ease;
+    }
+    .editorial-row:hover {
+      transform: translateX(8px);
+      border-color: rgba(27, 29, 27, 0.38);
+    }
+    .privacy-card:hover,
+    .roadmap-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 20px 42px rgba(27, 29, 27, 0.08);
+    }
+    .creator-photo-frame { transition: transform 0.9s var(--ease-editorial), box-shadow 0.6s ease; }
+    .creator-photo-frame:hover { transform: rotate(-2deg) translateY(-5px); box-shadow: 0 22px 48px rgba(27, 29, 27, 0.1); }
+
+    @media (max-width: 1100px) {
+      .shot-card { flex-basis: 325px; }
+      .screenshot-strip { gap: 26px; }
+    }
+    @media (max-width: 980px) {
+      .hero-stage { min-height: auto; padding-top: 130px; }
+      .orbit-wrapper { min-height: auto; }
+      .shot-card { flex-basis: 315px; }
+      .scroll-flight-layer { opacity: 0.62; }
+    }
+    @media (max-width: 680px) {
+      .shot-card { flex-basis: 285px; }
+      .shot-frame { padding: 10px; }
+      .screenshot-strip { gap: 18px; padding-bottom: 32px; }
+      .flight-note { width: 44px; height: 34px; }
+      .note-dot { top: 7px; left: 7px; width: 6px; height: 6px; }
+      .note-line-one { top: 9px; left: 18px; width: 18px; }
+      .note-line-two { top: 18px; left: 7px; width: 29px; }
+      .flight-spark { transform-origin: center; }
+      .flight-orbit { width: 28px; height: 28px; }
+      .flight-orbit span { width: 7px; height: 7px; }
+      .scroll-flight-layer { opacity: 0.48; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-flight-layer, .page-progress { display: none !important; }
+      .shot-card, .shot-frame, .radial-card, .privacy-card, .roadmap-card,
+      .editorial-row, .creator-photo-frame {
+        transition: none !important;
+        transform: none !important;
+        filter: none !important;
+      }
+    }
+
+
+
+    /* ======================================================================
+       DIRECTED SCROLL FILM — ganze Szenen statt einzelner Fade-ins
+       ====================================================================== */
+    :root {
+      --film-ink: rgba(27, 29, 27, 0.1);
+      --film-lime: rgba(216, 229, 82, 0.7);
+      --film-ease: cubic-bezier(0.18, 0.72, 0.18, 1);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: -15%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.68;
+      background:
+        radial-gradient(ellipse at var(--film-glow-x, 48%) var(--film-glow-y, 45%), rgba(216,229,82,0.11), transparent 34%),
+        radial-gradient(ellipse at calc(100% - var(--film-glow-x, 48%)) calc(100% - var(--film-glow-y, 45%)), rgba(92,117,102,0.10), transparent 38%);
+      transform: translate3d(var(--film-bg-x, 0px), var(--film-bg-y, 0px), 0) scale(1.05);
+      transition: opacity .4s ease;
+    }
+
+    .cinema-world {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      pointer-events: none;
+      isolation: isolate;
+      opacity: .94;
+      perspective: 1400px;
+      contain: layout paint style;
+      --film-rotation: 0deg;
+      --film-portal-scale: 1;
+    }
+    .cinema-atmosphere {
+      position: absolute;
+      inset: -20%;
+      background:
+        radial-gradient(ellipse at 50% 50%, rgba(243,239,230,0) 26%, rgba(27,29,27,.07) 100%),
+        linear-gradient(115deg, transparent 26%, rgba(92,117,102,.045) 48%, transparent 67%);
+      transform: rotate(var(--film-rotation)) scale(1.1);
+      opacity: .7;
+    }
+    .cinema-grid {
+      position: absolute;
+      inset: -30%;
+      opacity: .15;
+      background-image: linear-gradient(rgba(27,29,27,.10) 1px, transparent 1px), linear-gradient(90deg, rgba(27,29,27,.10) 1px, transparent 1px);
+      background-size: 90px 90px;
+      mask-image: radial-gradient(ellipse at center, #000 0%, transparent 65%);
+      transform: perspective(700px) rotateX(68deg) translate3d(0,var(--grid-y,0px),0) scale(1.5);
+      transform-origin: center 70%;
+    }
+    .cinema-portal {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(72vw, 900px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(92,117,102,.13);
+      border-radius: 50%;
+      transform: translate(-50%,-50%) rotate(var(--film-rotation)) scale(var(--film-portal-scale));
+      opacity: var(--portal-opacity,.3);
+      box-shadow: 0 0 0 28px rgba(92,117,102,.018), 0 0 0 80px rgba(92,117,102,.014), inset 0 0 90px rgba(92,117,102,.035);
+    }
+    .cinema-portal::before,
+    .cinema-portal::after,
+    .cinema-portal span {
+      content: "";
+      position: absolute;
+      inset: 12%;
+      border: 1px solid rgba(27,29,27,.09);
+      border-radius: 50%;
+    }
+    .cinema-portal::after { inset: 25%; border-style: dashed; border-color: rgba(200,147,66,.2); }
+    .cinema-portal span { inset: 42%; border-color: rgba(216,229,82,.48); box-shadow: 0 0 35px rgba(216,229,82,.14); }
+
+    .cinema-route-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .cinema-route-track,
+    .cinema-route-line { fill:none; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
+    .cinema-route-track { stroke: rgba(92,117,102,.13); stroke-width: 1.1; stroke-dasharray: 2 9; }
+    .route-track-two { stroke: rgba(200,147,66,.13); }
+    .route-track-three { stroke: rgba(79,102,114,.12); }
+    .cinema-route-line { stroke: rgba(92,117,102,.36); stroke-width: 1.4; stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 5px rgba(92,117,102,.2)); }
+    .route-line-two { stroke: rgba(200,147,66,.34); stroke-width: 1.15; }
+    .route-line-three { stroke: rgba(79,102,114,.31); stroke-width: 1.15; }
+    .cinema-route-bead {
+      position: absolute;
+      left: 50%; top: 50%;
+      width: 11px; height: 11px;
+      margin: -5.5px 0 0 -5.5px;
+      border: 1px solid rgba(27,29,27,.45);
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 0 7px rgba(216,229,82,.16), 0 0 28px rgba(216,229,82,.38);
+      opacity: 0;
+      will-change: left,top;
+    }
+
+    .cinema-film-frame {
+      --film-x: 50vw;
+      --film-y: 50vh;
+      --film-z: 0px;
+      --film-rx: 0deg;
+      --film-ry: 0deg;
+      --film-rz: 0deg;
+      --film-scale: .7;
+      --film-alpha: 0;
+      position: absolute;
+      left: 0; top: 0;
+      width: clamp(150px, 21vw, 310px);
+      padding: 8px;
+      border: 1px solid rgba(27,29,27,.18);
+      border-radius: 20px;
+      background: rgba(250,247,240,.78);
+      box-shadow: 0 26px 90px rgba(27,29,27,.16), 0 2px 8px rgba(27,29,27,.08);
+      opacity: var(--film-alpha);
+      transform: translate3d(var(--film-x),var(--film-y),var(--film-z)) translate(-50%,-50%) rotateX(var(--film-rx)) rotateY(var(--film-ry)) rotateZ(var(--film-rz)) scale(var(--film-scale));
+      transform-origin: center;
+      filter: saturate(.88) contrast(1.02);
+      will-change: transform,opacity;
+      backface-visibility: hidden;
+      mix-blend-mode: multiply;
+    }
+    .film-frame-glass {
+      overflow: hidden;
+      border-radius: 13px;
+      background: #e9e5db;
+      box-shadow: inset 0 0 0 1px rgba(27,29,27,.08);
+    }
+    .film-frame-glass img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 9 / 19;
+      object-fit: cover;
+      transform: scale(1.02);
+    }
+    .film-frame-label {
+      display: block;
+      padding: 8px 4px 2px;
+      font: 9px var(--mono);
+      letter-spacing: .1em;
+      color: rgba(27,29,27,.62);
+    }
+    .cinema-caption {
+      position: absolute;
+      left: clamp(18px,4vw,58px);
+      bottom: clamp(78px,11vh,116px);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: rgba(27,29,27,.34);
+      font: 9px var(--mono);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      transform: translate3d(var(--caption-x,0px),var(--caption-y,0px),0);
+      opacity: .72;
+    }
+    .cinema-caption span:last-child { color: rgba(92,117,102,.55); }
+
+    /* Kamera fährt durch ganze Inhaltsblöcke, nicht von Kachel zu Kachel. */
+    .cinema-camera-target {
+      --camera-x: 0px;
+      --camera-y: 0px;
+      --camera-scale: 1;
+      --camera-rx: 0deg;
+      --camera-ry: 0deg;
+      --camera-rz: 0deg;
+      --camera-blur: 0px;
+      transform: perspective(1700px) translate3d(var(--camera-x),var(--camera-y),0) rotateX(var(--camera-rx)) rotateY(var(--camera-ry)) rotateZ(var(--camera-rz)) scale(var(--camera-scale));
+      filter: blur(var(--camera-blur));
+      transform-origin: 50% 50%;
+      will-change: transform,filter;
+      backface-visibility: hidden;
+    }
+
+    /* HERO: eine lange, angehaltene Eröffnungsszene. */
+    .hero-stage {
+      display: block;
+      min-height: 178vh;
+      padding: 0 24px;
+      overflow: clip;
+      isolation: isolate;
+    }
+    .hero-stage .orbit-wrapper {
+      position: sticky;
+      top: 8vh;
+      width: min(1240px,100%);
+      height: 84vh;
+      min-height: 650px;
+      margin-inline: auto;
+      display: grid;
+      place-items: center;
+      transform: perspective(1500px) rotateX(var(--hero-camera-x,0deg)) scale(var(--hero-camera-scale,1));
+      transform-origin: 50% 48%;
+      will-change: transform;
+    }
+    .hero-stage::after {
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      opacity:var(--hero-halo-opacity,.5);
+      background:radial-gradient(ellipse at 50% 48%,rgba(216,229,82,.12),transparent 46%);
+      transform:scale(var(--hero-halo-scale,1));
+    }
+    .hero-center {
+      transform:translate3d(0,var(--hero-copy-y,0px),0) scale(var(--hero-copy-scale,1));
+      opacity:var(--hero-copy-opacity,1);
+      filter:blur(var(--hero-copy-blur,0px));
+      will-change:transform,opacity,filter;
+    }
+    .hero-stage .orbit-ring-svg { transform:rotate(var(--hero-ring-rotation,0deg)) scale(var(--hero-ring-scale,1)); }
+    .hero-stage .orbit-item.is-landed { transform:translate3d(var(--hero-item-x,0px),calc(var(--parallax-y,0px) + var(--hero-item-y,0px)),0) scale(var(--hero-item-scale,1)) rotate(var(--hero-item-rotate,0deg)); transition:opacity .7s ease, transform .08s linear; }
+    .hero-stage .orbit-shot { width:clamp(112px,13vw,176px); height:clamp(194px,25vw,304px); padding:5px; border-radius:10px; }
+    .hero-stage .orbit-shot img { border-radius:6px; }
+
+    /* Galerie: Bilder gleiten als zusammenhängender Filmstreifen durch den Viewport. */
+    .builds-section { min-height:170vh; overflow:hidden; }
+    .screenshot-strip {
+      transform:translate3d(var(--gallery-film-x,0px),var(--gallery-film-y,0px),0);
+      transform-origin:50% 50%;
+      will-change:transform;
+    }
+    .shot-card { transform-origin:50% 65%; }
+    .shot-frame img { transform:scale(var(--gallery-image-scale,1)); transition:transform .35s var(--ease-editorial); }
+
+    /* ABLAUF: dunkle Bühne wird zum eigenen, scrollgesteuerten Kapitel. */
+    .expand-stage-wrap { min-height:158vh; padding:0; display:block; }
+    .dark-flow-section {
+      position:sticky;
+      top:8vh;
+      height:84vh;
+      min-height:660px;
+      padding:clamp(42px,7vh,84px) 0;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      overflow:hidden;
+      transform:perspective(1600px) rotateX(var(--dark-camera-x,0deg)) scale(var(--dark-camera-scale,1));
+      transform-origin:50% 50%;
+    }
+    .dark-flow-section .container { width:min(var(--max),calc(100% - 64px)); }
+    .dark-flow-section .dark-header { transform:translate3d(0,var(--dark-header-y,0px),0); opacity:var(--dark-header-opacity,1); }
+    .dark-flow-section .radial-steps {
+      transform:perspective(1400px) rotateX(var(--steps-tilt,0deg)) translateY(var(--steps-y,0px));
+      transform-style:preserve-3d;
+      transform-origin:50% 40%;
+    }
+    .dark-flow-section .radial-card.is-in {
+      transform:translate3d(var(--step-x,0px),var(--step-y,0px),var(--step-z,0px)) rotateY(var(--step-ry,0deg)) scale(var(--step-scale,1));
+      transition:opacity .9s var(--ease-editorial), filter .9s ease, transform .08s linear;
+    }
+    .dark-flow-section::before {
+      content:"";
+      position:absolute;
+      inset:-30% -10%;
+      pointer-events:none;
+      opacity:var(--dark-light-opacity,.22);
+      background:radial-gradient(ellipse at var(--dark-light-x,50%) 45%,rgba(216,229,82,.17),transparent 38%);
+      transform:translate3d(0,var(--dark-light-y,0px),0);
+    }
+
+    /* BEISPIEL: eine große Papierfläche, die beim Scrollen in Perspektive kippt. */
+    .example-stage { min-height:158vh; padding:0; }
+    .example-stage > .container {
+      position:sticky;
+      top:9vh;
+      min-height:82vh;
+      padding-block:5vh;
+    }
+    .example-stage .example-intro {
+      transform:translate3d(var(--example-intro-x,0px),var(--example-intro-y,0px),0) scale(var(--example-intro-scale,1));
+      opacity:var(--example-intro-opacity,1);
+      filter:blur(var(--example-intro-blur,0px));
+      will-change:transform,opacity,filter;
+    }
+    .example-stage .editorial-sheet.is-in {
+      transform:perspective(1500px) translate3d(var(--sheet-x,0px),var(--sheet-y,0px),0) rotateY(var(--sheet-rotate,0deg)) rotateX(var(--sheet-tilt,0deg)) scale(var(--sheet-scale,1));
+      transform-origin:20% 50%;
+      will-change:transform;
+      transition:opacity .9s ease, transform .08s linear;
+    }
+
+    /* Datenschutz-Schema wird wie eine Kamerafahrt angefahren. */
+    .privacy-editorial .schema-box.is-in {
+      transform:perspective(1500px) translate3d(var(--schema-x,0px),var(--schema-y,0px),0) rotateY(var(--schema-rotate,0deg)) scale(var(--schema-scale,1));
+      transform-origin:50% 50%;
+      will-change:transform;
+      transition:opacity .9s ease, transform .08s linear;
+    }
+    .schema-box .schema-connector path { transition-duration:1.9s; }
+
+    @media (max-width: 1100px) {
+      .cinema-film-frame { width:clamp(145px,24vw,250px); }
+      .cinema-portal { width:84vw; }
+    }
+    @media (max-width: 980px) {
+      .cinema-world { opacity:.58; }
+      .cinema-film-frame { width:clamp(120px,24vw,205px); }
+      .hero-stage { min-height:125vh; padding:110px 20px 70px; overflow:hidden; }
+      .hero-stage .orbit-wrapper { position:relative; top:auto; height:auto; min-height:72vh; }
+      .dark-flow-section { position:relative; top:auto; height:auto; min-height:0; display:block; transform:none; }
+      .expand-stage-wrap { min-height:0; padding:40px 0; }
+      .example-stage { min-height:0; padding:100px 0; }
+      .example-stage > .container { position:relative; top:auto; min-height:0; padding-block:0; }
+      .builds-section { min-height:0; }
+    }
+    @media (max-width: 680px) {
+      .cinema-world { opacity:.35; }
+      .cinema-film-frame { width:clamp(104px,31vw,150px); padding:5px; border-radius:13px; }
+      .film-frame-glass { border-radius:9px; }
+      .film-frame-glass img { border-radius:8px; }
+      .film-frame-label { font-size:7px; padding-top:5px; }
+      .cinema-grid { background-size:56px 56px; }
+      .cinema-caption { bottom:90px; font-size:7px; gap:9px; }
+      .cinema-portal { width:110vw; }
+      .hero-stage { min-height:0; padding:120px 16px 70px; }
+      .hero-stage .orbit-wrapper { min-height:0; height:auto; }
+      .hero-stage .hero-center { padding:18px 8px; }
+      .hero-stage .orbit-shot { width:68px; height:118px; }
+      .dark-flow-section .container { width:min(100% - 32px,var(--max)); }
+      .cinema-camera-target { transform:none !important; filter:none !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cinema-world, body::after { display:none !important; }
+      .cinema-camera-target,
+      .hero-stage .orbit-wrapper,
+      .hero-center,
+      .hero-stage .orbit-item.is-landed,
+      .screenshot-strip,
+      .dark-flow-section,
+      .dark-flow-section .radial-steps,
+      .dark-flow-section .radial-card.is-in,
+      .example-stage .example-intro,
+      .example-stage .editorial-sheet.is-in,
+      .privacy-editorial .schema-box.is-in {
+        transform:none !important;
+        filter:none !important;
+        opacity:1 !important;
+        transition:none !important;
+      }
+      .hero-stage { min-height:auto !important; padding:110px 24px 70px !important; }
+      .hero-stage .orbit-wrapper { position:relative !important; top:auto !important; height:auto !important; min-height:0 !important; }
+      .expand-stage-wrap,.example-stage { min-height:0 !important; padding:60px 0 !important; }
+      .dark-flow-section,.example-stage > .container { position:relative !important; top:auto !important; height:auto !important; }
+    }
+
   </style>
 </head>
 <body>
+
+  <!-- Scroll-gekoppelte Flugbahnen: dezente Routen und schwebende TheraRec-Elemente -->
+  <div class="page-progress" aria-hidden="true"><span id="page-progress-fill"></span></div>
+  <div class="cinema-world" id="cinema-world" aria-hidden="true">
+    <div class="cinema-atmosphere"></div>
+    <div class="cinema-grid"></div>
+    <div class="cinema-portal" id="cinema-portal"><span></span></div>
+    <svg class="cinema-route-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+      <path class="cinema-route-track" d="M -120 770 C 100 160 300 930 500 520 S 850 90 1120 260" />
+      <path class="cinema-route-line" id="cinema-route-one" pathLength="1" d="M -120 770 C 100 160 300 930 500 520 S 850 90 1120 260" />
+      <path class="cinema-route-track route-track-two" d="M 1120 820 C 900 610 920 220 650 280 S 180 900 -120 210" />
+      <path class="cinema-route-line route-line-two" id="cinema-route-two" pathLength="1" d="M 1120 820 C 900 610 920 220 650 280 S 180 900 -120 210" />
+      <path class="cinema-route-track route-track-three" d="M 500 -120 C 170 100 820 360 520 520 S 210 900 510 1120" />
+      <path class="cinema-route-line route-line-three" id="cinema-route-three" pathLength="1" d="M 500 -120 C 170 100 820 360 520 520 S 210 900 510 1120" />
+    </svg>
+    <div class="cinema-route-bead" id="cinema-route-bead"></div>
+    <div class="cinema-film-frame film-frame-one" data-film-frame="one">
+      <div class="film-frame-glass"><img src="Screenshot_20261128_191043.jpg" alt=""></div>
+      <span class="film-frame-label">01 / ORIENTIERUNG</span>
+    </div>
+    <div class="cinema-film-frame film-frame-two" data-film-frame="two">
+      <div class="film-frame-glass"><img src="Screenshot_20261128_191059.jpg" alt=""></div>
+      <span class="film-frame-label">02 / ÜBERBLICK</span>
+    </div>
+    <div class="cinema-film-frame film-frame-three" data-film-frame="three">
+      <div class="film-frame-glass"><img src="Screenshot_20261128_191114.jpg" alt=""></div>
+      <span class="film-frame-label">03 / GEDANKEN</span>
+    </div>
+    <div class="cinema-film-frame film-frame-four" data-film-frame="four">
+      <div class="film-frame-glass"><img src="Screenshot_20261128_191246.jpg" alt=""></div>
+      <span class="film-frame-label">04 / WEITERDENKEN</span>
+    </div>
+    <div class="cinema-caption"><span id="cinema-caption-kicker">THERAREC · EINBLICKE</span><span id="cinema-caption-count">01 — 09</span></div>
+  </div>
+  <div class="scroll-flight-layer" aria-hidden="true">
+    <svg class="flight-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <path class="flight-track" d="M -7 76 C 11 8 26 94 46 55 S 78 7 107 29" />
+      <path class="flight-trace route-sage" id="flight-route-a" data-delay="0" pathLength="1" d="M -7 76 C 11 8 26 94 46 55 S 78 7 107 29" />
+      <path class="flight-track" d="M 107 78 C 82 54 88 17 61 24 S 20 89 -8 19" />
+      <path class="flight-trace route-lime" id="flight-route-b" data-delay="0.10" pathLength="1" d="M 107 78 C 82 54 88 17 61 24 S 20 89 -8 19" />
+      <path class="flight-track" d="M 51 -8 C 19 14 84 34 52 52 S 19 87 49 108" />
+      <path class="flight-trace route-ochre" id="flight-route-c" data-delay="0.22" pathLength="1" d="M 51 -8 C 19 14 84 34 52 52 S 19 87 49 108" />
+    </svg>
+    <div class="flight-token flight-note" data-flight="flight-route-a">
+      <span class="note-dot"></span><span class="note-line note-line-one"></span><span class="note-line note-line-two"></span>
+    </div>
+    <div class="flight-token flight-spark" data-flight="flight-route-b"><span></span></div>
+    <div class="flight-token flight-orbit" data-flight="flight-route-c"><span></span></div>
+  </div>
 
   <!-- Schwebender Header -->
   <header class="top-bar">
@@ -1681,55 +2334,55 @@
 
         <div class="screenshot-strip" id="screenshot-strip">
           <figure class="shot-card" style="transition-delay: 0.04s;">
-            <div class="shot-frame">
+            <div class="shot-frame" data-parallax-speed="-0.26">
               <img src="Screenshot_20261128_191043.jpg" alt="TheraRec Hauptansicht" loading="lazy">
             </div>
             <figcaption class="shot-meta"><span>01 · Hauptansicht</span><span class="shot-pill">Dev-Build</span></figcaption>
           </figure>
           <figure class="shot-card" style="transition-delay: 0.11s;">
-            <div class="shot-frame">
+            <div class="shot-frame" data-parallax-speed="0.21">
               <img src="Screenshot_20261128_191048.jpg" alt="TheraRec Dev Build Ansicht 2" loading="lazy">
             </div>
             <figcaption class="shot-meta"><span>02 · Ansicht 02</span><span class="shot-pill">Dev-Build</span></figcaption>
           </figure>
           <figure class="shot-card" style="transition-delay: 0.18s;">
-            <div class="shot-frame">
+            <div class="shot-frame" data-parallax-speed="-0.18">
               <img src="Screenshot_20261128_191054.jpg" alt="TheraRec Dev Build Ansicht 3" loading="lazy">
             </div>
             <figcaption class="shot-meta"><span>03 · Ansicht 03</span><span class="shot-pill">Dev-Build</span></figcaption>
           </figure>
           <figure class="shot-card" style="transition-delay: 0.25s;">
-            <div class="shot-frame">
+            <div class="shot-frame" data-parallax-speed="0.25">
               <img src="Screenshot_20261128_191059.jpg" alt="TheraRec Dev Build Ansicht 4" loading="lazy">
             </div>
             <figcaption class="shot-meta"><span>04 · Ansicht 04</span><span class="shot-pill">Dev-Build</span></figcaption>
           </figure>
           <figure class="shot-card" style="transition-delay: 0.32s;">
-            <div class="shot-frame">
+            <div class="shot-frame" data-parallax-speed="-0.22">
               <img src="Screenshot_20261128_191107.jpg" alt="TheraRec Dev Build Ansicht 5" loading="lazy">
             </div>
             <figcaption class="shot-meta"><span>05 · Ansicht 05</span><span class="shot-pill">Dev-Build</span></figcaption>
           </figure>
           <figure class="shot-card" style="transition-delay: 0.39s;">
-            <div class="shot-frame">
+            <div class="shot-frame" data-parallax-speed="0.17">
               <img src="Screenshot_20261128_191114.jpg" alt="TheraRec Dev Build Ansicht 6" loading="lazy">
             </div>
             <figcaption class="shot-meta"><span>06 · Ansicht 06</span><span class="shot-pill">Dev-Build</span></figcaption>
           </figure>
           <figure class="shot-card" style="transition-delay: 0.46s;">
-            <div class="shot-frame">
+            <div class="shot-frame" data-parallax-speed="-0.24">
               <img src="Screenshot_20261128_191239.jpg" alt="TheraRec Dev Build Ansicht 7" loading="lazy">
             </div>
             <figcaption class="shot-meta"><span>07 · Ansicht 07</span><span class="shot-pill">Dev-Build</span></figcaption>
           </figure>
           <figure class="shot-card" style="transition-delay: 0.53s;">
-            <div class="shot-frame">
+            <div class="shot-frame" data-parallax-speed="0.20">
               <img src="Screenshot_20261128_191246.jpg" alt="TheraRec Dev Build Ansicht 8" loading="lazy">
             </div>
             <figcaption class="shot-meta"><span>08 · Ansicht 08</span><span class="shot-pill">Dev-Build</span></figcaption>
           </figure>
           <figure class="shot-card" style="transition-delay: 0.60s;">
-            <div class="shot-frame">
+            <div class="shot-frame" data-parallax-speed="-0.16">
               <img src="Screenshot_20261128_191252.jpg" alt="TheraRec Dev Build Ansicht 9" loading="lazy">
             </div>
             <figcaption class="shot-meta"><span>09 · Ansicht 09</span><span class="shot-pill">Dev-Build</span></figcaption>
@@ -2044,44 +2697,315 @@
 
     revealTargets.forEach(el => revealObserver.observe(el));
 
-    // 3. Multi-Layer Parallax & expandierende dunkle Bühne beim Scrollen (wie 00:04-00:06)
+    // 3. Scroll-Engine: Parallax, Seitenfortschritt und SVG-Flugbahnen.
     const parallaxEls = document.querySelectorAll('[data-parallax-speed]');
     const darkStage = document.querySelector('.dark-flow-section');
+    const progressFill = document.getElementById('page-progress-fill');
+    const flightPaths = document.querySelectorAll('.flight-trace');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cinemaWorld = document.getElementById('cinema-world');
+    const cinemaFrames = Array.from(document.querySelectorAll('[data-film-frame]'));
+    const cinemaRouteIds = [
+      { id: 'cinema-route-one', start: 0.00, end: 0.38 },
+      { id: 'cinema-route-two', start: 0.28, end: 0.73 },
+      { id: 'cinema-route-three', start: 0.62, end: 1.00 }
+    ];
+    const cinemaRouteBead = document.getElementById('cinema-route-bead');
+    const cinemaCaptionKicker = document.getElementById('cinema-caption-kicker');
+    const cinemaCaptionCount = document.getElementById('cinema-caption-count');
+    const heroSection = document.querySelector('.hero-stage');
+    const gallerySection = document.querySelector('.builds-section');
+    const galleryStrip = document.getElementById('screenshot-strip');
+    const darkWrap = document.querySelector('.expand-stage-wrap');
+    const exampleSection = document.querySelector('.example-stage');
+    const privacySection = document.querySelector('.privacy-editorial');
+
+    const filmKeyframes = {
+      one: [
+        [0.00, -18, 72, -24, .48, 0], [0.045, 12, 57, -15, .86, .34],
+        [.14, 86, 34, 18, .92, .30], [.22, 111, 18, 28, .62, 0]
+      ],
+      two: [
+        [.15, 118, 72, 22, .58, 0], [.25, 82, 57, 14, .88, .31],
+        [.40, 17, 47, -11, 1.0, .34], [.52, -18, 27, -25, .66, 0]
+      ],
+      three: [
+        [.46, -18, 80, -22, .55, 0], [.58, 17, 55, -12, .92, .32],
+        [.73, 84, 39, 14, .96, .31], [.82, 116, 22, 25, .62, 0]
+      ],
+      four: [
+        [.70, 116, 70, 24, .58, 0], [.81, 80, 52, 13, .90, .30],
+        [.94, 13, 43, -13, 1.0, .32], [1.00, -18, 28, -24, .68, 0]
+      ]
+    };
+
+    const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+    const smooth = value => {
+      const t = clamp(value, 0, 1);
+      return t * t * (3 - 2 * t);
+    };
+    const lerp = (a, b, t) => a + (b - a) * t;
+
+    const sampleFilm = (frames, progress) => {
+      if (progress <= frames[0][0]) return frames[0].slice(1);
+      for (let i = 1; i < frames.length; i++) {
+        if (progress <= frames[i][0]) {
+          const a = frames[i - 1], b = frames[i];
+          const t = smooth((progress - a[0]) / (b[0] - a[0]));
+          return a.slice(1).map((value, index) => lerp(value, b[index + 1], t));
+        }
+      }
+      return frames[frames.length - 1].slice(1);
+    };
+
+    const sectionProgress = (section, scrollY, vh) => {
+      if (!section) return 0;
+      const top = section.getBoundingClientRect().top + scrollY;
+      const span = Math.max(1, section.offsetHeight - vh);
+      return clamp((scrollY - top) / span, 0, 1);
+    };
+
+    const updateFilmWorld = (pageProgress, scrollY, vh) => {
+      if (reduceMotion || !cinemaWorld) return;
+      const drift = pageProgress * Math.PI * 2;
+      cinemaWorld.style.setProperty('--film-rotation', `${(pageProgress * 42 - 18).toFixed(2)}deg`);
+      cinemaWorld.style.setProperty('--film-portal-scale', (0.88 + Math.sin(drift * 1.2) * 0.055 + pageProgress * 0.12).toFixed(4));
+      cinemaWorld.style.setProperty('--portal-opacity', (0.18 + Math.sin(drift + 0.8) * 0.07).toFixed(3));
+      cinemaWorld.style.setProperty('--grid-y', `${(pageProgress - .5) * -150}px`);
+      document.body.style.setProperty('--film-glow-x', `${50 + Math.sin(drift * .8) * 24}%`);
+      document.body.style.setProperty('--film-glow-y', `${48 + Math.cos(drift * .7) * 19}%`);
+      document.body.style.setProperty('--film-bg-x', `${Math.sin(drift) * 18}px`);
+      document.body.style.setProperty('--film-bg-y', `${Math.cos(drift * .8) * 24}px`);
+
+      cinemaFrames.forEach(frame => {
+        const name = frame.dataset.filmFrame;
+        const values = sampleFilm(filmKeyframes[name], pageProgress);
+        const [x, y, rz, scale, alpha] = values;
+        const depth = name === 'two' || name === 'four' ? 110 : -80;
+        const tilt = Math.sin(pageProgress * Math.PI * 3 + name.length) * 8;
+        frame.style.setProperty('--film-x', `${(x / 100 * window.innerWidth).toFixed(1)}px`);
+        frame.style.setProperty('--film-y', `${(y / 100 * vh).toFixed(1)}px`);
+        frame.style.setProperty('--film-z', `${depth}px`);
+        frame.style.setProperty('--film-rx', `${tilt.toFixed(2)}deg`);
+        frame.style.setProperty('--film-ry', `${(Math.cos(pageProgress * Math.PI * 2 + name.length) * 9).toFixed(2)}deg`);
+        frame.style.setProperty('--film-rz', `${rz.toFixed(2)}deg`);
+        frame.style.setProperty('--film-scale', scale.toFixed(3));
+        frame.style.setProperty('--film-alpha', alpha.toFixed(3));
+      });
+
+      let activeRoute = cinemaRouteIds[0];
+      cinemaRouteIds.forEach(route => {
+        const path = document.getElementById(route.id);
+        const routeProgress = clamp((pageProgress - route.start) / (route.end - route.start), 0, 1);
+        if (path) path.style.strokeDashoffset = String(1 - routeProgress);
+        if (pageProgress >= route.start && pageProgress <= route.end) activeRoute = route;
+        if (route.id === activeRoute.id && path && cinemaRouteBead) {
+          const length = path.getTotalLength();
+          const point = path.getPointAtLength(length * routeProgress);
+          cinemaRouteBead.style.left = `${point.x / 10}vw`;
+          cinemaRouteBead.style.top = `${point.y / 10}vh`;
+          cinemaRouteBead.style.opacity = routeProgress > .015 && routeProgress < .99 ? '.9' : '0';
+        }
+      });
+
+      const captions = [
+        [0, .11, 'THERAREC · EIN GEDANKE', '01 — 09'],
+        [.11, .23, 'KAPITEL 02 · DIE IDEE', '02 — 09'],
+        [.23, .36, 'KAPITEL 03 · EINBLICKE', '03 — 09'],
+        [.36, .49, 'KAPITEL 04 · DER ABLAUF', '04 — 09'],
+        [.49, .60, 'KAPITEL 05 · SORTIEREN', '05 — 09'],
+        [.60, .73, 'KAPITEL 06 · VERTRAUEN', '06 — 09'],
+        [.73, .84, 'KAPITEL 07 · ENTWICKLUNG', '07 — 09'],
+        [.84, .92, 'KAPITEL 08 · DAHINTER', '08 — 09'],
+        [.92, 1.01, 'THERAREC · WEITERDENKEN', '09 — 09']
+      ];
+      const caption = captions.find(item => pageProgress >= item[0] && pageProgress < item[1]) || captions[captions.length - 1];
+      if (cinemaCaptionKicker) cinemaCaptionKicker.textContent = caption[2];
+      if (cinemaCaptionCount) cinemaCaptionCount.textContent = caption[3];
+      cinemaWorld.style.setProperty('--caption-x', `${Math.sin(drift * .65) * 14}px`);
+      cinemaWorld.style.setProperty('--caption-y', `${Math.cos(drift * .55) * 8}px`);
+    };
+
+    const updateDirectedScenes = (scrollY, vh) => {
+      if (reduceMotion) return;
+
+      // Whole-section camera movement: each chapter drifts through a shared 3D space.
+      const sceneSections = document.querySelectorAll('.editorial-section, .privacy-editorial, .roadmap-editorial, .creator-editorial, .faq-editorial, .closing-editorial');
+      sceneSections.forEach((section, index) => {
+        const target = section.querySelector(':scope > .container');
+        if (!target) return;
+        if (!target.classList.contains('cinema-camera-target')) target.classList.add('cinema-camera-target');
+        const rect = section.getBoundingClientRect();
+        const progress = clamp((vh * .82 - rect.top) / (rect.height + vh * .56), 0, 1);
+        const wave = Math.sin(progress * Math.PI * 2 + index * .64);
+        const depth = Math.sin(progress * Math.PI);
+        target.style.setProperty('--camera-x', `${(wave * 16).toFixed(2)}px`);
+        target.style.setProperty('--camera-y', `${((.5 - progress) * 48 + Math.cos(progress * Math.PI * 2 + index) * 8).toFixed(2)}px`);
+        target.style.setProperty('--camera-scale', (0.985 + depth * .022).toFixed(4));
+        target.style.setProperty('--camera-rx', `${(Math.cos(progress * Math.PI * 2 + index * .5) * 1.45).toFixed(2)}deg`);
+        target.style.setProperty('--camera-ry', `${(wave * 1.75).toFixed(2)}deg`);
+        target.style.setProperty('--camera-rz', `${(wave * .32).toFixed(2)}deg`);
+        target.style.setProperty('--camera-blur', `${(Math.abs(progress - .5) * .7).toFixed(2)}px`);
+      });
+
+      // Hero camera: the orbit and central message move as one opening shot.
+      if (heroSection) {
+        const p = sectionProgress(heroSection, scrollY, vh);
+        const smoothP = smooth(p);
+        heroSection.style.setProperty('--hero-progress', smoothP.toFixed(4));
+        heroSection.style.setProperty('--hero-camera-x', `${(Math.sin(smoothP * Math.PI) * -3.2).toFixed(2)}deg`);
+        heroSection.style.setProperty('--hero-camera-scale', (1 + smoothP * .075).toFixed(4));
+        heroSection.style.setProperty('--hero-halo-opacity', (0.34 + smoothP * .5).toFixed(3));
+        heroSection.style.setProperty('--hero-halo-scale', (1 + smoothP * .35).toFixed(3));
+        const orbit = heroSection.querySelector('.orbit-wrapper');
+        if (orbit) {
+          orbit.style.setProperty('--hero-ring-rotation', `${(smoothP * 38).toFixed(2)}deg`);
+          orbit.style.setProperty('--hero-ring-scale', (1 + smoothP * .24).toFixed(3));
+          orbit.style.setProperty('--hero-copy-y', `${(-smoothP * 116).toFixed(2)}px`);
+          orbit.style.setProperty('--hero-copy-scale', (1 - smoothP * .16).toFixed(4));
+          orbit.style.setProperty('--hero-copy-opacity', (1 - smoothP * .76).toFixed(3));
+          orbit.style.setProperty('--hero-copy-blur', `${(smoothP * 5).toFixed(2)}px`);
+          orbit.style.setProperty('--hero-item-x', `${(smoothP * 54).toFixed(2)}px`);
+          orbit.style.setProperty('--hero-item-y', `${(-smoothP * 36).toFixed(2)}px`);
+          orbit.style.setProperty('--hero-item-scale', (1 + smoothP * .12).toFixed(4));
+          orbit.style.setProperty('--hero-item-rotate', `${(smoothP * 8).toFixed(2)}deg`);
+        }
+      }
+
+      // The gallery is a continuous horizontal camera move, driven by vertical scroll.
+      if (gallerySection && galleryStrip) {
+        const p = smooth(sectionProgress(gallerySection, scrollY, vh));
+        galleryStrip.style.setProperty('--gallery-film-x', `${(-p * Math.min(720, window.innerWidth * .66)).toFixed(2)}px`);
+        galleryStrip.style.setProperty('--gallery-film-y', `${(Math.sin(p * Math.PI) * -12).toFixed(2)}px`);
+        galleryStrip.style.setProperty('--gallery-image-scale', (1 + Math.sin(p * Math.PI) * .045).toFixed(4));
+      }
+
+      // Dark workflow stage: the three steps fan out like one connected sequence.
+      if (darkWrap) {
+        const p = smooth(sectionProgress(darkWrap, scrollY, vh));
+        const dark = darkWrap.querySelector('.dark-flow-section');
+        if (dark) {
+          dark.style.setProperty('--dark-camera-x', `${(Math.sin(p * Math.PI) * -1.7).toFixed(2)}deg`);
+          dark.style.setProperty('--dark-camera-scale', (1 + Math.sin(p * Math.PI) * .022).toFixed(4));
+          dark.style.setProperty('--dark-header-y', `${(-p * 34).toFixed(2)}px`);
+          dark.style.setProperty('--dark-header-opacity', (1 - p * .18).toFixed(3));
+          dark.style.setProperty('--steps-tilt', `${(Math.sin(p * Math.PI) * -3.5).toFixed(2)}deg`);
+          dark.style.setProperty('--steps-y', `${(p * -26).toFixed(2)}px`);
+          dark.style.setProperty('--dark-light-opacity', (.18 + Math.sin(p * Math.PI) * .27).toFixed(3));
+          dark.style.setProperty('--dark-light-x', `${20 + p * 60}%`);
+          dark.style.setProperty('--dark-light-y', `${(p - .5) * 70}px`);
+          dark.querySelectorAll('.radial-card').forEach((card, index) => {
+            const spread = (index - 1) * p * 24;
+            card.style.setProperty('--step-x', `${spread.toFixed(2)}px`);
+            card.style.setProperty('--step-y', `${(Math.sin(p * Math.PI + index * .6) * -12).toFixed(2)}px`);
+            card.style.setProperty('--step-z', `${(Math.sin(p * Math.PI) * 48).toFixed(2)}px`);
+            card.style.setProperty('--step-ry', `${((index - 1) * p * 5).toFixed(2)}deg`);
+            card.style.setProperty('--step-scale', (1 + Math.sin(p * Math.PI) * .035).toFixed(4));
+          });
+        }
+      }
+
+      // Example sheet changes perspective as the camera moves from narration to content.
+      if (exampleSection) {
+        const p = smooth(sectionProgress(exampleSection, scrollY, vh));
+        const intro = exampleSection.querySelector('.example-intro');
+        const sheet = exampleSection.querySelector('.editorial-sheet');
+        if (intro) {
+          intro.style.setProperty('--example-intro-x', `${(-p * 34).toFixed(2)}px`);
+          intro.style.setProperty('--example-intro-y', `${(-p * 22).toFixed(2)}px`);
+          intro.style.setProperty('--example-intro-scale', (1 - p * .055).toFixed(4));
+          intro.style.setProperty('--example-intro-opacity', (1 - p * .22).toFixed(3));
+          intro.style.setProperty('--example-intro-blur', `${(p * 1.3).toFixed(2)}px`);
+        }
+        if (sheet) {
+          sheet.style.setProperty('--sheet-x', `${(p * 18).toFixed(2)}px`);
+          sheet.style.setProperty('--sheet-y', `${(Math.sin(p * Math.PI) * -18).toFixed(2)}px`);
+          sheet.style.setProperty('--sheet-rotate', `${(p * -5.5).toFixed(2)}deg`);
+          sheet.style.setProperty('--sheet-tilt', `${(Math.sin(p * Math.PI) * 2).toFixed(2)}deg`);
+          sheet.style.setProperty('--sheet-scale', (1 + Math.sin(p * Math.PI) * .055).toFixed(4));
+        }
+      }
+
+      // Privacy architecture approaches the viewer and then opens back into the page.
+      if (privacySection) {
+        const schema = privacySection.querySelector('.schema-box');
+        if (schema) {
+          const p = smooth(sectionProgress(privacySection, scrollY, vh));
+          schema.style.setProperty('--schema-x', `${((.5 - p) * 22).toFixed(2)}px`);
+          schema.style.setProperty('--schema-y', `${(Math.sin(p * Math.PI) * -14).toFixed(2)}px`);
+          schema.style.setProperty('--schema-rotate', `${((.5 - p) * 3.2).toFixed(2)}deg`);
+          schema.style.setProperty('--schema-scale', (1 + Math.sin(p * Math.PI) * .045).toFixed(4));
+        }
+      }
+    };
     let ticking = false;
+
+    const updateFlightPaths = (pageProgress) => {
+      if (reduceMotion) return;
+
+      flightPaths.forEach(path => {
+        const delay = parseFloat(path.dataset.delay || '0');
+        const routeProgress = clamp((pageProgress - delay) / (1 - delay), 0, 1);
+        path.style.strokeDashoffset = String(1 - routeProgress);
+
+        const token = document.querySelector(`[data-flight="${path.id}"]`);
+        if (!token) return;
+
+        const length = path.getTotalLength();
+        const distance = length * routeProgress;
+        const point = path.getPointAtLength(distance);
+        const sampleDistance = clamp(distance + (routeProgress < 0.98 ? 2 : -2), 0, length);
+        const nextPoint = path.getPointAtLength(sampleDistance);
+        const angle = Math.atan2(nextPoint.y - point.y, nextPoint.x - point.x) * (180 / Math.PI);
+        const visible = routeProgress > 0.015 && routeProgress < 0.985;
+
+        token.style.left = `${point.x}%`;
+        token.style.top = `${point.y}%`;
+        token.style.transform = `translate(-50%, -50%) rotate(${angle.toFixed(1)}deg)`;
+        token.style.opacity = visible ? String(Math.min(0.82, 0.24 + Math.min(routeProgress, 1 - routeProgress) * 2.2)) : '0';
+      });
+    };
 
     const updateScrollMotion = () => {
       const scrollY = window.scrollY;
       const vh = window.innerHeight;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+      const pageProgress = clamp(scrollY / maxScroll, 0, 1);
+
+      if (progressFill) progressFill.style.transform = `scaleX(${pageProgress.toFixed(4)})`;
 
       parallaxEls.forEach(el => {
         const speed = parseFloat(el.dataset.parallaxSpeed || '0');
         const rect = el.getBoundingClientRect();
         const centerOffset = (rect.top + rect.height / 2) - vh / 2;
-        const shift = Math.max(-90, Math.min(90, centerOffset * speed * -0.45));
+        const shift = clamp(centerOffset * speed * -0.75, -125, 125);
         el.style.setProperty('--parallax-y', `${shift.toFixed(1)}px`);
         if (el.classList.contains('bg-float-tile')) {
           el.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
         }
       });
 
+      updateFlightPaths(pageProgress);
+      updateFilmWorld(pageProgress, scrollY, vh);
+      updateDirectedScenes(scrollY, vh);
+
       if (darkStage) {
         const rect = darkStage.getBoundingClientRect();
-        if (rect.top < vh * 0.65 && rect.bottom > vh * 0.25) {
-          darkStage.classList.add('is-expanded');
-        } else {
-          darkStage.classList.remove('is-expanded');
-        }
+        darkStage.classList.toggle('is-expanded', rect.top < vh * 0.68 && rect.bottom > vh * 0.22);
       }
 
       ticking = false;
     };
 
-    window.addEventListener('scroll', () => {
+    const requestScrollUpdate = () => {
       if (!ticking) {
         requestAnimationFrame(updateScrollMotion);
         ticking = true;
       }
-    }, { passive: true });
+    };
+
+    window.addEventListener('scroll', requestScrollUpdate, { passive: true });
+    window.addEventListener('resize', requestScrollUpdate, { passive: true });
     updateScrollMotion();
 
     // 4. Vollbild-Menü
