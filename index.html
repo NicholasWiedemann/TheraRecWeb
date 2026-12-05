@@ -1,40 +1,444 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f6f8f3">
-<meta name="description" content="TheraRec hilft dir, Therapiesitzungen, Gedanken, Termine und nächste Schritte an einem Ort zu organisieren.">
-<title>TheraRec – Therapie endet nicht an der Praxistür</title>
-<style>
-:root{--bg:#f6f8f3;--paper:#fffefa;--ink:#20352a;--muted:#66766b;--green:#557f68;--deep:#355b45;--mint:#e7f0e7;--pink:#f5e5e9;--line:#e4e9e1;--shadow:0 24px 70px #304c391f}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
-header{height:82px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:850;letter-spacing:-.7px}.logo{width:38px;height:38px;border-radius:13px;background:var(--green);display:grid;place-items:center;color:white;font-size:20px;box-shadow:0 7px 18px #557f6833}nav{display:flex;gap:30px;color:#53645a;font-size:14px;font-weight:650}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:13px 21px;background:var(--green);color:white;font-size:14px;font-weight:750;transition:.2s}.nav-cta:hover,.btn:hover{background:var(--deep);transform:translateY(-2px)}
-.hero{padding:72px 0 90px;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:56px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--deep);background:var(--mint);border-radius:99px;padding:8px 13px;font-size:12px;font-weight:850;letter-spacing:.04em;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:#76a481}h1{font-size:clamp(46px,6vw,76px);line-height:1.04;letter-spacing:-4px;margin:24px 0 22px;max-width:620px}h1 em{font-style:normal;color:var(--green)}.hero-copy{font-size:18px;color:var(--muted);max-width:520px;line-height:1.75}.hero-actions{display:flex;align-items:center;gap:18px;margin-top:30px;flex-wrap:wrap}.text-link{font-weight:750;font-size:14px;color:var(--deep)}.note{font-size:12px;color:#829087;margin-top:18px}
-.visual{min-height:500px;position:relative;display:grid;place-items:center}.blob{position:absolute;width:420px;height:420px;border-radius:48% 52% 62% 38%/44% 42% 58% 56%;background:linear-gradient(145deg,#e1eee0,#f4e5e8);transform:rotate(-12deg)}.phone{position:relative;width:270px;height:500px;border:9px solid #263b30;border-radius:38px;background:#fbfcf8;box-shadow:0 30px 70px #304c3933;padding:17px 14px;transform:rotate(5deg);overflow:hidden}.phone-top{display:flex;justify-content:space-between;font-size:10px;font-weight:800;color:#526457;padding:0 5px}.app-head{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 12px}.app-head strong{font-size:19px;letter-spacing:-.6px}.lock{font-size:10px;color:#477557;background:#e6f1e7;border-radius:30px;padding:5px 8px;font-weight:850}.mascot{margin:6px auto 13px;width:92px;height:82px;border-radius:48% 52% 45% 55%;background:linear-gradient(140deg,#ffdce2,#f3aebd);border:3px solid #e08b9e;position:relative;box-shadow:inset 0 -7px 0 #e99cad}.mascot:before,.mascot:after{content:"";position:absolute;top:31px;width:12px;height:15px;background:#fff;border-radius:50%;box-shadow:inset 0 -2px #e08b9e}.mascot:before{left:23px}.mascot:after{right:23px}.eyes{position:absolute;top:35px;left:28px;width:7px;height:9px;border-radius:50%;background:#4a3b42;box-shadow:29px 0 #4a3b42;z-index:2}.smile{position:absolute;left:39px;top:53px;width:15px;height:8px;border-bottom:2px solid #b95d71;border-radius:0 0 50% 50%}.greeting{text-align:center;font-size:12px;font-weight:850;margin-bottom:3px}.sub{text-align:center;font-size:9px;color:#849087}.record{margin:18px auto 13px;width:105px;height:105px;border-radius:50%;background:#e8f1e7;border:1px solid #cbdcca;display:grid;place-items:center}.record-inner{width:76px;height:76px;border-radius:50%;background:var(--green);display:grid;place-items:center;color:white;font-size:27px;box-shadow:0 8px 20px #557f6844}.mini-card{background:white;border:1px solid #e7ece5;border-radius:14px;padding:11px;margin-top:9px}.mini-label{font-size:9px;color:#849087;font-weight:750}.mini-title{font-size:12px;font-weight:850;margin-top:3px}.mini-row{display:flex;gap:7px;align-items:center;margin-top:8px;font-size:9px;color:#647368}.pill{background:#edf4ed;border-radius:8px;padding:4px 7px;color:#477557;font-weight:750}.float-card{position:absolute;background:white;border:1px solid #edf0e9;border-radius:17px;padding:13px 16px;box-shadow:var(--shadow);font-size:12px;font-weight:750}.float-card small{display:block;color:#809087;font-weight:500;margin-top:3px}.float-one{top:80px;right:-5px}.float-two{bottom:72px;left:-4px}
-.section{padding:94px 0}.section.white{background:var(--paper)}.section-head{text-align:center;max-width:690px;margin:0 auto 48px}.kicker{font-size:12px;color:var(--green);font-weight:850;text-transform:uppercase;letter-spacing:.12em}h2{font-size:clamp(32px,4vw,48px);line-height:1.12;letter-spacing:-2px;margin:13px 0}.section-head p{color:var(--muted);font-size:16px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature{background:#fff;border:1px solid var(--line);border-radius:22px;padding:27px;min-height:215px}.feature-icon{width:44px;height:44px;border-radius:14px;background:var(--mint);display:grid;place-items:center;font-size:21px;margin-bottom:22px}.feature:nth-child(2) .feature-icon,.feature:nth-child(5) .feature-icon{background:var(--pink)}.feature h3{margin:0 0 9px;font-size:18px;letter-spacing:-.4px}.feature p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}.panel{border-radius:28px;background:linear-gradient(145deg,#e7f0e6,#f4e6e9);padding:34px;min-height:330px;display:flex;flex-direction:column;justify-content:center}.panel-card{background:#fffefa;border:1px solid white;border-radius:18px;padding:18px;margin:7px 0;box-shadow:0 10px 24px #425c4410}.panel-card strong{font-size:14px}.panel-card p{margin:5px 0 0;color:var(--muted);font-size:12px}.checks{list-style:none;padding:0;margin:25px 0 0}.checks li{display:flex;gap:12px;margin:13px 0;color:#52645a;font-size:14px}.check{flex:none;width:22px;height:22px;border-radius:50%;background:var(--mint);color:var(--deep);display:grid;place-items:center;font-size:12px;font-weight:900}
-.privacy{background:#203b2c;color:#f6fbf5;border-radius:30px;padding:54px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.privacy .kicker{color:#b7d5bc}.privacy p{color:#c3d1c5}.privacy h2{color:#fff}.privacy-list{display:grid;gap:13px}.privacy-item{padding:16px;border:1px solid #ffffff24;border-radius:15px;background:#ffffff0b}.privacy-item strong{display:block;font-size:14px}.privacy-item span{font-size:12px;color:#c3d1c5}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:step}.step{padding:8px 18px 8px 0}.step:before{counter-increment:step;content:"0" counter(step);display:block;color:var(--green);font-weight:900;font-size:13px;margin-bottom:15px}.step h3{font-size:18px;margin:0 0 8px}.step p{color:var(--muted);font-size:14px;margin:0}.cta{background:#e8f0e6;border-radius:30px;padding:62px 30px;text-align:center}.cta h2{max-width:650px;margin:12px auto}.cta p{color:var(--muted);max-width:540px;margin:15px auto 25px}footer{padding:35px 0 45px;color:#7b887e;font-size:12px}.footer-row{display:flex;justify-content:space-between;gap:20px;align-items:center;border-top:1px solid var(--line);padding-top:25px}.footer-links{display:flex;gap:20px}
-@media(max-width:850px){nav{display:none}.hero{grid-template-columns:1fr;padding-top:48px;gap:20px}.visual{min-height:480px}.features{grid-template-columns:repeat(2,1fr)}.split{gap:35px}.privacy{grid-template-columns:1fr;padding:38px}}@media(max-width:600px){.wrap{width:min(100% - 34px,1160px)}header{height:70px}.nav-cta{display:none}h1{font-size:48px;letter-spacing:-2.7px}.hero{padding:45px 0 55px}.hero-copy{font-size:16px}.visual{min-height:440px}.blob{width:330px;height:330px}.phone{transform:scale(.88) rotate(4deg)}.float-card{font-size:10px}.float-one{top:50px;right:-3px}.float-two{bottom:48px;left:-4px}.section{padding:70px 0}.features{grid-template-columns:1fr}.feature{min-height:0}.split{grid-template-columns:1fr;gap:28px}.panel{min-height:270px;padding:24px}.privacy{padding:30px 23px}.steps{grid-template-columns:1fr;gap:24px}.footer-row{align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6ef">
+  <meta name="description" content="TheraRec begleitet dich zwischen deinen Therapiesitzungen.">
+  <title>TheraRec — Therapie geht weiter</title>
+  <style>
+    :root {
+      --paper: #f4f6ef;
+      --white: #fffefa;
+      --ink: #24382d;
+      --muted: #68776d;
+      --green: #557d64;
+      --deep: #355542;
+      --mint: #e4eee2;
+      --pink: #f3dde4;
+      --line: #dde5db;
+      --yellow: #fff2b2;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+
+    header {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(74, 96, 82, .11);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 850; letter-spacing: -.5px; }
+    .brand-mark { width: 43px; height: 43px; display: block; }
+    nav { display: flex; gap: 27px; color: #58675e; font-size: 14px; }
+    nav a { padding: 8px 0; border-bottom: 1px solid transparent; }
+    nav a:hover { border-bottom-color: #8da293; }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 15px;
+      border: 1px solid #cad7ca;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 750;
+      background: rgba(255,255,255,.55);
+    }
+
+    .hero {
+      min-height: 610px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 58px;
+      padding: 62px 0 76px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--deep);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 24px; height: 2px; background: #83a28d; }
+    h1 {
+      max-width: 660px;
+      margin: 18px 0 20px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(49px, 6.2vw, 78px);
+      line-height: .98;
+      letter-spacing: -4px;
+      font-weight: 700;
+    }
+    h1 em { color: var(--green); font-style: italic; font-weight: 700; }
+    .hero-copy {
+      max-width: 520px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.68;
+    }
+    .hero-actions { display: flex; align-items: center; gap: 18px; margin-top: 28px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      background: var(--deep);
+      color: white;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(53,85,66,.12);
+    }
+    .btn:hover { background: #294636; }
+    .text-link { font-size: 14px; font-weight: 750; border-bottom: 1px solid #9bad9f; padding: 5px 0 3px; }
+    .note { color: #87938b; font-size: 12px; margin-top: 17px; }
+
+    .hero-art {
+      position: relative;
+      min-height: 510px;
+      display: grid;
+      place-items: center;
+    }
+    .art-disc {
+      position: absolute;
+      width: 430px;
+      height: 430px;
+      border-radius: 50%;
+      background: #e6ede2;
+      border: 1px solid #d8e2d4;
+    }
+    .app-icon {
+      position: relative;
+      z-index: 2;
+      width: 330px;
+      height: 330px;
+      filter: drop-shadow(0 24px 26px rgba(63,82,68,.14));
+      transform: rotate(-2deg);
+    }
+    .art-label {
+      position: absolute;
+      z-index: 3;
+      background: var(--white);
+      border: 1px solid #dde6da;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 12px 30px rgba(60,82,67,.10);
+    }
+    .art-label small { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; font-weight: 500; }
+    .label-one { top: 58px; right: -12px; }
+    .label-two { bottom: 58px; left: -12px; }
+
+    .section { padding: 88px 0; }
+    .section.white { background: var(--white); border-block: 1px solid #edf0e9; }
+    .section-head { max-width: 690px; margin: 0 auto 42px; text-align: center; }
+    .kicker { color: var(--green); font-size: 12px; font-weight: 850; letter-spacing: .11em; text-transform: uppercase; }
+    h2 {
+      margin: 11px 0 13px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(34px, 4.4vw, 50px);
+      line-height: 1.06;
+      letter-spacing: -2px;
+    }
+    .section-head p { max-width: 620px; margin: 0 auto; color: var(--muted); }
+
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+    .feature { min-height: 205px; padding: 25px 24px 22px; background: rgba(255,255,255,.72); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .feature:nth-child(2), .feature:nth-child(5) { background: #fbf7f8; }
+    .feature-icon { width: 54px; height: 54px; margin-bottom: 17px; display: block; }
+    .feature h3 { margin: 0 0 7px; font-size: 17px; letter-spacing: -.3px; }
+    .feature p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+
+    .split { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 72px; }
+    .split-copy p { color: var(--muted); max-width: 500px; }
+    .checks { list-style: none; padding: 0; margin: 23px 0 0; }
+    .checks li { display: flex; gap: 12px; align-items: flex-start; margin: 12px 0; color: #526258; font-size: 14px; }
+    .check { flex: none; width: 21px; height: 21px; margin-top: 1px; border-radius: 50%; display: grid; place-items: center; background: var(--mint); color: var(--deep); font-size: 11px; font-weight: 900; }
+    .process-card {
+      position: relative;
+      min-height: 390px;
+      display: grid;
+      align-content: center;
+      gap: 12px;
+      padding: 42px;
+      background: #edf2e7;
+      border: 1px solid #dde6d7;
+      border-radius: 32px 32px 32px 8px;
+    }
+    .process-card::before { content: ""; position: absolute; width: 95px; height: 95px; right: -18px; top: -22px; background: var(--pink); border-radius: 50%; opacity: .9; z-index: -1; }
+    .panel-card { background: var(--white); border: 1px solid #e4e8df; border-radius: 13px; padding: 14px 16px; }
+    .panel-card strong { display: block; font-size: 13px; }
+    .panel-card p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+
+    .privacy {
+      background: #263e31;
+      color: #f5f8f2;
+      border-radius: 26px 26px 26px 8px;
+      padding: 52px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .privacy .kicker { color: #b7d1ba; }
+    .privacy h2 { color: white; }
+    .privacy-copy p { color: #c5d1c7; }
+    .privacy-list { display: grid; gap: 10px; }
+    .privacy-item { padding: 13px 15px; border-left: 2px solid #91b096; background: rgba(255,255,255,.055); }
+    .privacy-item strong { display: block; font-size: 13px; }
+    .privacy-item span { display: block; color: #c3d0c5; font-size: 12px; margin-top: 3px; }
+
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+    .step { position: relative; padding: 34px 34px 8px 0; }
+    .step + .step { border-left: 1px solid var(--line); padding-left: 34px; }
+    .step-num { color: var(--green); font-family: Georgia, serif; font-size: 24px; font-style: italic; }
+    .step h3 { margin: 12px 0 7px; font-size: 18px; }
+    .step p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .cta {
+      margin-bottom: 62px;
+      padding: 58px 28px;
+      text-align: center;
+      background: #e8eee4;
+      border: 1px solid #dae4d6;
+      border-radius: 10px 34px 10px 34px;
+    }
+    .cta h2 { max-width: 620px; margin: 11px auto; }
+    .cta p { max-width: 550px; margin: 12px auto 23px; color: var(--muted); }
+    footer { padding: 26px 0 38px; color: #7c897f; font-size: 12px; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; border-top: 1px solid var(--line); padding-top: 24px; }
+    .footer-links { display: flex; gap: 18px; }
+
+    @media (max-width: 850px) {
+      nav { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 20px; padding-top: 44px; }
+      .hero-art { min-height: 470px; }
+      .features { grid-template-columns: repeat(2, 1fr); }
+      .split { gap: 38px; }
+      .privacy { grid-template-columns: 1fr; gap: 30px; }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: calc(100% - 34px); }
+      header { height: 68px; }
+      .nav-cta { display: none; }
+      h1 { font-size: 48px; letter-spacing: -2.7px; }
+      .hero { min-height: auto; padding: 42px 0 46px; }
+      .hero-copy { font-size: 16px; }
+      .hero-art { min-height: 400px; }
+      .art-disc { width: 320px; height: 320px; }
+      .app-icon { width: 270px; height: 270px; }
+      .label-one { top: 36px; right: 0; }
+      .label-two { bottom: 36px; left: 0; }
+      .section { padding: 62px 0; }
+      .features { grid-template-columns: 1fr; }
+      .feature { min-height: 0; }
+      .split { grid-template-columns: 1fr; gap: 28px; }
+      .process-card { min-height: 300px; padding: 24px; }
+      .privacy { padding: 34px 22px; border-radius: 18px 18px 18px 6px; }
+      .steps { grid-template-columns: 1fr; }
+      .step, .step + .step { border-left: 0; border-bottom: 1px solid var(--line); padding: 23px 0; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
 </head>
 <body>
-<header class="wrap"><a class="brand" href="#"><span class="logo">✳</span>TheraRec</a><nav aria-label="Hauptnavigation"><a href="#funktionen">Funktionen</a><a href="#datenschutz">Datenschutz</a><a href="#ablauf">So funktioniert's</a></nav><a class="nav-cta" href="#start">TheraRec entdecken ↗</a></header>
-<main>
-<section class="hero wrap"><div><span class="eyebrow"><span class="dot"></span> Raum für das, was weiterhilft</span><h1>Therapie endet nicht an der <em>Praxistür.</em></h1><p class="hero-copy">TheraRec hilft dir, Therapiesitzungen festzuhalten, Gedanken zu ordnen und den Überblick über Termine und Übungen zu behalten. Alles an einem Ort.</p><div class="hero-actions"><a class="btn" href="#funktionen">TheraRec kennenlernen →</a><a class="text-link" href="#datenschutz">Mehr über Datenschutz ↗</a></div><p class="note">Eine digitale Begleitung zwischen den Sitzungen – kein Ersatz für Psychotherapie.</p></div>
-<div class="visual" aria-label="Illustration eines Smartphone-Dashboards"><div class="blob"></div><div class="phone"><div class="phone-top"><span>9:41</span><span>● ● ▰</span></div><div class="app-head"><strong>Dashboard</strong><span class="lock">♢ GESCHÜTZT</span></div><div class="mascot"><span class="eyes"></span><span class="smile"></span></div><div class="greeting">Schön, dass du da bist.</div><div class="sub">Was möchtest du heute festhalten?</div><div class="record"><div class="record-inner">◉</div></div><div class="sub">Sitzung festhalten</div><div class="mini-card"><div class="mini-label">DEINE NÄCHSTEN SCHRITTE</div><div class="mini-title">Kleine Schritte zählen.</div><div class="mini-row"><span class="pill">Übung</span><span>Gedanken notieren</span></div></div><div class="mini-card"><div class="mini-label">DEIN ÜBERBLICK</div><div class="mini-row">▦ &nbsp; Kalender &nbsp;&nbsp; ◷ &nbsp; Archiv</div></div></div><div class="float-card float-one">✦ Alles an einem Ort<small>Notizen · Termine · Aufgaben</small></div><div class="float-card float-two">♡ Mit Blick auf deine Privatsphäre<small>Du behältst den Überblick.</small></div></div></section>
-<section class="section white" id="funktionen"><div class="wrap"><div class="section-head"><span class="kicker">Weniger im Kopf behalten müssen</span><h2>Deine Therapie. Dein Überblick.</h2><p>Zwischen zwei Sitzungen kann viel passieren. TheraRec bringt wichtige Informationen an einem Ort zusammen – damit du dich auf das konzentrieren kannst, was zählt.</p></div><div class="features">
-<article class="feature"><div class="feature-icon">◉</div><h3>Sitzungen festhalten</h3><p>Halte Therapiesitzungen als Audioaufnahme fest und bereite Inhalte anschließend strukturiert auf.</p></article>
-<article class="feature"><div class="feature-icon">✧</div><h3>Mit KI strukturieren</h3><p>Erhalte Vorschläge für Zusammenfassungen, wichtige Themen und ausdrücklich geäußerte Beobachtungen.</p></article>
-<article class="feature"><div class="feature-icon">✓</div><h3>Aufgaben im Blick</h3><p>Behalte Übungen und Aufgaben im Blick und organisiere deine nächsten Schritte.</p></article>
-<article class="feature"><div class="feature-icon">▦</div><h3>Termine organisieren</h3><p>Verwalte Therapietermine und Aufgaben in einem eigenen Kalender mit Erinnerungsfunktion.</p></article>
-<article class="feature"><div class="feature-icon">▤</div><h3>Persönliches Archiv</h3><p>Finde frühere Sitzungen und eigene Notizen wieder – übersichtlich sortiert.</p></article>
-<article class="feature"><div class="feature-icon">♡</div><h3>Dein Raum</h3><p>Ergänze persönliche Gedanken und Notizen. TheraRec soll dich unterstützen, nicht bewerten.</p></article>
-</div></div></section>
-<section class="section"><div class="wrap split"><div><span class="kicker">Ein klarer Ablauf</span><h2>Von der Sitzung zu deinen nächsten Schritten.</h2><p style="color:var(--muted)">TheraRec verbindet das Festhalten einer Sitzung mit einer übersichtlichen Nachbereitung. Die KI liefert Vorschläge – du entscheidest, was davon übernommen wird.</p><ul class="checks"><li><span class="check">✓</span><span>Aufnahme starten und nach der Sitzung analysieren lassen.</span></li><li><span class="check">✓</span><span>Zusammenfassung, Themen und erkannte Aufgaben prüfen.</span></li><li><span class="check">✓</span><span>Nur das übernehmen, was für dich tatsächlich passt.</span></li></ul></div><div class="panel"><div class="panel-card"><strong>✧ Sitzungszusammenfassung</strong><p>Die wichtigsten Inhalte an einem Ort – als Vorschlag zur Überprüfung.</p></div><div class="panel-card"><strong>✓ Aufgabe erkannt</strong><p>Gedanken und Übungen für die kommende Woche festhalten.</p></div><div class="panel-card"><strong>▦ Nächster Termin</strong><p>Termin und persönliche Notizen übersichtlich zusammenführen.</p></div></div></div></section>
-<section class="section" id="datenschutz"><div class="wrap privacy"><div><span class="kicker">Datenschutz als Grundlage</span><h2>Persönliche Inhalte verdienen besonderen Schutz.</h2><p>Therapiebezogene Informationen sind sensibel. Deshalb ist Datenschutz kein nachträgliches Extra, sondern ein wichtiger Teil des Produktkonzepts.</p></div><div class="privacy-list"><div class="privacy-item"><strong>Geschützte Datenspeicherung</strong><span>Die App ist auf eine geschützte, lokale Speicherung persönlicher Daten ausgelegt.</span></div><div class="privacy-item"><strong>Gerätegeschützte Schlüssel</strong><span>Die Sicherheitsarchitektur nutzt die Schutzmechanismen des jeweiligen Geräts.</span></div><div class="privacy-item"><strong>Lokale KI oder bewusster Cloud-Schritt</strong><span>Je nach Gerät und Konfiguration kann die Analyse lokal erfolgen oder einen optionalen Cloud-Schritt nutzen.</span></div><div class="privacy-item"><strong>Du behältst die Kontrolle</strong><span>KI-Ergebnisse sind Vorschläge, die du prüfen kannst, bevor du sie übernimmst.</span></div></div></div></section>
-<section class="section white" id="ablauf"><div class="wrap"><div class="section-head"><span class="kicker">Einfach anfangen</span><h2>In deinem Tempo.</h2><p>TheraRec soll sich in deinen Alltag einfügen – nicht noch eine zusätzliche Aufgabe daraus machen.</p></div><div class="steps"><div class="step"><h3>Einrichten</h3><p>Lege dein Profil an und entscheide, welche Informationen du in TheraRec verwalten möchtest.</p></div><div class="step"><h3>Festhalten</h3><p>Nutze Aufnahmen, Notizen, Kalender und Archiv so, wie es zu deinem Alltag passt.</p></div><div class="step"><h3>Weiterentwickeln</h3><p>Sieh nach, was dir wichtig ist, und behalte deine nächsten Schritte im Blick.</p></div></div></div></section>
-<section class="section" id="start"><div class="wrap cta"><span class="kicker">TheraRec</span><h2>Mehr Überblick. Mehr Raum für dich.</h2><p>Eine digitale Unterstützung, um Gedanken, Sitzungen und nächste Schritte an einem Ort zusammenzubringen.</p><a class="btn" href="#funktionen">TheraRec kennenlernen →</a><div class="note">Produkt-Mock-up – vor Veröffentlichung echte Download-, Kontakt-, Impressums- und Datenschutzhinweise ergänzen.</div></div></section>
-</main>
-<footer class="wrap"><div class="footer-row"><a class="brand" href="#"><span class="logo">✳</span>TheraRec</a><div>© 2026 TheraRec · Ein Projekt für mehr Orientierung im Therapiealltag.</div><div class="footer-links"><a href="#datenschutz">Datenschutz</a><a href="#start">Kontakt</a></div></div></footer>
-</body></html>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <symbol id="brain" viewBox="0 0 300 280">
+        <ellipse cx="150" cy="245" rx="75" ry="12" fill="#E8D5DB" opacity=".6"/>
+        <path d="M150 48C132 34 96 38 86 62C62 62 44 82 50 108C34 122 34 156 52 172C48 198 72 218 102 214C116 226 138 226 150 214C162 226 184 226 198 214C228 218 252 198 248 172C266 156 266 122 250 108C256 82 238 62 214 62C204 38 168 34 150 48Z" fill="#F7A8B8" stroke="#E08B9E" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M150 48v48M150 186v28M88 76c14-4 26 6 22 20M66 116c16-4 26 8 18 20M72 174c14 10 32 6 38-6M212 76c-14-4-26 6-22 20M234 116c-16-4-26 8-18 20M228 174c-14 10-32 6-38-6" fill="none" stroke="#E08B9E" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="118" cy="134" r="22" fill="#fff" stroke="#E08B9E" stroke-width="2"/>
+        <circle cx="120" cy="134" r="15" fill="#4A3B42"/>
+        <circle cx="114" cy="127" r="5.5" fill="#fff"/>
+        <circle cx="124" cy="140" r="2.5" fill="#fff"/>
+        <circle cx="182" cy="134" r="22" fill="#fff" stroke="#E08B9E" stroke-width="2"/>
+        <circle cx="180" cy="134" r="15" fill="#4A3B42"/>
+        <circle cx="174" cy="127" r="5.5" fill="#fff"/>
+        <circle cx="184" cy="140" r="2.5" fill="#fff"/>
+        <ellipse cx="96" cy="158" rx="10" ry="5.5" fill="#FF8FA3" opacity=".45"/>
+        <ellipse cx="204" cy="158" rx="10" ry="5.5" fill="#FF8FA3" opacity=".45"/>
+      </symbol>
+      <symbol id="bulb" viewBox="0 0 300 320">
+        <ellipse cx="150" cy="295" rx="68" ry="11" fill="#EFE8EA"/>
+        <path d="M118 225h64l-6 29c-2 9-10 14-26 14s-24-5-26-14z" fill="#D8DEE9" stroke="#9AA5B8" stroke-width="5.5"/>
+        <path d="M121 238h58M124 251h52" stroke="#9AA5B8" stroke-width="5" stroke-linecap="round"/>
+        <path d="M150 38c-56 0-84 40-84 87 0 39 29 59 42 83 4 8 6 17 10 17h64c4 0 6-9 10-17 13-24 42-44 42-83 0-47-28-87-84-87Z" fill="#FFF2B2" stroke="#E5B84B" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M132 222v-40c0-8 8-8 10 0 2 8 14 8 16 0 2-8 10-8 10 0v40" fill="none" stroke="#E5B84B" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+        <circle cx="116" cy="134" r="23" fill="#fff" stroke="#E5B84B" stroke-width="2.5"/>
+        <circle cx="118" cy="135" r="15.5" fill="#3B3335"/>
+        <circle cx="112" cy="129" r="5" fill="#fff"/>
+        <circle cx="122" cy="139" r="2.5" fill="#fff"/>
+        <circle cx="184" cy="134" r="23" fill="#fff" stroke="#E5B84B" stroke-width="2.5"/>
+        <circle cx="182" cy="135" r="15.5" fill="#3B3335"/>
+        <circle cx="177" cy="129" r="5" fill="#fff"/>
+        <circle cx="187" cy="139" r="2.5" fill="#fff"/>
+        <ellipse cx="97" cy="161" rx="11" ry="6" fill="#FF9EB5" opacity=".7"/>
+        <ellipse cx="203" cy="161" rx="11" ry="6" fill="#FF9EB5" opacity=".7"/>
+      </symbol>
+      <symbol id="tree" viewBox="0 0 300 320">
+        <ellipse cx="150" cy="295" rx="68" ry="11" fill="#EFE8EA"/>
+        <path d="M134 205l-2 51c0 8 6 12 18 12s18-4 18-12l-2-51Z" fill="#E6C29F" stroke="#B88B62" stroke-width="5.5"/>
+        <path d="M150 38c-32 0-52 18-56 40-22 0-40 18-40 40 0 14 8 26 19 33-8 11-9 27-1 40 10 15 30 20 48 14 8 8 19 11 30 11s22-3 30-11c18 6 38 1 48-14 8-13 7-29-1-40 11-7 19-19 19-33 0-22-18-40-40-40-4-22-24-40-56-40Z" fill="#BEE7B8" stroke="#6FA86B" stroke-width="6" stroke-linejoin="round"/>
+        <circle cx="116" cy="134" r="23" fill="#fff" stroke="#6FA86B" stroke-width="2.5"/>
+        <circle cx="118" cy="135" r="15.5" fill="#3B3335"/>
+        <circle cx="112" cy="129" r="5" fill="#fff"/>
+        <circle cx="122" cy="139" r="2.5" fill="#fff"/>
+        <circle cx="184" cy="134" r="23" fill="#fff" stroke="#6FA86B" stroke-width="2.5"/>
+        <circle cx="182" cy="135" r="15.5" fill="#3B3335"/>
+        <circle cx="177" cy="129" r="5" fill="#fff"/>
+        <circle cx="187" cy="139" r="2.5" fill="#fff"/>
+        <ellipse cx="97" cy="161" rx="11" ry="6" fill="#FF9EB5" opacity=".7"/>
+        <ellipse cx="203" cy="161" rx="11" ry="6" fill="#FF9EB5" opacity=".7"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="wrap">
+    <a class="brand" href="#">
+      <svg class="brand-mark" viewBox="0 0 300 320" role="img" aria-label="TheraRec Maskottchen"><use href="#brain"/></svg>
+      <span>TheraRec</span>
+    </a>
+    <nav aria-label="Hauptnavigation">
+      <a href="#funktionen">Funktionen</a>
+      <a href="#datenschutz">Datenschutz</a>
+      <a href="#ablauf">So funktioniert's</a>
+    </nav>
+    <a class="nav-cta" href="#start">App entdecken <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div>
+        <span class="eyebrow">Begleitung zwischen den Sitzungen</span>
+        <h1>Therapie endet nicht an der <em>Praxistür.</em></h1>
+        <p class="hero-copy">TheraRec hilft dir, Gedanken festzuhalten, nächste Schritte zu ordnen und wichtige Termine im Blick zu behalten.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#funktionen">Mehr kennenlernen →</a>
+          <a class="text-link" href="#datenschutz">Wie wir Datenschutz sehen</a>
+        </div>
+        <p class="note">Eine digitale Begleitung – kein Ersatz für Psychotherapie.</p>
+      </div>
+
+      <div class="hero-art" aria-label="TheraRec App-Symbol mit den drei Maskottchen">
+        <div class="art-disc"></div>
+        <svg class="app-icon" viewBox="0 0 540 540" role="img" aria-label="TheraRec App-Symbol">
+          <rect x="4" y="4" width="532" height="532" rx="118" fill="#FFFDF7" stroke="#DDE5D8" stroke-width="8"/>
+          <circle cx="270" cy="270" r="214" fill="#EDF3E8"/>
+          <use href="#bulb" x="30" y="205" width="230" height="245"/>
+          <use href="#brain" x="270" y="205" width="230" height="245"/>
+          <use href="#tree" x="150" y="55" width="240" height="260"/>
+        </svg>
+        <div class="art-label label-one">Gedanken sortieren<small>alles an einem Ort</small></div>
+        <div class="art-label label-two">Deine nächste Sitzung<small>ruhiger vorbereitet</small></div>
+      </div>
+    </section>
+
+    <section class="section white" id="funktionen">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Weniger im Kopf behalten müssen</span>
+          <h2>Deine Therapie. Dein Überblick.</h2>
+          <p>Zwischen zwei Sitzungen kann viel passieren. TheraRec bringt wichtige Informationen zusammen, damit du dich auf das konzentrieren kannst, was zählt.</p>
+        </div>
+        <div class="features">
+          <article class="feature"><svg class="feature-icon" viewBox="0 0 300 280" aria-hidden="true"><use href="#brain"/></svg><h3>Sitzungen festhalten</h3><p>Halte Therapiesitzungen als Audioaufnahme fest und bereite Inhalte anschließend strukturiert auf.</p></article>
+          <article class="feature"><svg class="feature-icon" viewBox="0 0 300 320" aria-hidden="true"><use href="#bulb"/></svg><h3>Mit KI strukturieren</h3><p>Erhalte Vorschläge für Zusammenfassungen, wichtige Themen und ausdrücklich geäußerte Beobachtungen.</p></article>
+          <article class="feature"><svg class="feature-icon" viewBox="0 0 300 320" aria-hidden="true"><use href="#tree"/></svg><h3>Aufgaben im Blick</h3><p>Behalte Übungen und Aufgaben im Blick und organisiere deine nächsten Schritte.</p></article>
+          <article class="feature"><svg class="feature-icon" viewBox="0 0 300 320" aria-hidden="true"><use href="#bulb"/></svg><h3>Termine organisieren</h3><p>Verwalte Therapietermine und Aufgaben in einem eigenen Kalender mit Erinnerungsfunktion.</p></article>
+          <article class="feature"><svg class="feature-icon" viewBox="0 0 300 280" aria-hidden="true"><use href="#brain"/></svg><h3>Persönliches Archiv</h3><p>Finde frühere Sitzungen und eigene Notizen wieder – übersichtlich sortiert.</p></article>
+          <article class="feature"><svg class="feature-icon" viewBox="0 0 300 320" aria-hidden="true"><use href="#tree"/></svg><h3>Dein Raum</h3><p>Ergänze persönliche Gedanken und Notizen. TheraRec soll dich unterstützen, nicht bewerten.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <div class="split-copy">
+          <span class="kicker">Ein klarer Ablauf</span>
+          <h2>Von der Sitzung zu deinen nächsten Schritten.</h2>
+          <p>TheraRec verbindet das Festhalten einer Sitzung mit einer übersichtlichen Nachbereitung. Die KI liefert Vorschläge – du entscheidest, was davon übernommen wird.</p>
+          <ul class="checks">
+            <li><span class="check">✓</span><span>Aufnahme starten und nach der Sitzung analysieren lassen.</span></li>
+            <li><span class="check">✓</span><span>Zusammenfassung, Themen und erkannte Aufgaben prüfen.</span></li>
+            <li><span class="check">✓</span><span>Nur das übernehmen, was für dich tatsächlich passt.</span></li>
+          </ul>
+        </div>
+        <div class="process-card" aria-label="Beispielhafter Sitzungsablauf">
+          <div class="panel-card"><strong>Sitzungszusammenfassung</strong><p>Wichtige Inhalte als Vorschlag zur Überprüfung.</p></div>
+          <div class="panel-card"><strong>Aufgabe erkannt</strong><p>Gedanken und Übungen für die kommende Woche.</p></div>
+          <div class="panel-card"><strong>Nächster Termin</strong><p>Termin und persönliche Notizen zusammenführen.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="datenschutz">
+      <div class="wrap privacy">
+        <div class="privacy-copy">
+          <span class="kicker">Datenschutz als Grundlage</span>
+          <h2>Persönliche Inhalte verdienen besonderen Schutz.</h2>
+          <p>Therapiebezogene Informationen sind sensibel. Deshalb ist Datenschutz kein nachträgliches Extra, sondern ein wichtiger Teil des Produktkonzepts.</p>
+        </div>
+        <div class="privacy-list">
+          <div class="privacy-item"><strong>Geschützte Datenspeicherung</strong><span>Persönliche Daten werden mit Blick auf lokale und geschützte Speicherung konzipiert.</span></div>
+          <div class="privacy-item"><strong>Gerätegeschützte Schlüssel</strong><span>Die Sicherheitsarchitektur nutzt die Schutzmechanismen des jeweiligen Geräts.</span></div>
+          <div class="privacy-item"><strong>Lokale KI oder bewusster Cloud-Schritt</strong><span>Je nach Konfiguration kann die Analyse lokal oder optional in der Cloud erfolgen.</span></div>
+          <div class="privacy-item"><strong>Du behältst die Kontrolle</strong><span>KI-Ergebnisse sind Vorschläge, die du vor der Übernahme prüfen kannst.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white" id="ablauf">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Einfach anfangen</span>
+          <h2>In deinem Tempo.</h2>
+          <p>TheraRec soll sich in deinen Alltag einfügen – nicht noch eine zusätzliche Aufgabe daraus machen.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><span class="step-num">01</span><h3>Einrichten</h3><p>Lege dein Profil an und entscheide, welche Informationen du verwalten möchtest.</p></div>
+          <div class="step"><span class="step-num">02</span><h3>Festhalten</h3><p>Nutze Aufnahmen, Notizen, Kalender und Archiv so, wie es zu deinem Alltag passt.</p></div>
+          <div class="step"><span class="step-num">03</span><h3>Weiterentwickeln</h3><p>Sieh nach, was dir wichtig ist, und behalte deine nächsten Schritte im Blick.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="start">
+      <div class="wrap cta">
+        <span class="kicker">TheraRec</span>
+        <h2>Mehr Überblick. Mehr Raum für dich.</h2>
+        <p>Eine digitale Unterstützung, um Gedanken, Sitzungen und nächste Schritte an einem Ort zusammenzubringen.</p>
+        <a class="btn" href="#funktionen">TheraRec kennenlernen →</a>
+        <div class="note">Produkt-Mock-up – vor Veröffentlichung echte Download-, Kontakt-, Impressums- und Datenschutzhinweise ergänzen.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="footer-row">
+      <a class="brand" href="#"><svg class="brand-mark" viewBox="0 0 300 320" aria-hidden="true"><use href="#brain"/></svg><span>TheraRec</span></a>
+      <div>© 2026 TheraRec · Ein Projekt für mehr Orientierung im Therapiealltag.</div>
+      <div class="footer-links"><a href="#datenschutz">Datenschutz</a><a href="#start">Kontakt</a></div>
+    </div>
+  </footer>
+</body>
+</html>
