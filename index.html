@@ -22,7 +22,7 @@
       --pink-soft: #f6e9eb;
       --line: #dfe6dd;
       --max: 1160px;
-      --shadow: 0 24px 70px rgba(37, 61, 46, .10);
+      --shadow: none;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 90px; }
@@ -36,17 +36,17 @@
     a { color: inherit; text-decoration: none; }
     button { font: inherit; }
     .container { width: min(var(--max), calc(100% - 56px)); margin-inline: auto; }
-    .topline { height: 4px; background: linear-gradient(90deg, #557f68 0 58%, #d9aeb7 58% 76%, #e8d9a8 76%); }
+    .topline { height: 2px; background: var(--green-dark); }
     header {
       position: sticky; top: 0; z-index: 20;
-      background: rgba(246,247,242,.92); backdrop-filter: blur(16px);
+      background: var(--paper);
       border-bottom: 1px solid rgba(49,87,68,.10);
     }
     .header-inner { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
     .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 19px; font-weight: 780; letter-spacing: -.7px; }
     .brand-mark {
       width: 37px; height: 37px; display: grid; place-items: center;
-      color: #fff; background: var(--green-dark); border-radius: 12px 12px 12px 4px;
+      color: #fff; background: var(--green-dark); border-radius: 2px;
       font-family: Georgia, serif; font-size: 19px; letter-spacing: -1px;
     }
     nav { display: flex; align-items: center; gap: 30px; color: #58665d; font-size: 13px; font-weight: 620; }
@@ -60,50 +60,27 @@
     }
     .header-action:hover, .button:hover { background: #244634; transform: translateY(-1px); }
     .menu-toggle { display: none; border: 1px solid var(--line); background: white; border-radius: 7px; width: 42px; height: 42px; color: var(--ink); }
-    .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; align-items: center; padding: 90px 0 104px; min-height: 650px; }
-    .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--green-dark); font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
-    .eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--green); }
+    .hero { display: grid; grid-template-columns: .92fr 1.08fr; gap: 8%; align-items: center; padding: 82px 0 88px; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--green-dark); font-size: 11px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 18px; height: 1px; background: var(--green); }
     h1, h2, h3, p { margin-top: 0; }
-    h1 {
-      max-width: 610px; margin: 22px 0 24px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(48px, 5.5vw, 72px); font-weight: 500;
-      letter-spacing: -3.2px; line-height: 1.02;
-    }
+    h1 { max-width: 610px; margin: 22px 0 24px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(46px, 5vw, 66px); font-weight: 500; letter-spacing: -2.6px; line-height: 1.04; }
     h1 em { color: var(--green); font-weight: 500; }
-    .hero-copy { max-width: 510px; color: var(--muted); font-size: 17px; line-height: 1.8; }
-    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 31px; }
-    .quiet-link { color: var(--green-dark); font-size: 13px; font-weight: 700; border-bottom: 1px solid #a9b9ac; padding: 7px 0; }
-    .availability { margin: 23px 0 0; color: #7d8980; font-size: 11px; letter-spacing: .02em; }
+    .hero-copy { max-width: 470px; color: var(--muted); font-size: 16px; line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 29px; }
+    .quiet-link { color: var(--green-dark); font-size: 13px; font-weight: 650; border-bottom: 1px solid #a9b9ac; padding: 7px 0; }
+    .availability { margin: 23px 0 0; color: #7d8980; font-size: 11px; }
     .availability span { display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: #c39b54; vertical-align: 1px; }
-    .visual { position: relative; min-height: 470px; display: grid; place-items: center; }
-    .visual::before { content: ""; position: absolute; width: min(440px, 92%); aspect-ratio: 1; border-radius: 50%; background: #e8eee5; border: 1px solid #dce5da; }
-    .app-window {
-      position: relative; z-index: 1; width: min(440px, 100%); min-height: 370px;
-      padding: 18px; background: rgba(255,255,255,.94); border: 1px solid #e1e7df;
-      border-radius: 13px; box-shadow: var(--shadow); transform: rotate(1.2deg);
-    }
-    .window-bar { display: flex; align-items: center; justify-content: space-between; padding: 1px 2px 15px; border-bottom: 1px solid #edf0eb; }
-    .window-dots { display: flex; gap: 5px; }
-    .window-dots i { width: 6px; height: 6px; border-radius: 50%; background: #d7dfd6; }
-    .window-label { color: #7d887f; font-size: 9px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
-    .dash-greeting { padding: 20px 4px 13px; }
-    .dash-greeting small { color: #879188; font-size: 10px; }
-    .dash-greeting strong { display: block; margin-top: 3px; font-family: Georgia, serif; font-size: 24px; font-weight: 500; letter-spacing: -.5px; }
-    .recording-panel { display: flex; align-items: center; gap: 14px; padding: 16px; background: #edf3ec; border: 1px solid #e1eae0; border-radius: 9px; }
-    .record-icon { flex: 0 0 42px; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: var(--green-dark); color: white; font-size: 17px; }
-    .recording-panel strong { display: block; font-size: 11px; }
-    .recording-panel span { display: block; margin-top: 3px; color: #78857b; font-size: 9px; }
-    .dash-section { margin: 18px 3px 8px; display: flex; align-items: center; justify-content: space-between; }
-    .dash-section strong { font-size: 11px; }
-    .dash-section span { color: #8b968d; font-size: 9px; }
-    .dash-row { display: flex; align-items: center; gap: 11px; padding: 12px 3px; border-top: 1px solid #eef1ed; }
-    .dash-symbol { flex: 0 0 29px; width: 29px; height: 29px; display: grid; place-items: center; border-radius: 8px; background: #f5ebed; color: #986d77; font-size: 12px; }
-    .dash-row:nth-of-type(2) .dash-symbol { background: #edf2e8; color: var(--green); }
-    .dash-row strong { display: block; font-size: 10px; }
-    .dash-row small { display: block; color: #89938b; font-size: 9px; }
-    .floating-note { position: absolute; z-index: 2; right: -14px; bottom: 40px; padding: 12px 15px; background: white; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 12px 30px rgba(37,61,46,.08); font-size: 10px; font-weight: 750; }
-    .floating-note span { display: block; color: var(--muted); font-size: 9px; font-weight: 450; }
+    .hero-product { display: flex; justify-content: center; align-items: center; min-width: 0; }
+    .hero-screenshot { display: block; width: min(100%, 410px); max-height: 660px; object-fit: contain; object-position: center; border: 1px solid #dfe4dc; background: #fff; }
+    .product-gallery { padding: 72px 0 86px; background: #fff; border-block: 1px solid #e6e9e3; }
+    .gallery-heading { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 34px; }
+    .gallery-heading h2 { margin: 12px 0 0; font: 500 clamp(32px, 3.6vw, 44px)/1.1 Georgia, "Times New Roman", serif; letter-spacing: -1.4px; }
+    .gallery-heading p { max-width: 360px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .screenshot-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; align-items: start; }
+    .screenshot-grid figure { margin: 0; }
+    .screenshot-grid img { display: block; width: 100%; height: auto; border: 1px solid #e1e5df; background: #f7f8f5; }
+    .screenshot-grid figcaption { margin-top: 9px; color: #7a857c; font-size: 10px; letter-spacing: .04em; }
     .section { padding: 100px 0; }
     .section-white { background: var(--surface); border-block: 1px solid #e9eee7; }
     .section-intro { display: grid; grid-template-columns: .8fr 1.2fr; gap: 9%; align-items: end; margin-bottom: 52px; }
@@ -151,7 +128,7 @@
     .footer-links { display: flex; gap: 20px; }
     .footer-links a:hover { color: var(--green-dark); }
     @media (max-width: 900px) {
-      .hero { gap: 4%; padding: 70px 0 85px; }
+      .hero { gap: 5%; padding: 65px 0 75px; }
       nav { gap: 18px; }
       .section-intro { gap: 5%; }
       .privacy-panel { padding: 42px; gap: 5%; }
@@ -200,7 +177,7 @@
     <div class="container header-inner">
       <a class="brand" href="#" aria-label="TheraRec Startseite"><span class="brand-mark" aria-hidden="true">tr</span><span>TheraRec</span></a>
       <nav id="main-nav" aria-label="Hauptnavigation">
-        <a href="#idee">Die Idee</a>
+        <a href="#screenshots">App ansehen</a>\n        <a href="#idee">Die Idee</a>
         <a href="#funktionen">Was es kann</a>
         <a href="#datenschutz">Datenschutz</a>
         <a href="#entwicklung">Entwicklung</a>
@@ -223,24 +200,27 @@
         <p class="availability"><span></span>In Entwicklung · Noch nicht öffentlich verfügbar</p>
       </div>
 
-      <div class="visual" role="img" aria-label="Gestaltete Vorschau einer TheraRec Dashboard-Ansicht">
-        <div class="app-window">
-          <div class="window-bar">
-            <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-            <span class="window-label">TheraRec · Übersicht</span>
-            <span aria-hidden="true" style="color:#91a096;font-size:13px">•••</span>
-          </div>
-          <div class="dash-greeting"><small>DEIN PERSÖNLICHER ÜBERBLICK</small><strong>Schön, dass du da bist.</strong></div>
-          <div class="recording-panel">
-            <div class="record-icon" aria-hidden="true">◉</div>
-            <div><strong>Sitzung festhalten</strong><span>Eine Aufnahme starten und später in Ruhe aufbereiten</span></div>
-          </div>
-          <div class="dash-section"><strong>Dein Alltag im Blick</strong><span>Übersicht</span></div>
-          <div class="dash-row"><div class="dash-symbol" aria-hidden="true">✓</div><div><strong>Aufgaben und Übungen</strong><small>Eigene nächste Schritte organisieren</small></div></div>
-          <div class="dash-row"><div class="dash-symbol" aria-hidden="true">▦</div><div><strong>Termine und Notizen</strong><small>Kalender und persönliches Archiv</small></div></div>
-          <div class="dash-row"><div class="dash-symbol" aria-hidden="true">⌕</div><div><strong>Sitzungen wiederfinden</strong><small>Zusammenfassungen und Audioaufnahmen</small></div></div>
+      <div class="hero-product">
+        <img class="hero-screenshot" src="Screenshot_20261128_191043.jpg" alt="Original-Screenshot der TheraRec-App" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="product-gallery" id="screenshots">
+      <div class="container">
+        <div class="gallery-heading">
+          <div><div class="eyebrow">Einblicke in die Anwendung</div><h2>TheraRec, wie es heute aussieht.</h2></div>
+          <p>Originale Bildschirmaufnahmen aus der aktuellen App-Version. Keine nachgebauten Oberflächen und keine Konzeptgrafiken.</p>
         </div>
-        <div class="floating-note">Dein Tempo. Deine Übersicht.<span>Eine Vorschau – keine echte App-Aufnahme.</span></div>
+        <div class="screenshot-grid">
+          <figure><img src="Screenshot_20261128_191048.jpg" alt="Originaler TheraRec-App-Screenshot 2" loading="lazy"><figcaption>APP-ANSICHT 02</figcaption></figure>
+          <figure><img src="Screenshot_20261128_191054.jpg" alt="Originaler TheraRec-App-Screenshot 3" loading="lazy"><figcaption>APP-ANSICHT 03</figcaption></figure>
+          <figure><img src="Screenshot_20261128_191059.jpg" alt="Originaler TheraRec-App-Screenshot 4" loading="lazy"><figcaption>APP-ANSICHT 04</figcaption></figure>
+          <figure><img src="Screenshot_20261128_191107.jpg" alt="Originaler TheraRec-App-Screenshot 5" loading="lazy"><figcaption>APP-ANSICHT 05</figcaption></figure>
+          <figure><img src="Screenshot_20261128_191114.jpg" alt="Originaler TheraRec-App-Screenshot 6" loading="lazy"><figcaption>APP-ANSICHT 06</figcaption></figure>
+          <figure><img src="Screenshot_20261128_191239.jpg" alt="Originaler TheraRec-App-Screenshot 7" loading="lazy"><figcaption>APP-ANSICHT 07</figcaption></figure>
+          <figure><img src="Screenshot_20261128_191246.jpg" alt="Originaler TheraRec-App-Screenshot 8" loading="lazy"><figcaption>APP-ANSICHT 08</figcaption></figure>
+          <figure><img src="Screenshot_20261128_191252.jpg" alt="Originaler TheraRec-App-Screenshot 9" loading="lazy"><figcaption>APP-ANSICHT 09</figcaption></figure>
+        </div>
       </div>
     </section>
 
