@@ -368,11 +368,14 @@ h1, h2, h3, h4, p, figure { margin-top: 0; }
   --focus: var(--peach);
   position: relative;
   isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "title sofa"
+    "copy sofa";
   min-height: 100svh;
-  padding: clamp(108px, 14vh, 158px) var(--gutter) 0;
+  padding: clamp(120px, 17vh, 170px) 0 clamp(34px, 5vh, 54px);
   overflow: hidden;
   color: var(--peach);
   background:
@@ -384,8 +387,8 @@ h1, h2, h3, h4, p, figure { margin-top: 0; }
   content: "";
   position: absolute;
   z-index: -1;
-  left: 50%;
-  bottom: -42%;
+  left: 68%;
+  bottom: -38%;
   width: min(1150px, 125vw);
   aspect-ratio: 1;
   border-radius: 50%;
@@ -403,31 +406,37 @@ h1, h2, h3, h4, p, figure { margin-top: 0; }
   background: linear-gradient(to top, rgba(22, 6, 6, 0.8), rgba(22, 6, 6, 0));
 }
 .hero-title {
+  grid-area: title;
+  align-self: center;
+  justify-self: start;
   position: relative;
   z-index: 3;
   margin: 0;
-  padding-right: 0.05em;
+  padding: 0 0.08em 0 var(--gutter);
   color: var(--peach);
   font-family: var(--display);
-  font-size: clamp(52px, 22vw, 400px);
+  font-size: clamp(76px, 12.8vw, 210px);
   font-weight: 400;
-  line-height: 0.78;
-  letter-spacing: -0.06em;
-  text-align: center;
+  line-height: 0.8;
+  letter-spacing: -0.055em;
+  text-align: left;
   white-space: nowrap;
   text-shadow: 0 26px 70px rgba(30, 7, 7, 0.38);
   opacity: 0;
   transform: translateY(34px);
   animation: heroIn 1.1s var(--ease) 0.12s forwards;
 }
+/* Couch: rechte Hälfte, ragt bewusst über den rechten Bildrand hinaus */
 .hero-sofa {
+  grid-area: sofa;
   position: relative;
   z-index: 2;
-  align-self: flex-end;
-  width: min(1560px, 108vw);
+  align-self: center;
+  justify-self: end;
+  width: clamp(900px, 78vw, 1500px);
+  max-width: none;
   aspect-ratio: 2.5 / 1;
-  margin-top: clamp(-190px, -11vw, -70px);
-  margin-right: clamp(-80px, -3vw, -20px);
+  margin: 0 clamp(-420px, -20vw, -160px) 0 0;
   opacity: 0;
   transform: translateY(46px) scale(0.97);
   animation: sofaIn 1.3s var(--ease) 0.36s forwards;
@@ -498,19 +507,20 @@ h1, h2, h3, h4, p, figure { margin-top: 0; }
 .is-3d .couch-hint { opacity: 1; transform: translate(-50%, 0); }
 .is-3d.is-touched .couch-hint { opacity: 0; transform: translate(-50%, 6px); transition-delay: 0s; transition-duration: 0.3s; }
 .hero-foot {
-  position: absolute;
-  left: var(--gutter);
-  right: var(--gutter);
-  bottom: clamp(26px, 4.5vh, 46px);
+  grid-area: copy;
+  position: relative;
   z-index: 5;
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  justify-content: flex-start;
   align-items: flex-end;
-  gap: 30px;
+  gap: 20px 28px;
+  padding: 0 var(--gutter);
   pointer-events: none;
 }
 .hero-foot > * { pointer-events: auto; }
 .hero-copy {
+  flex: 0 1 350px;
   max-width: 350px;
   opacity: 0;
   animation: fadeUp 0.9s var(--ease) 0.72s forwards;
@@ -1196,11 +1206,11 @@ h1, h2, h3, h4, p, figure { margin-top: 0; }
 .closing-copy > p { max-width: 450px; margin: 0 0 28px; color: rgba(255, 224, 207, 0.88); font-size: 17px; line-height: 1.66; }
 .closing-art {
   position: relative;
-  width: 150%;
+  width: 240%;
   max-width: none;
   justify-self: end;
   aspect-ratio: 2.5 / 1;
-  margin: -10px -38% -16% 0;
+  margin: -12% -72% -26% 0;
   rotate: -2deg;
   pointer-events: none;
 }
@@ -1278,10 +1288,13 @@ h1, h2, h3, h4, p, figure { margin-top: 0; }
 /* ==========================================================================
    Responsive
    ========================================================================== */
-@media (max-width: 1180px) and (min-width: 861px) {
-  .hero-sofa { width: 72vw; margin-right: -12px; }
-  .hero-copy { max-width: 315px; }
+@media (max-width: 1180px) and (min-width: 1001px) {
+  .hero-copy { flex-basis: 315px; max-width: 315px; }
   .hero-copy p { font-size: 15px; }
+}
+
+@media (max-width: 1180px) and (min-width: 861px) {
+  .closing-art { margin-right: -100%; }
 }
 
 @media (max-width: 1000px) {
@@ -1302,16 +1315,16 @@ h1, h2, h3, h4, p, figure { margin-top: 0; }
   .fact:nth-child(n + 3) { padding-top: 26px; border-top: 1px solid var(--line-dark); }
 }
 
-@media (max-width: 860px) {
-  .hero { min-height: auto; padding: 108px var(--gutter) 38px; }
-  .hero-title { font-size: clamp(48px, 21.8vw, 175px); }
-  .hero-sofa { align-self: center; width: 124vw; max-width: none; margin: -6vw -12vw 0; }
+@media (max-width: 1000px) {
+  .hero { display: flex; flex-direction: column; align-items: stretch; min-height: auto; padding: 104px 0 38px; }
+  .hero-title { align-self: flex-start; font-size: clamp(56px, 19vw, 150px); padding: 0 var(--gutter); }
+  .hero-sofa { align-self: flex-end; width: clamp(520px, 128vw, 980px); margin: 8px -34vw 0 0; }
   .hero::after { height: 52%; }
-  .hero-foot { position: relative; inset: auto; flex-direction: column; align-items: flex-start; gap: 22px; width: 100%; margin-top: 10px; }
-  .hero-copy { max-width: 460px; }
+  .hero-foot { position: relative; inset: auto; flex-direction: column; align-items: flex-start; gap: 22px; width: 100%; margin-top: 22px; }
+  .hero-copy { flex: 0 1 auto; max-width: 460px; }
   .hero-meta { display: none; }
   .closing-grid { grid-template-columns: 1fr; }
-  .closing-art { width: 132%; margin: 0 -16% -10%; justify-self: center; }
+  .closing-art { width: 150%; margin: 0 -30% -10%; justify-self: center; rotate: -1.5deg; }
 }
 
 @media (max-width: 640px) {
@@ -1346,12 +1359,13 @@ h1, h2, h3, h4, p, figure { margin-top: 0; }
   .faq-answer { padding-right: 0; }
   .closing-art { margin-bottom: -6%; }
   .footer-row { align-items: flex-start; flex-direction: column; }
-  .hero-sofa { width: 140vw; margin: -6vw -20vw 0; }
+  .hero { padding-top: 96px; }
+  .hero-title { font-size: clamp(52px, 19.5vw, 140px); }
   .hero-actions .btn { min-height: 48px; padding: 13px 20px; font-size: 14px; }
 }
 
 @media (max-width: 380px) {
-  .hero-title { font-size: 21.5vw; }
+  .hero-title { font-size: 19.5vw; }
   .seg-btn { padding-inline: 14px; font-size: 12.5px; }
   .btn { font-size: 14px; padding-inline: 19px; }
 }
