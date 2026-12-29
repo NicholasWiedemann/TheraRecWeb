@@ -13,7 +13,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -69,7 +78,9 @@
     <section class="hero" id="start" aria-labelledby="hero-title">
       <h1 class="hero-title" id="hero-title">TheraRec</h1>
       <div class="hero-sofa" aria-hidden="true">
-        <img src="assets/couch-hero.webp" width="1037" height="369" alt="" decoding="async">
+        <img class="couch-fallback" src="assets/couch-hero.webp" width="1037" height="369" alt="" decoding="async">
+        <div class="couch-stage" data-couch data-couch-mode="hero"></div>
+        <span class="couch-hint"><i></i> Ziehen zum Drehen</span>
       </div>
       <div class="hero-foot">
         <div class="hero-copy">
@@ -444,7 +455,8 @@
           <a class="btn btn--peach" href="https://github.com/NicholasWiedemann/TheraRecWeb/issues">Feedback auf GitHub geben <span class="arrow" aria-hidden="true">↗</span></a>
         </div>
         <div class="closing-art reveal" style="--d:.12s" aria-hidden="true">
-          <img src="assets/couch-hero.webp" width="1037" height="369" alt="" loading="lazy" decoding="async">
+          <img class="couch-fallback" src="assets/couch-hero.webp" width="1037" height="369" alt="" loading="lazy" decoding="async">
+          <div class="couch-stage" data-couch data-couch-mode="closing"></div>
         </div>
       </div>
     </section>
@@ -476,5 +488,6 @@
   </div>
 
   <script src="assets/site.js"></script>
+  <script type="module" src="assets/couch3d.js"></script>
 </body>
 </html>
