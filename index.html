@@ -3,3103 +3,478 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3efe6">
+  <meta name="theme-color" content="#5C241F">
   <meta name="description" content="TheraRec ist eine digitale Anwendung, die Menschen dabei unterstützt, Therapiesitzungen, Gedanken und nächste Schritte im Blick zu behalten.">
   <meta property="og:title" content="TheraRec – Zwischen den Sitzungen weiterdenken">
   <meta property="og:description" content="Ein ruhiger Ort für Sitzungen, Gedanken und nächste Schritte.">
   <meta property="og:type" content="website">
   <title>TheraRec – Zwischen den Sitzungen weiterdenken</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='28%25' r='80%25'%3E%3Cstop offset='0' stop-color='%23F5A5B5'/%3E%3Cstop offset='.4' stop-color='%239B2345'/%3E%3Cstop offset='1' stop-color='%234A0E21'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='15' fill='url(%23g)'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      color-scheme: light;
-      --paper: #f3efe6;
-      --paper-elevated: #faf7f0;
-      --ink: #1b1d1b;
-      --ink-soft: #575852;
-      --ink-faint: #8a8980;
-      --dark-bg: #1c221d;
-      --dark-surface: #252c26;
-      --dark-ink: #f4f1ea;
-      --dark-muted: #b6b7ae;
-      --lime: #d8e552;
-      --lime-hover: #e2ee67;
-      --tile-sage: #5c7566;
-      --tile-ochre: #c89342;
-      --tile-slate: #4f6672;
-      --tile-clay: #9e624d;
-      --line: rgba(27, 29, 27, 0.14);
-      --line-dark: rgba(244, 241, 234, 0.18);
-      --serif: "Newsreader", Georgia, "Times New Roman", serif;
-      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-      --max: 1200px;
-      --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-
-    body {
-      margin: 0;
-      background-color: var(--paper);
-      color: var(--ink);
-      font-family: var(--sans);
-      font-size: 16px;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    /* Subtile Papier-Körnung */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 90;
-      opacity: 0.34;
-      background-image: radial-gradient(rgba(27, 29, 27, 0.085) 0.65px, transparent 0.65px);
-      background-size: 18px 18px;
-    }
-
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; cursor: pointer; background: none; border: none; color: inherit; }
-    h1, h2, h3, p { margin-top: 0; }
-
-    .container {
-      width: min(var(--max), calc(100% - 64px));
-      margin-inline: auto;
-    }
-
-    /* ==========================================================================
-       GENERISCHE EINFLUG- & REVEAL-KLASSEN (wie im Video)
-       ========================================================================== */
-    .reveal-up {
-      opacity: 0;
-      transform: translate3d(0, 44px, 0);
-      transition: opacity 0.95s var(--ease-editorial), transform 1.05s var(--ease-editorial);
-      will-change: transform, opacity;
-    }
-    .reveal-up.is-in {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-    }
-
-    .reveal-left {
-      opacity: 0;
-      transform: translate3d(-52px, 0, 0);
-      transition: opacity 0.95s var(--ease-editorial), transform 1.05s var(--ease-editorial);
-      will-change: transform, opacity;
-    }
-    .reveal-left.is-in {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-    }
-
-    .reveal-right {
-      opacity: 0;
-      transform: translate3d(52px, 0, 0);
-      transition: opacity 0.95s var(--ease-editorial), transform 1.05s var(--ease-editorial);
-      will-change: transform, opacity;
-    }
-    .reveal-right.is-in {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-    }
-
-    .reveal-scale {
-      opacity: 0;
-      transform: scale(0.92) translate3d(0, 28px, 0);
-      transition: opacity 0.95s var(--ease-editorial), transform 1.1s var(--ease-editorial);
-      will-change: transform, opacity;
-    }
-    .reveal-scale.is-in {
-      opacity: 1;
-      transform: scale(1) translate3d(0, 0, 0);
-    }
-
-    /* Zeilen-Maske für Überschriften (wie 00:03 & 00:15 im Video) */
-    .line-mask {
-      display: block;
-      overflow: hidden;
-    }
-    .line-mask > span {
-      display: block;
-      transform: translate3d(0, 110%, 0);
-      transition: transform 1.05s var(--ease-editorial);
-      will-change: transform;
-    }
-    .is-in .line-mask > span,
-    .line-mask.is-in > span {
-      transform: translate3d(0, 0, 0);
-    }
-    .delay-1 { transition-delay: 0.1s !important; }
-    .delay-2 { transition-delay: 0.2s !important; }
-    .delay-3 { transition-delay: 0.3s !important; }
-    .delay-4 { transition-delay: 0.42s !important; }
-
-    /* ==========================================================================
-       SCHWEBENDER HEADER, SCROLL-SKALA & UNTERER KAPITEL-DOCK
-       ========================================================================== */
-    .top-bar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 50;
-      padding: 20px 32px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      pointer-events: none;
-    }
-    .top-bar > * { pointer-events: auto; }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 7px 14px;
-      background: rgba(243, 239, 230, 0.86);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      font-family: var(--serif);
-      font-size: 18px;
-      letter-spacing: -0.01em;
-    }
-
-    .brand-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--lime);
-      border: 1px solid var(--ink);
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 13px;
-      background: rgba(243, 239, 230, 0.86);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-    }
-
-    .status-pill .lime-indicator {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--lime);
-      box-shadow: 0 0 0 1px rgba(27, 29, 27, 0.35);
-      animation: pulseLime 2.4s infinite ease-in-out;
-    }
-
-    @keyframes pulseLime {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.3); opacity: 0.7; }
-    }
-
-    .menu-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 16px;
-      background: rgba(243, 239, 230, 0.9);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
-    .menu-btn:hover { background: var(--paper-elevated); border-color: var(--ink); }
-
-    /* Vollbild-Menü Overlay */
-    .menu-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 70;
-      background: var(--dark-bg);
-      color: var(--dark-ink);
-      display: grid;
-      grid-template-rows: auto 1fr auto;
-      padding: 24px 32px 36px;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.35s ease, visibility 0.35s ease;
-    }
-    .menu-overlay.open { opacity: 1; visibility: visible; }
-    .menu-overlay-head { display: flex; justify-content: space-between; align-items: center; }
-
-    .menu-close {
-      padding: 8px 16px;
-      border: 1px solid var(--line-dark);
-      border-radius: 999px;
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--dark-ink);
-    }
-    .menu-close:hover { background: var(--lime); color: var(--ink); border-color: var(--lime); }
-
-    .menu-links {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 12px;
-      max-width: 820px;
-      margin-inline: auto;
-      width: 100%;
-    }
-    .menu-links a {
-      display: flex;
-      align-items: baseline;
-      gap: 20px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--line-dark);
-      font-family: var(--serif);
-      font-size: clamp(26px, 3.8vw, 44px);
-      font-weight: 300;
-      transition: color 0.2s ease, padding-left 0.25s ease;
-    }
-    .menu-links a span { font-family: var(--mono); font-size: 12px; color: var(--lime); }
-    .menu-links a:hover { color: var(--lime); padding-left: 12px; }
-
-    .menu-overlay-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--dark-muted);
-    }
-
-    /* Rechte Scroll-Skala mit laufendem Marker */
-    .scroll-rail {
-      position: fixed;
-      right: 22px;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 40;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 9px;
-      padding: 12px 7px;
-      background: rgba(243, 239, 230, 0.85);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-    }
-    .rail-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: rgba(27, 29, 27, 0.25);
-      transition: transform 0.25s ease, background 0.25s ease;
-    }
-    .rail-dot.active {
-      background: var(--ink);
-      transform: scale(1.45);
-      box-shadow: 0 0 0 3px var(--lime);
-    }
-
-    /* Unterer Fortschritts-Dock */
-    .bottom-dock {
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 45;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px;
-      background: rgba(250, 247, 240, 0.92);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      box-shadow: 0 10px 30px rgba(27, 29, 27, 0.08);
-    }
-    .dock-counter {
-      padding: 6px 12px;
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.04em;
-      color: var(--ink-soft);
-      white-space: nowrap;
-    }
-    .dock-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 14px;
-      background: var(--ink);
-      color: var(--paper);
-      border-radius: 999px;
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      transition: background 0.2s ease, color 0.2s ease;
-      white-space: nowrap;
-    }
-    .dock-cta:hover { background: var(--lime); color: var(--ink); }
-
-    /* Dekorative Farbkacheln */
-    .color-tile { display: inline-block; width: 22px; height: 16px; border-radius: 1px; }
-    .tile-sage { background: var(--tile-sage); }
-    .tile-ochre { background: var(--tile-ochre); }
-    .tile-slate { background: var(--tile-slate); }
-    .tile-clay { background: var(--tile-clay); }
-    .tile-lime { background: var(--lime); }
-
-    /* ==========================================================================
-       [01] HERO MIT EINFLIEGENDEM RADIAL-ORBIT (00:00–00:02 im Video)
-       ========================================================================== */
-    .hero-stage {
-      position: relative;
-      min-height: 116vh;
-      padding: 110px 24px 120px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      border-bottom: 1px solid var(--line);
-      overflow: hidden;
-    }
-
-    .orbit-wrapper {
-      position: relative;
-      width: min(1160px, 100%);
-      min-height: 780px;
-      display: grid;
-      place-items: center;
-    }
-
-    .orbit-ring-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
-
-    .orbit-ring-svg circle {
-      transform-origin: center;
-      opacity: 0;
-      transform: scale(0.72);
-      transition: opacity 1.3s var(--ease-editorial) 0.25s, transform 1.5s var(--ease-editorial) 0.25s;
-    }
-    .hero-stage.is-loaded .orbit-ring-svg circle {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    .hero-center {
-      position: relative;
-      z-index: 5;
-      max-width: 590px;
-      padding: 24px;
-    }
-
-    .hero-intro-whisper {
-      font-family: var(--serif);
-      font-size: 17px;
-      color: var(--ink-soft);
-      margin-bottom: 10px;
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.8s var(--ease-editorial), transform 0.8s var(--ease-editorial);
-    }
-    .hero-stage.is-loaded .hero-intro-whisper {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .index-tag {
-      display: inline-block;
-      margin-bottom: 14px;
-      font-family: var(--mono);
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      color: var(--ink-soft);
-    }
-
-    .hero-center h1 {
-      margin: 0 0 18px;
-      font-family: var(--serif);
-      font-size: clamp(36px, 4.8vw, 62px);
-      font-weight: 300;
-      line-height: 1.12;
-      letter-spacing: -0.02em;
-      opacity: 0;
-      transform: translateY(24px) scale(0.97);
-      transition: opacity 1s var(--ease-editorial) 0.2s, transform 1.1s var(--ease-editorial) 0.2s;
-    }
-    .hero-stage.is-loaded .hero-center h1 {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    .hero-center h1 em { font-style: italic; color: var(--tile-sage); }
-
-    .hero-center p.hero-sub {
-      margin: 0 auto 26px;
-      max-width: 440px;
-      color: var(--ink-soft);
-      font-size: 15.5px;
-      line-height: 1.7;
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 1s var(--ease-editorial) 0.35s, transform 1s var(--ease-editorial) 0.35s;
-    }
-    .hero-stage.is-loaded .hero-center p.hero-sub {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .hero-links {
-      display: inline-flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 14px;
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 1s var(--ease-editorial) 0.48s, transform 1s var(--ease-editorial) 0.48s;
-    }
-    .hero-stage.is-loaded .hero-links {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .pill-button {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 20px;
-      background: var(--lime);
-      color: var(--ink);
-      border: 1px solid rgba(27, 29, 27, 0.25);
-      border-radius: 999px;
-      font-family: var(--mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-    .pill-button:hover { background: var(--lime-hover); transform: translateY(-1px); }
-
-    .pill-button-ghost {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 20px;
-      background: transparent;
-      color: var(--ink);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      font-family: var(--mono);
-      font-size: 11.5px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-    .pill-button-ghost:hover { border-color: var(--ink); background: rgba(255, 255, 255, 0.45); }
-
-    /* Orbit-Karten: starten zentriert/skaliert und fliegen beim Laden auf ihre Positionen */
-    .orbit-item {
-      position: absolute;
-      z-index: 3;
-      will-change: transform, opacity;
-      opacity: 0;
-      transition: opacity 1.15s var(--ease-editorial), transform 1.35s var(--ease-editorial);
-    }
-
-    .orbit-shot {
-      width: 108px;
-      height: 188px;
-      padding: 3px;
-      background: #fff;
-      border: 1px solid var(--line);
-      box-shadow: 0 10px 26px rgba(27, 29, 27, 0.09);
-      cursor: zoom-in;
-      overflow: hidden;
-    }
-    .orbit-shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .orbit-shot:hover {
-      z-index: 12;
-      box-shadow: 0 18px 38px rgba(27, 29, 27, 0.18);
-    }
-
-    /* Zielkoordinaten auf dem Ring + Einflug-Startvektor (--fly-x, --fly-y) */
-    .pos-1 { top: 1%; left: 45%; --fly-x: 0px; --fly-y: 140px; transition-delay: 0.22s; }
-    .pos-2 { top: 9%; right: 13%; --fly-x: -140px; --fly-y: 110px; transition-delay: 0.30s; }
-    .pos-3 { top: 34%; right: 1%; --fly-x: -180px; --fly-y: 20px; transition-delay: 0.38s; }
-    .pos-4 { bottom: 23%; right: 3%; --fly-x: -160px; --fly-y: -80px; transition-delay: 0.46s; }
-    .pos-5 { bottom: 1%; right: 20%; --fly-x: -110px; --fly-y: -140px; transition-delay: 0.54s; }
-    .pos-6 { bottom: 1%; left: 34%; --fly-x: 50px; --fly-y: -150px; transition-delay: 0.62s; }
-    .pos-7 { bottom: 22%; left: 3%; --fly-x: 160px; --fly-y: -90px; transition-delay: 0.70s; }
-    .pos-8 { top: 22%; left: 2%; --fly-x: 165px; --fly-y: 75px; transition-delay: 0.78s; }
-
-    .tile-pos-1 { top: 13%; left: 24%; --fly-x: 95px; --fly-y: 95px; transition-delay: 0.28s; }
-    .tile-pos-2 { top: 47%; right: 13%; width: 18px; height: 26px; --fly-x: -110px; --fly-y: 0px; transition-delay: 0.44s; }
-    .tile-pos-3 { bottom: 13%; left: 22%; width: 28px; height: 20px; --fly-x: 105px; --fly-y: -95px; transition-delay: 0.60s; }
-    .tile-pos-4 { top: 48%; left: 14%; width: 16px; height: 16px; --fly-x: 110px; --fly-y: 0px; transition-delay: 0.74s; }
-
-    .orbit-item:not(.is-landed) {
-      opacity: 0;
-      transform: translate3d(var(--fly-x, 0px), var(--fly-y, 40px), 0) scale(0.45);
-    }
-    .orbit-item.is-landed {
-      opacity: 1;
-      transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1);
-    }
-
-    /* ==========================================================================
-       [02] EDITORIAL STATEMENT & KERNFUNKTIONEN (00:03 & 00:14–00:15)
-       ========================================================================== */
-    .editorial-section {
-      padding: 130px 0;
-      border-bottom: 1px solid var(--line);
-      position: relative;
-      overflow: hidden;
-    }
-
-    /* Schwebende Parallax-Farbkacheln im Hintergrund */
-    .bg-float-tile {
-      position: absolute;
-      pointer-events: none;
-      will-change: transform;
-      opacity: 0.85;
-    }
-
-    .statement-block {
-      max-width: 840px;
-      margin-bottom: 92px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .statement-block h2 {
-      font-family: var(--serif);
-      font-size: clamp(32px, 4.3vw, 54px);
-      font-weight: 300;
-      line-height: 1.14;
-      letter-spacing: -0.02em;
-      margin: 12px 0 24px;
-    }
-
-    .statement-block h2 .muted-line {
-      color: var(--ink-faint);
-      font-style: italic;
-    }
-
-    /* Inline Pill-Badge mitten im Satz wie "GALLUP" im Video bei 00:03 */
-    .inline-pill-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 3px 13px;
-      margin-inline: 4px;
-      background: var(--ink);
-      color: var(--paper);
-      border-radius: 999px;
-      font-family: var(--mono);
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      vertical-align: middle;
-      transform: translateY(-3px);
-    }
-    .inline-pill-tag i {
-      display: inline-block;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--lime);
-    }
-
-    .statement-block p {
-      max-width: 600px;
-      font-size: 17px;
-      color: var(--ink-soft);
-      line-height: 1.75;
-    }
-
-    .editorial-list {
-      border-top: 1px solid var(--line);
-      position: relative;
-      z-index: 2;
-    }
-
-    .editorial-row {
-      display: grid;
-      grid-template-columns: 160px 1.1fr 1.2fr;
-      gap: 32px;
-      align-items: baseline;
-      padding: 40px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .row-num {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--ink-soft);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .row-num .lime-pill {
-      padding: 3px 9px;
-      background: var(--lime);
-      border-radius: 999px;
-      color: var(--ink);
-      font-weight: 700;
-      font-size: 11px;
-    }
-
-    .editorial-row h3 {
-      margin: 0;
-      font-family: var(--serif);
-      font-size: clamp(26px, 2.8vw, 38px);
-      font-weight: 300;
-      line-height: 1.18;
-    }
-    .editorial-row h3 em { font-style: italic; }
-
-    .editorial-row p {
-      margin: 0;
-      color: var(--ink-soft);
-      font-size: 15.5px;
-      line-height: 1.7;
-    }
-
-    /* ==========================================================================
-       [03] DEV-BUILDS GALERIE (Versetzte Karten + horizontaler & vertikaler Fly-In)
-       ========================================================================== */
-    .builds-section {
-      padding: 120px 0;
-      border-bottom: 1px solid var(--line);
-      overflow: hidden;
-    }
-
-    .builds-header {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 48px;
-      align-items: end;
-      margin-bottom: 48px;
-    }
-
-    .builds-header h2 {
-      margin: 10px 0 0;
-      font-family: var(--serif);
-      font-size: clamp(30px, 3.8vw, 46px);
-      font-weight: 300;
-      line-height: 1.14;
-    }
-
-    .dev-notice-box {
-      padding: 18px 20px;
-      background: var(--paper-elevated);
-      border: 1px solid var(--line);
-      font-size: 13.5px;
-      color: var(--ink-soft);
-      line-height: 1.6;
-    }
-
-    .dev-notice-badge {
-      display: inline-block;
-      margin-bottom: 8px;
-      padding: 2px 9px;
-      background: var(--lime);
-      border-radius: 999px;
-      font-family: var(--mono);
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--ink);
-      text-transform: uppercase;
-    }
-
-    .builds-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 24px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--line);
-      font-family: var(--mono);
-      font-size: 11.5px;
-      color: var(--ink-soft);
-    }
-
-    .builds-nav { display: flex; gap: 8px; }
-
-    .circle-arrow {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      display: grid;
-      place-items: center;
-      font-size: 15px;
-      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-    }
-    .circle-arrow:hover { background: var(--lime); border-color: var(--ink); transform: scale(1.06); }
-
-    .screenshot-strip {
-      display: flex;
-      gap: 28px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      padding: 12px 4px 28px;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(27, 29, 27, 0.28) transparent;
-    }
-
-    .shot-card {
-      flex: 0 0 350px;
-      scroll-snap-align: start;
-      margin: 0;
-      position: relative;
-      opacity: 0;
-      transform: translate3d(60px, 36px, 0);
-      transition: opacity 0.85s var(--ease-editorial), transform 0.95s var(--ease-editorial);
-      will-change: transform, opacity;
-    }
-    .shot-card.is-in {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-    }
-    .shot-card:nth-child(even).is-in {
-      transform: translate3d(0, 28px, 0);
-    }
-
-    .shot-frame {
-      position: relative;
-      padding: 12px;
-      background: var(--paper-elevated);
-      border: 1px solid var(--line);
-      transition: border-color 0.25s ease, transform 0.3s var(--ease-editorial), box-shadow 0.3s ease;
-    }
-    .shot-card:hover .shot-frame {
-      border-color: var(--ink);
-      transform: translateY(-6px);
-      box-shadow: 0 16px 34px rgba(27, 29, 27, 0.09);
-    }
-    .shot-frame img { display: block; width: 100%; height: auto; cursor: zoom-in; }
-
-    .shot-meta {
-      margin-top: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--ink-soft);
-    }
-
-    .shot-pill {
-      padding: 2px 8px;
-      background: var(--lime);
-      color: var(--ink);
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 10px;
-    }
-
-    /* ==========================================================================
-       [04] EXPANDIERENDE DUNKLE BÜHNE + ANIMIERTE SVG-KREISBÖGEN (00:04–00:06)
-       ========================================================================== */
-    .expand-stage-wrap {
-      padding: 40px 0;
-      background: var(--paper);
-    }
-
-    .dark-flow-section {
-      background: var(--dark-bg);
-      color: var(--dark-ink);
-      padding: 120px 0;
-      position: relative;
-      width: min(92%, 1160px);
-      margin-inline: auto;
-      border-radius: 4px;
-      transition: width 0.8s var(--ease-editorial), border-radius 0.8s var(--ease-editorial);
-      will-change: width;
-    }
-
-    .dark-flow-section.is-expanded {
-      width: 100%;
-      border-radius: 0;
-    }
-
-    .dark-header {
-      max-width: 680px;
-      margin-bottom: 72px;
-    }
-    .dark-header .index-tag { color: var(--lime); }
-
-    .dark-header h2 {
-      font-family: var(--serif);
-      font-size: clamp(32px, 4.2vw, 50px);
-      font-weight: 300;
-      line-height: 1.14;
-      margin: 8px 0 18px;
-    }
-
-    .dark-header p {
-      color: var(--dark-muted);
-      font-size: 16px;
-      line-height: 1.75;
-    }
-
-    .radial-steps {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 32px;
-    }
-
-    .radial-card {
-      padding: 38px 28px;
-      background: var(--dark-surface);
-      border: 1px solid var(--line-dark);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-
-    .radial-dial {
-      position: relative;
-      width: 164px;
-      height: 164px;
-      margin-bottom: 28px;
-      display: grid;
-      place-items: center;
-    }
-
-    .radial-dial svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      transform: rotate(-90deg);
-    }
-
-    /* Animierter weißer Kreisbogen + Endpunkt wie bei 00:06 & 00:12 im Video */
-    .dial-arc {
-      stroke-dasharray: 327;
-      stroke-dashoffset: 327;
-      transition: stroke-dashoffset 1.45s var(--ease-editorial) 0.25s;
-    }
-    .radial-card.is-in .dial-arc {
-      stroke-dashoffset: var(--target-offset, 0);
-    }
-
-    .dial-center-pill {
-      position: relative;
-      z-index: 2;
-      padding: 6px 14px;
-      background: var(--lime);
-      color: var(--ink);
-      border-radius: 999px;
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 700;
-      transform: scale(0.7);
-      opacity: 0;
-      transition: transform 0.75s var(--ease-editorial) 0.35s, opacity 0.75s ease 0.35s;
-    }
-    .radial-card.is-in .dial-center-pill {
-      transform: scale(1);
-      opacity: 1;
-    }
-
-    .radial-card h3 {
-      font-family: var(--serif);
-      font-size: 25px;
-      font-weight: 300;
-      margin: 0 0 12px;
-      color: #fff;
-    }
-
-    .radial-card p {
-      margin: 0;
-      font-size: 14.5px;
-      color: var(--dark-muted);
-      line-height: 1.7;
-    }
-
-    /* ==========================================================================
-       [05] ZENTRIERTE PAPIER-BÜHNE (wie "Let's go deeper" bei 00:10 im Video)
-       ========================================================================== */
-    .example-stage {
-      padding: 130px 0;
-      border-bottom: 1px solid var(--line);
-      position: relative;
-    }
-
-    .example-grid {
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 64px;
-      align-items: center;
-    }
-
-    .example-intro h2 {
-      font-family: var(--serif);
-      font-size: clamp(30px, 3.6vw, 44px);
-      font-weight: 300;
-      line-height: 1.15;
-      margin: 10px 0 18px;
-    }
-
-    .example-intro p {
-      color: var(--ink-soft);
-      font-size: 15.5px;
-      line-height: 1.75;
-      margin-bottom: 26px;
-    }
-
-    .segmented-switch {
-      display: inline-flex;
-      padding: 4px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: var(--paper-elevated);
-    }
-
-    .seg-btn {
-      padding: 9px 18px;
-      border-radius: 999px;
-      font-family: var(--mono);
-      font-size: 11.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--ink-soft);
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-    .seg-btn.active { background: var(--lime); color: var(--ink); font-weight: 700; }
-
-    .editorial-sheet {
-      padding: 40px 44px;
-      background: var(--paper-elevated);
-      border: 1px solid var(--line);
-      box-shadow: 0 22px 54px rgba(27, 29, 27, 0.06);
-      position: relative;
-    }
-
-    .sheet-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 16px;
-      margin-bottom: 22px;
-      border-bottom: 1px solid var(--line);
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--ink-soft);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .sheet-body {
-      font-family: var(--serif);
-      font-size: 21px;
-      font-weight: 300;
-      line-height: 1.6;
-      color: var(--ink);
-      animation: fadeSheet 0.45s var(--ease-editorial);
-    }
-
-    @keyframes fadeSheet {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .sheet-body h3 {
-      font-family: var(--mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-soft);
-      margin: 0 0 8px;
-    }
-    .sheet-body ul { margin: 0 0 22px; padding-left: 20px; font-size: 19px; }
-    .sheet-body .next-step-p { font-size: 19px; margin-bottom: 0; }
-
-    .sheet-footnote {
-      margin-top: 24px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
-      font-family: var(--sans);
-      font-size: 12.5px;
-      color: var(--ink-soft);
-    }
-
-    /* ==========================================================================
-       [06] DATENSCHUTZ & ZEICHNENDES VERZWEIGUNGS-SCHEMA (00:07 im Video)
-       ========================================================================== */
-    .privacy-editorial {
-      padding: 130px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .privacy-top {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 64px;
-      align-items: start;
-      margin-bottom: 64px;
-    }
-
-    .privacy-top h2 {
-      font-family: var(--serif);
-      font-size: clamp(32px, 3.8vw, 46px);
-      font-weight: 300;
-      line-height: 1.14;
-      margin: 10px 0 0;
-    }
-
-    .privacy-top p {
-      margin: 26px 0 0;
-      font-size: 16px;
-      color: var(--ink-soft);
-      line-height: 1.75;
-    }
-
-    .schema-box {
-      padding: 40px;
-      background: var(--dark-bg);
-      color: var(--dark-ink);
-      margin-bottom: 40px;
-      position: relative;
-    }
-
-    .schema-caption {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--dark-muted);
-      margin-bottom: 28px;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .schema-branches {
-      display: grid;
-      grid-template-columns: 1fr 80px 1.4fr;
-      gap: 0;
-      align-items: center;
-    }
-
-    /* Animiertes SVG-Verbindungskabel wie bei 00:07 */
-    .schema-connector {
-      width: 100%;
-      height: 160px;
-      display: block;
-    }
-    .schema-connector path {
-      stroke-dasharray: 220;
-      stroke-dashoffset: 220;
-      transition: stroke-dashoffset 1.35s var(--ease-editorial) 0.3s;
-    }
-    .schema-box.is-in .schema-connector path {
-      stroke-dashoffset: 0;
-    }
-
-    .schema-node {
-      padding: 22px;
-      border: 1px solid var(--line-dark);
-      background: var(--dark-surface);
-    }
-
-    .schema-node-tag {
-      display: inline-block;
-      padding: 3px 10px;
-      background: var(--lime);
-      color: var(--ink);
-      border-radius: 999px;
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .schema-node h3 {
-      font-family: var(--serif);
-      font-size: 22px;
-      font-weight: 300;
-      margin: 0 0 6px;
-    }
-
-    .schema-node p {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--dark-muted);
-      line-height: 1.6;
-    }
-
-    .schema-split {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-
-    .privacy-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
-    }
-
-    .privacy-card {
-      padding: 24px;
-      border: 1px solid var(--line);
-      background: var(--paper-elevated);
-    }
-
-    .privacy-card strong {
-      display: block;
-      font-family: var(--serif);
-      font-size: 20px;
-      font-weight: 400;
-      margin-bottom: 8px;
-    }
-
-    .privacy-card p {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--ink-soft);
-      line-height: 1.65;
-    }
-
-    .transparency-bar {
-      margin-top: 28px;
-      padding: 20px 24px;
-      border-left: 4px solid var(--lime);
-      background: var(--paper-elevated);
-      border-top: 1px solid var(--line);
-      border-right: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      font-size: 14px;
-      color: var(--ink-soft);
-      line-height: 1.7;
-    }
-    .transparency-bar strong { color: var(--ink); }
-
-    /* ==========================================================================
-       [07] STAND DER ENTWICKLUNG & ÜBER DAS PROJEKT
-       ========================================================================== */
-    .roadmap-editorial {
-      padding: 120px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .roadmap-editorial h2 {
-      font-family: var(--serif);
-      font-size: clamp(30px, 3.8vw, 46px);
-      font-weight: 300;
-      line-height: 1.14;
-      margin: 10px 0 16px;
-      max-width: 680px;
-    }
-
-    .roadmap-lead {
-      max-width: 620px;
-      color: var(--ink-soft);
-      margin-bottom: 48px;
-    }
-
-    .roadmap-cols {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-    }
-
-    .roadmap-card {
-      padding: 32px;
-      border: 1px solid var(--line);
-      background: var(--paper-elevated);
-    }
-
-    .roadmap-card .step-pill {
-      display: inline-block;
-      padding: 3px 10px;
-      background: var(--lime);
-      border-radius: 999px;
-      font-family: var(--mono);
-      font-size: 10.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-
-    .roadmap-card h3 {
-      font-family: var(--serif);
-      font-size: 24px;
-      font-weight: 300;
-      margin: 0 0 10px;
-    }
-
-    .roadmap-card p {
-      margin: 0;
-      font-size: 14.5px;
-      color: var(--ink-soft);
-      line-height: 1.7;
-    }
-
-    .creator-editorial {
-      padding: 120px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .creator-wrap {
-      display: grid;
-      grid-template-columns: 200px 1fr;
-      gap: 56px;
-      align-items: center;
-      max-width: 900px;
-    }
-
-    .creator-photo-frame {
-      position: relative;
-      padding: 10px;
-      background: var(--paper-elevated);
-      border: 1px solid var(--line);
-    }
-    .creator-photo-frame img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
-    .creator-photo-frame .color-tile { position: absolute; bottom: -10px; right: -10px; }
-
-    .creator-text h2 {
-      font-family: var(--serif);
-      font-size: clamp(28px, 3.4vw, 42px);
-      font-weight: 300;
-      line-height: 1.16;
-      margin: 10px 0 18px;
-    }
-    .creator-text p {
-      color: var(--ink-soft);
-      font-size: 15.5px;
-      line-height: 1.75;
-      margin-bottom: 14px;
-    }
-
-    /* ==========================================================================
-       [08] HÄUFIGE FRAGEN & ABSCHLUSS
-       ========================================================================== */
-    .faq-editorial {
-      padding: 120px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .faq-split {
-      display: grid;
-      grid-template-columns: 0.85fr 1.15fr;
-      gap: 64px;
-      align-items: start;
-    }
-
-    .faq-split h2 {
-      font-family: var(--serif);
-      font-size: clamp(30px, 3.5vw, 44px);
-      font-weight: 300;
-      line-height: 1.15;
-      margin: 10px 0 16px;
-    }
-    .faq-split > div > p { color: var(--ink-soft); line-height: 1.75; }
-
-    .faq-items details { border-bottom: 1px solid var(--line); padding: 20px 0; }
-    .faq-items details:first-child { border-top: 1px solid var(--line); }
-
-    .faq-items summary {
-      list-style: none;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      font-family: var(--serif);
-      font-size: 21px;
-      font-weight: 400;
-    }
-    .faq-items summary::-webkit-details-marker { display: none; }
-
-    .faq-plus {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      display: grid;
-      place-items: center;
-      font-family: var(--mono);
-      font-size: 14px;
-      flex-shrink: 0;
-      transition: background 0.2s ease, transform 0.25s ease;
-    }
-    .faq-items details[open] .faq-plus {
-      background: var(--lime);
-      border-color: var(--ink);
-      transform: rotate(45deg);
-    }
-
-    .faq-items details p {
-      margin: 14px 0 0;
-      color: var(--ink-soft);
-      font-size: 15px;
-      line-height: 1.7;
-      max-width: 600px;
-    }
-
-    .closing-editorial { padding: 100px 0 130px; }
-
-    .closing-box {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 36px;
-      padding: 48px;
-      background: var(--paper-elevated);
-      border: 1px solid var(--line);
-    }
-    .closing-box h2 {
-      font-family: var(--serif);
-      font-size: clamp(26px, 3.2vw, 38px);
-      font-weight: 300;
-      margin: 0 0 8px;
-    }
-    .closing-box p { margin: 0; color: var(--ink-soft); }
-
-    footer {
-      padding: 28px 0 96px;
-      border-top: 1px solid var(--line);
-      font-family: var(--mono);
-      font-size: 11.5px;
-      color: var(--ink-soft);
-    }
-    .footer-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-    .footer-links a:hover { color: var(--ink); text-decoration: underline; }
-
-    /* Lightbox */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(20, 24, 21, 0.9);
-      display: none;
-      place-items: center;
-      padding: 24px;
-    }
-    .lightbox.open { display: grid; }
-    .lightbox-inner { position: relative; max-width: min(680px, 92vw); width: 100%; text-align: center; }
-    .lightbox-inner img {
-      width: 100%;
-      max-height: 88vh;
-      object-fit: contain;
-      background: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-    }
-    .lightbox-caption { margin-top: 12px; font-family: var(--mono); font-size: 11.5px; color: var(--dark-ink); }
-    .lightbox-close {
-      position: absolute;
-      top: -42px;
-      right: 0;
-      padding: 6px 12px;
-      background: var(--lime);
-      color: var(--ink);
-      border-radius: 999px;
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    /* Barrierefreiheit: reduzierte Bewegung respektieren */
-    @media (prefers-reduced-motion: reduce) {
-      .reveal-up, .reveal-left, .reveal-right, .reveal-scale,
-      .orbit-item, .shot-card, .line-mask > span, .dial-arc, .schema-connector path {
-        opacity: 1 !important;
-        transform: none !important;
-        stroke-dashoffset: 0 !important;
-        transition: none !important;
-      }
-    }
-
-    @media (max-width: 980px) {
-      .orbit-wrapper { min-height: auto; padding-block: 24px; }
-      .orbit-item, .orbit-ring-svg { display: none; }
-      .editorial-row { grid-template-columns: 1fr; gap: 12px; }
-      .builds-header, .example-grid, .privacy-top, .faq-split {
-        grid-template-columns: 1fr;
-        gap: 32px;
-      }
-      .schema-branches { grid-template-columns: 1fr; gap: 18px; }
-      .schema-connector { display: none; }
-      .radial-steps, .roadmap-cols { grid-template-columns: 1fr; }
-      .privacy-grid { grid-template-columns: repeat(2, 1fr); }
-      .scroll-rail { display: none; }
-    }
-
-    @media (max-width: 680px) {
-      .container { width: min(100% - 32px, var(--max)); }
-      .top-bar { padding: 14px 16px; }
-      .status-pill { display: none; }
-      .schema-split, .privacy-grid { grid-template-columns: 1fr; }
-      .creator-wrap { grid-template-columns: 1fr; gap: 24px; }
-      .creator-photo-frame { max-width: 150px; }
-      .closing-box { flex-direction: column; align-items: flex-start; padding: 28px; }
-      .editorial-sheet { padding: 24px; }
-      .bottom-dock { width: calc(100% - 32px); justify-content: space-between; }
-    }
-
-
-    /* ======================================================================
-       CINEMATIC SCROLL PASS – scroll-linked routes, depth and larger media
-       ====================================================================== */
-    main, footer {
-      position: relative;
-      z-index: 3;
-    }
-
-    .page-progress {
-      position: fixed;
-      inset: 0 0 auto;
-      z-index: 95;
-      height: 3px;
-      pointer-events: none;
-      overflow: hidden;
-    }
-    .page-progress span {
-      display: block;
-      width: 100%;
-      height: 100%;
-      background: var(--lime);
-      box-shadow: 0 0 14px rgba(216, 229, 82, 0.65);
-      transform: scaleX(0);
-      transform-origin: left center;
-      will-change: transform;
-    }
-
-    .scroll-flight-layer {
-      position: fixed;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      overflow: hidden;
-      opacity: 0.88;
-    }
-    .flight-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      overflow: visible;
-    }
-    .flight-track,
-    .flight-trace {
-      fill: none;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      vector-effect: non-scaling-stroke;
-    }
-    .flight-track {
-      stroke: rgba(92, 117, 102, 0.23);
-      stroke-width: 1;
-      stroke-dasharray: 2 7;
-      opacity: 0.7;
-    }
-    .flight-trace {
-      stroke-width: 1.25;
-      stroke-dasharray: 1;
-      stroke-dashoffset: 1;
-      opacity: 0.68;
-      filter: drop-shadow(0 0 4px rgba(92, 117, 102, 0.18));
-      transition: opacity 0.2s ease;
-    }
-    .route-sage { stroke: var(--tile-sage); }
-    .route-lime { stroke: #b6c52d; }
-    .route-ochre { stroke: var(--tile-ochre); }
-
-    .flight-token {
-      position: absolute;
-      left: 0;
-      top: 0;
-      opacity: 0;
-      will-change: left, top, transform, opacity;
-      filter: drop-shadow(0 10px 18px rgba(27, 29, 27, 0.15));
-    }
-    .flight-note {
-      width: 58px;
-      height: 43px;
-      border: 1px solid rgba(27, 29, 27, 0.18);
-      border-radius: 10px;
-      background: rgba(250, 247, 240, 0.92);
-      backdrop-filter: blur(8px);
-      box-shadow: 0 8px 26px rgba(27, 29, 27, 0.12);
-    }
-    .note-dot {
-      position: absolute;
-      top: 9px;
-      left: 9px;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--lime);
-      border: 1px solid rgba(27, 29, 27, 0.3);
-    }
-    .note-line {
-      position: absolute;
-      left: 22px;
-      height: 2px;
-      border-radius: 2px;
-      background: rgba(27, 29, 27, 0.3);
-    }
-    .note-line-one { top: 12px; width: 25px; }
-    .note-line-two { top: 21px; left: 9px; width: 36px; opacity: 0.62; }
-
-    .flight-spark {
-      width: 30px;
-      height: 30px;
-      display: grid;
-      place-items: center;
-    }
-    .flight-spark span {
-      display: block;
-      width: 24px;
-      height: 24px;
-      background: var(--lime);
-      border: 1px solid rgba(27, 29, 27, 0.36);
-      clip-path: polygon(50% 0%, 62% 35%, 100% 50%, 62% 64%, 50% 100%, 37% 64%, 0% 50%, 37% 35%);
-    }
-    .flight-orbit {
-      width: 38px;
-      height: 38px;
-      border: 1px solid rgba(79, 102, 114, 0.72);
-      border-radius: 50%;
-      background: rgba(250, 247, 240, 0.58);
-      backdrop-filter: blur(4px);
-      display: grid;
-      place-items: center;
-    }
-    .flight-orbit span {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--tile-slate);
-      box-shadow: 0 0 0 5px rgba(79, 102, 114, 0.12);
-    }
-
-    /* Die vorhandenen Karten bekommen mehr Tiefe und echte Scroll-Parallax. */
-    .hero-stage {
-      min-height: 116vh;
-    }
-    .orbit-wrapper {
-      width: min(1160px, 100%);
-      min-height: 780px;
-    }
-    .hero-center { max-width: 590px; }
-    .hero-center h1 { font-size: clamp(36px, 4.8vw, 62px); }
-    .orbit-shot {
-      width: 108px;
-      height: 188px;
-      border-radius: 7px;
-      padding: 4px;
-      box-shadow: 0 16px 38px rgba(27, 29, 27, 0.14);
-      transition: box-shadow 0.35s ease, border-color 0.35s ease;
-    }
-    .orbit-shot img { border-radius: 3px; }
-    .orbit-shot:hover { box-shadow: 0 24px 48px rgba(27, 29, 27, 0.22); }
-
-    .screenshot-strip {
-      gap: 34px;
-      padding: 20px 8px 42px;
-      scroll-padding-inline: 8px;
-    }
-    .shot-card {
-      flex-basis: 350px;
-      filter: blur(7px);
-      transition: opacity 0.9s var(--ease-editorial), transform 1s var(--ease-editorial), filter 0.9s var(--ease-editorial);
-    }
-    .shot-card.is-in { filter: blur(0); }
-    .shot-frame {
-      transform: translate3d(0, var(--parallax-y, 0px), 0);
-      transform-origin: 50% 50%;
-      will-change: transform;
-      border-radius: 3px;
-      padding: 14px;
-      box-shadow: 0 18px 42px rgba(27, 29, 27, 0.075);
-    }
-    .shot-card:nth-child(3n + 1) .shot-frame { rotate: -1deg; }
-    .shot-card:nth-child(3n + 2) .shot-frame { rotate: 0.8deg; }
-    .shot-card:nth-child(3n) .shot-frame { rotate: -0.45deg; }
-    .shot-card:hover .shot-frame {
-      transform: translate3d(0, calc(var(--parallax-y, 0px) - 7px), 0);
-      box-shadow: 0 24px 52px rgba(27, 29, 27, 0.13);
-    }
-    .shot-frame img { border-radius: 1px; }
-
-    .radial-card {
-      opacity: 0;
-      transform: translate3d(0, 48px, 0) scale(0.96);
-      filter: blur(5px);
-      transition: opacity 0.9s var(--ease-editorial), transform 1s var(--ease-editorial), filter 0.9s ease;
-    }
-    .radial-card.is-in {
-      opacity: 1;
-      transform: translate3d(0, 0, 0) scale(1);
-      filter: blur(0);
-    }
-    .radial-card:nth-child(2) { transition-delay: 0.12s; }
-    .radial-card:nth-child(3) { transition-delay: 0.24s; }
-
-    .editorial-row,
-    .privacy-card,
-    .roadmap-card {
-      transition: border-color 0.45s ease, background-color 0.45s ease, transform 0.65s var(--ease-editorial), box-shadow 0.45s ease;
-    }
-    .editorial-row:hover {
-      transform: translateX(8px);
-      border-color: rgba(27, 29, 27, 0.38);
-    }
-    .privacy-card:hover,
-    .roadmap-card:hover {
-      transform: translateY(-7px);
-      box-shadow: 0 20px 42px rgba(27, 29, 27, 0.08);
-    }
-    .creator-photo-frame { transition: transform 0.9s var(--ease-editorial), box-shadow 0.6s ease; }
-    .creator-photo-frame:hover { transform: rotate(-2deg) translateY(-5px); box-shadow: 0 22px 48px rgba(27, 29, 27, 0.1); }
-
-    @media (max-width: 1100px) {
-      .shot-card { flex-basis: 325px; }
-      .screenshot-strip { gap: 26px; }
-    }
-    @media (max-width: 980px) {
-      .hero-stage { min-height: auto; padding-top: 130px; }
-      .orbit-wrapper { min-height: auto; }
-      .shot-card { flex-basis: 315px; }
-      .scroll-flight-layer { opacity: 0.62; }
-    }
-    @media (max-width: 680px) {
-      .shot-card { flex-basis: 285px; }
-      .shot-frame { padding: 10px; }
-      .screenshot-strip { gap: 18px; padding-bottom: 32px; }
-      .flight-note { width: 44px; height: 34px; }
-      .note-dot { top: 7px; left: 7px; width: 6px; height: 6px; }
-      .note-line-one { top: 9px; left: 18px; width: 18px; }
-      .note-line-two { top: 18px; left: 7px; width: 29px; }
-      .flight-spark { transform-origin: center; }
-      .flight-orbit { width: 28px; height: 28px; }
-      .flight-orbit span { width: 7px; height: 7px; }
-      .scroll-flight-layer { opacity: 0.48; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .scroll-flight-layer, .page-progress { display: none !important; }
-      .shot-card, .shot-frame, .radial-card, .privacy-card, .roadmap-card,
-      .editorial-row, .creator-photo-frame {
-        transition: none !important;
-        transform: none !important;
-        filter: none !important;
-      }
-    }
-
-
-
-    /* ======================================================================
-       DIRECTED SCROLL FILM — ganze Szenen statt einzelner Fade-ins
-       ====================================================================== */
-    :root {
-      --film-ink: rgba(27, 29, 27, 0.1);
-      --film-lime: rgba(216, 229, 82, 0.7);
-      --film-ease: cubic-bezier(0.18, 0.72, 0.18, 1);
-    }
-
-    body::after {
-      content: "";
-      position: fixed;
-      inset: -15%;
-      z-index: 0;
-      pointer-events: none;
-      opacity: 0.68;
-      background:
-        radial-gradient(ellipse at var(--film-glow-x, 48%) var(--film-glow-y, 45%), rgba(216,229,82,0.11), transparent 34%),
-        radial-gradient(ellipse at calc(100% - var(--film-glow-x, 48%)) calc(100% - var(--film-glow-y, 45%)), rgba(92,117,102,0.10), transparent 38%);
-      transform: translate3d(var(--film-bg-x, 0px), var(--film-bg-y, 0px), 0) scale(1.05);
-      transition: opacity .4s ease;
-    }
-
-    .cinema-world {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      overflow: hidden;
-      pointer-events: none;
-      isolation: isolate;
-      opacity: .94;
-      perspective: 1400px;
-      contain: layout paint style;
-      --film-rotation: 0deg;
-      --film-portal-scale: 1;
-    }
-    .cinema-atmosphere {
-      position: absolute;
-      inset: -20%;
-      background:
-        radial-gradient(ellipse at 50% 50%, rgba(243,239,230,0) 26%, rgba(27,29,27,.07) 100%),
-        linear-gradient(115deg, transparent 26%, rgba(92,117,102,.045) 48%, transparent 67%);
-      transform: rotate(var(--film-rotation)) scale(1.1);
-      opacity: .7;
-    }
-    .cinema-grid {
-      position: absolute;
-      inset: -30%;
-      opacity: .15;
-      background-image: linear-gradient(rgba(27,29,27,.10) 1px, transparent 1px), linear-gradient(90deg, rgba(27,29,27,.10) 1px, transparent 1px);
-      background-size: 90px 90px;
-      mask-image: radial-gradient(ellipse at center, #000 0%, transparent 65%);
-      transform: perspective(700px) rotateX(68deg) translate3d(0,var(--grid-y,0px),0) scale(1.5);
-      transform-origin: center 70%;
-    }
-    .cinema-portal {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: min(72vw, 900px);
-      aspect-ratio: 1;
-      border: 1px solid rgba(92,117,102,.13);
-      border-radius: 50%;
-      transform: translate(-50%,-50%) rotate(var(--film-rotation)) scale(var(--film-portal-scale));
-      opacity: var(--portal-opacity,.3);
-      box-shadow: 0 0 0 28px rgba(92,117,102,.018), 0 0 0 80px rgba(92,117,102,.014), inset 0 0 90px rgba(92,117,102,.035);
-    }
-    .cinema-portal::before,
-    .cinema-portal::after,
-    .cinema-portal span {
-      content: "";
-      position: absolute;
-      inset: 12%;
-      border: 1px solid rgba(27,29,27,.09);
-      border-radius: 50%;
-    }
-    .cinema-portal::after { inset: 25%; border-style: dashed; border-color: rgba(200,147,66,.2); }
-    .cinema-portal span { inset: 42%; border-color: rgba(216,229,82,.48); box-shadow: 0 0 35px rgba(216,229,82,.14); }
-
-    .cinema-route-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-    .cinema-route-track,
-    .cinema-route-line { fill:none; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
-    .cinema-route-track { stroke: rgba(92,117,102,.13); stroke-width: 1.1; stroke-dasharray: 2 9; }
-    .route-track-two { stroke: rgba(200,147,66,.13); }
-    .route-track-three { stroke: rgba(79,102,114,.12); }
-    .cinema-route-line { stroke: rgba(92,117,102,.36); stroke-width: 1.4; stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 5px rgba(92,117,102,.2)); }
-    .route-line-two { stroke: rgba(200,147,66,.34); stroke-width: 1.15; }
-    .route-line-three { stroke: rgba(79,102,114,.31); stroke-width: 1.15; }
-    .cinema-route-bead {
-      position: absolute;
-      left: 50%; top: 50%;
-      width: 11px; height: 11px;
-      margin: -5.5px 0 0 -5.5px;
-      border: 1px solid rgba(27,29,27,.45);
-      border-radius: 50%;
-      background: var(--lime);
-      box-shadow: 0 0 0 7px rgba(216,229,82,.16), 0 0 28px rgba(216,229,82,.38);
-      opacity: 0;
-      will-change: left,top;
-    }
-
-    .cinema-film-frame {
-      --film-x: 50vw;
-      --film-y: 50vh;
-      --film-z: 0px;
-      --film-rx: 0deg;
-      --film-ry: 0deg;
-      --film-rz: 0deg;
-      --film-scale: .7;
-      --film-alpha: 0;
-      position: absolute;
-      left: 0; top: 0;
-      width: clamp(150px, 21vw, 310px);
-      padding: 8px;
-      border: 1px solid rgba(27,29,27,.18);
-      border-radius: 20px;
-      background: rgba(250,247,240,.78);
-      box-shadow: 0 26px 90px rgba(27,29,27,.16), 0 2px 8px rgba(27,29,27,.08);
-      opacity: var(--film-alpha);
-      transform: translate3d(var(--film-x),var(--film-y),var(--film-z)) translate(-50%,-50%) rotateX(var(--film-rx)) rotateY(var(--film-ry)) rotateZ(var(--film-rz)) scale(var(--film-scale));
-      transform-origin: center;
-      filter: saturate(.88) contrast(1.02);
-      will-change: transform,opacity;
-      backface-visibility: hidden;
-      mix-blend-mode: multiply;
-    }
-    .film-frame-glass {
-      overflow: hidden;
-      border-radius: 13px;
-      background: #e9e5db;
-      box-shadow: inset 0 0 0 1px rgba(27,29,27,.08);
-    }
-    .film-frame-glass img {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 9 / 19;
-      object-fit: cover;
-      transform: scale(1.02);
-    }
-    .film-frame-label {
-      display: block;
-      padding: 8px 4px 2px;
-      font: 9px var(--mono);
-      letter-spacing: .1em;
-      color: rgba(27,29,27,.62);
-    }
-    .cinema-caption {
-      position: absolute;
-      left: clamp(18px,4vw,58px);
-      bottom: clamp(78px,11vh,116px);
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      color: rgba(27,29,27,.34);
-      font: 9px var(--mono);
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      transform: translate3d(var(--caption-x,0px),var(--caption-y,0px),0);
-      opacity: .72;
-    }
-    .cinema-caption span:last-child { color: rgba(92,117,102,.55); }
-
-    /* Kamera fährt durch ganze Inhaltsblöcke, nicht von Kachel zu Kachel. */
-    .cinema-camera-target {
-      --camera-x: 0px;
-      --camera-y: 0px;
-      --camera-scale: 1;
-      --camera-rx: 0deg;
-      --camera-ry: 0deg;
-      --camera-rz: 0deg;
-      --camera-blur: 0px;
-      transform: perspective(1700px) translate3d(var(--camera-x),var(--camera-y),0) rotateX(var(--camera-rx)) rotateY(var(--camera-ry)) rotateZ(var(--camera-rz)) scale(var(--camera-scale));
-      filter: blur(var(--camera-blur));
-      transform-origin: 50% 50%;
-      will-change: transform,filter;
-      backface-visibility: hidden;
-    }
-
-    /* HERO: eine lange, angehaltene Eröffnungsszene. */
-    .hero-stage {
-      display: block;
-      min-height: 178vh;
-      padding: 0 24px;
-      overflow: clip;
-      isolation: isolate;
-    }
-    .hero-stage .orbit-wrapper {
-      position: sticky;
-      top: 8vh;
-      width: min(1240px,100%);
-      height: 84vh;
-      min-height: 650px;
-      margin-inline: auto;
-      display: grid;
-      place-items: center;
-      transform: perspective(1500px) rotateX(var(--hero-camera-x,0deg)) scale(var(--hero-camera-scale,1));
-      transform-origin: 50% 48%;
-      will-change: transform;
-    }
-    .hero-stage::after {
-      content:"";
-      position:absolute;
-      inset:0;
-      pointer-events:none;
-      opacity:var(--hero-halo-opacity,.5);
-      background:radial-gradient(ellipse at 50% 48%,rgba(216,229,82,.12),transparent 46%);
-      transform:scale(var(--hero-halo-scale,1));
-    }
-    .hero-center {
-      transform:translate3d(0,var(--hero-copy-y,0px),0) scale(var(--hero-copy-scale,1));
-      opacity:var(--hero-copy-opacity,1);
-      filter:blur(var(--hero-copy-blur,0px));
-      will-change:transform,opacity,filter;
-    }
-    .hero-stage .orbit-ring-svg { transform:rotate(var(--hero-ring-rotation,0deg)) scale(var(--hero-ring-scale,1)); }
-    .hero-stage .orbit-item.is-landed { transform:translate3d(var(--hero-item-x,0px),calc(var(--parallax-y,0px) + var(--hero-item-y,0px)),0) scale(var(--hero-item-scale,1)) rotate(var(--hero-item-rotate,0deg)); transition:opacity .7s ease, transform .08s linear; }
-    .hero-stage .orbit-shot { width:clamp(112px,13vw,176px); height:clamp(194px,25vw,304px); padding:5px; border-radius:10px; }
-    .hero-stage .orbit-shot img { border-radius:6px; }
-
-    /* Galerie: Bilder gleiten als zusammenhängender Filmstreifen durch den Viewport. */
-    .builds-section { min-height:170vh; overflow:hidden; }
-    .screenshot-strip {
-      transform:translate3d(var(--gallery-film-x,0px),var(--gallery-film-y,0px),0);
-      transform-origin:50% 50%;
-      will-change:transform;
-    }
-    .shot-card { transform-origin:50% 65%; }
-    .shot-frame img { transform:scale(var(--gallery-image-scale,1)); transition:transform .35s var(--ease-editorial); }
-
-    /* ABLAUF: dunkle Bühne wird zum eigenen, scrollgesteuerten Kapitel. */
-    .expand-stage-wrap { min-height:158vh; padding:0; display:block; }
-    .dark-flow-section {
-      position:sticky;
-      top:8vh;
-      height:84vh;
-      min-height:660px;
-      padding:clamp(42px,7vh,84px) 0;
-      display:flex;
-      flex-direction:column;
-      justify-content:center;
-      overflow:hidden;
-      transform:perspective(1600px) rotateX(var(--dark-camera-x,0deg)) scale(var(--dark-camera-scale,1));
-      transform-origin:50% 50%;
-    }
-    .dark-flow-section .container { width:min(var(--max),calc(100% - 64px)); }
-    .dark-flow-section .dark-header { transform:translate3d(0,var(--dark-header-y,0px),0); opacity:var(--dark-header-opacity,1); }
-    .dark-flow-section .radial-steps {
-      transform:perspective(1400px) rotateX(var(--steps-tilt,0deg)) translateY(var(--steps-y,0px));
-      transform-style:preserve-3d;
-      transform-origin:50% 40%;
-    }
-    .dark-flow-section .radial-card.is-in {
-      transform:translate3d(var(--step-x,0px),var(--step-y,0px),var(--step-z,0px)) rotateY(var(--step-ry,0deg)) scale(var(--step-scale,1));
-      transition:opacity .9s var(--ease-editorial), filter .9s ease, transform .08s linear;
-    }
-    .dark-flow-section::before {
-      content:"";
-      position:absolute;
-      inset:-30% -10%;
-      pointer-events:none;
-      opacity:var(--dark-light-opacity,.22);
-      background:radial-gradient(ellipse at var(--dark-light-x,50%) 45%,rgba(216,229,82,.17),transparent 38%);
-      transform:translate3d(0,var(--dark-light-y,0px),0);
-    }
-
-    /* BEISPIEL: eine große Papierfläche, die beim Scrollen in Perspektive kippt. */
-    .example-stage { min-height:158vh; padding:0; }
-    .example-stage > .container {
-      position:sticky;
-      top:9vh;
-      min-height:82vh;
-      padding-block:5vh;
-    }
-    .example-stage .example-intro {
-      transform:translate3d(var(--example-intro-x,0px),var(--example-intro-y,0px),0) scale(var(--example-intro-scale,1));
-      opacity:var(--example-intro-opacity,1);
-      filter:blur(var(--example-intro-blur,0px));
-      will-change:transform,opacity,filter;
-    }
-    .example-stage .editorial-sheet.is-in {
-      transform:perspective(1500px) translate3d(var(--sheet-x,0px),var(--sheet-y,0px),0) rotateY(var(--sheet-rotate,0deg)) rotateX(var(--sheet-tilt,0deg)) scale(var(--sheet-scale,1));
-      transform-origin:20% 50%;
-      will-change:transform;
-      transition:opacity .9s ease, transform .08s linear;
-    }
-
-    /* Datenschutz-Schema wird wie eine Kamerafahrt angefahren. */
-    .privacy-editorial .schema-box.is-in {
-      transform:perspective(1500px) translate3d(var(--schema-x,0px),var(--schema-y,0px),0) rotateY(var(--schema-rotate,0deg)) scale(var(--schema-scale,1));
-      transform-origin:50% 50%;
-      will-change:transform;
-      transition:opacity .9s ease, transform .08s linear;
-    }
-    .schema-box .schema-connector path { transition-duration:1.9s; }
-
-    @media (max-width: 1100px) {
-      .cinema-film-frame { width:clamp(145px,24vw,250px); }
-      .cinema-portal { width:84vw; }
-    }
-    @media (max-width: 980px) {
-      .cinema-world { opacity:.58; }
-      .cinema-film-frame { width:clamp(120px,24vw,205px); }
-      .hero-stage { min-height:125vh; padding:110px 20px 70px; overflow:hidden; }
-      .hero-stage .orbit-wrapper { position:relative; top:auto; height:auto; min-height:72vh; }
-      .dark-flow-section { position:relative; top:auto; height:auto; min-height:0; display:block; transform:none; }
-      .expand-stage-wrap { min-height:0; padding:40px 0; }
-      .example-stage { min-height:0; padding:100px 0; }
-      .example-stage > .container { position:relative; top:auto; min-height:0; padding-block:0; }
-      .builds-section { min-height:0; }
-    }
-    @media (max-width: 680px) {
-      .cinema-world { opacity:.35; }
-      .cinema-film-frame { width:clamp(104px,31vw,150px); padding:5px; border-radius:13px; }
-      .film-frame-glass { border-radius:9px; }
-      .film-frame-glass img { border-radius:8px; }
-      .film-frame-label { font-size:7px; padding-top:5px; }
-      .cinema-grid { background-size:56px 56px; }
-      .cinema-caption { bottom:90px; font-size:7px; gap:9px; }
-      .cinema-portal { width:110vw; }
-      .hero-stage { min-height:0; padding:120px 16px 70px; }
-      .hero-stage .orbit-wrapper { min-height:0; height:auto; }
-      .hero-stage .hero-center { padding:18px 8px; }
-      .hero-stage .orbit-shot { width:68px; height:118px; }
-      .dark-flow-section .container { width:min(100% - 32px,var(--max)); }
-      .cinema-camera-target { transform:none !important; filter:none !important; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .cinema-world, body::after { display:none !important; }
-      .cinema-camera-target,
-      .hero-stage .orbit-wrapper,
-      .hero-center,
-      .hero-stage .orbit-item.is-landed,
-      .screenshot-strip,
-      .dark-flow-section,
-      .dark-flow-section .radial-steps,
-      .dark-flow-section .radial-card.is-in,
-      .example-stage .example-intro,
-      .example-stage .editorial-sheet.is-in,
-      .privacy-editorial .schema-box.is-in {
-        transform:none !important;
-        filter:none !important;
-        opacity:1 !important;
-        transition:none !important;
-      }
-      .hero-stage { min-height:auto !important; padding:110px 24px 70px !important; }
-      .hero-stage .orbit-wrapper { position:relative !important; top:auto !important; height:auto !important; min-height:0 !important; }
-      .expand-stage-wrap,.example-stage { min-height:0 !important; padding:60px 0 !important; }
-      .dark-flow-section,.example-stage > .container { position:relative !important; top:auto !important; height:auto !important; }
-    }
-
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
-  <!-- Scroll-gekoppelte Flugbahnen: dezente Routen und schwebende TheraRec-Elemente -->
-  <div class="page-progress" aria-hidden="true"><span id="page-progress-fill"></span></div>
-  <div class="cinema-world" id="cinema-world" aria-hidden="true">
-    <div class="cinema-atmosphere"></div>
-    <div class="cinema-grid"></div>
-    <div class="cinema-portal" id="cinema-portal"><span></span></div>
-    <svg class="cinema-route-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
-      <path class="cinema-route-track" d="M -120 770 C 100 160 300 930 500 520 S 850 90 1120 260" />
-      <path class="cinema-route-line" id="cinema-route-one" pathLength="1" d="M -120 770 C 100 160 300 930 500 520 S 850 90 1120 260" />
-      <path class="cinema-route-track route-track-two" d="M 1120 820 C 900 610 920 220 650 280 S 180 900 -120 210" />
-      <path class="cinema-route-line route-line-two" id="cinema-route-two" pathLength="1" d="M 1120 820 C 900 610 920 220 650 280 S 180 900 -120 210" />
-      <path class="cinema-route-track route-track-three" d="M 500 -120 C 170 100 820 360 520 520 S 210 900 510 1120" />
-      <path class="cinema-route-line route-line-three" id="cinema-route-three" pathLength="1" d="M 500 -120 C 170 100 820 360 520 520 S 210 900 510 1120" />
-    </svg>
-    <div class="cinema-route-bead" id="cinema-route-bead"></div>
-    <div class="cinema-film-frame film-frame-one" data-film-frame="one">
-      <div class="film-frame-glass"><img src="Screenshot_20261128_191043.jpg" alt=""></div>
-      <span class="film-frame-label">01 / ORIENTIERUNG</span>
-    </div>
-    <div class="cinema-film-frame film-frame-two" data-film-frame="two">
-      <div class="film-frame-glass"><img src="Screenshot_20261128_191059.jpg" alt=""></div>
-      <span class="film-frame-label">02 / ÜBERBLICK</span>
-    </div>
-    <div class="cinema-film-frame film-frame-three" data-film-frame="three">
-      <div class="film-frame-glass"><img src="Screenshot_20261128_191114.jpg" alt=""></div>
-      <span class="film-frame-label">03 / GEDANKEN</span>
-    </div>
-    <div class="cinema-film-frame film-frame-four" data-film-frame="four">
-      <div class="film-frame-glass"><img src="Screenshot_20261128_191246.jpg" alt=""></div>
-      <span class="film-frame-label">04 / WEITERDENKEN</span>
-    </div>
-    <div class="cinema-caption"><span id="cinema-caption-kicker">THERAREC · EINBLICKE</span><span id="cinema-caption-count">01 — 09</span></div>
-  </div>
-  <div class="scroll-flight-layer" aria-hidden="true">
-    <svg class="flight-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
-      <path class="flight-track" d="M -7 76 C 11 8 26 94 46 55 S 78 7 107 29" />
-      <path class="flight-trace route-sage" id="flight-route-a" data-delay="0" pathLength="1" d="M -7 76 C 11 8 26 94 46 55 S 78 7 107 29" />
-      <path class="flight-track" d="M 107 78 C 82 54 88 17 61 24 S 20 89 -8 19" />
-      <path class="flight-trace route-lime" id="flight-route-b" data-delay="0.10" pathLength="1" d="M 107 78 C 82 54 88 17 61 24 S 20 89 -8 19" />
-      <path class="flight-track" d="M 51 -8 C 19 14 84 34 52 52 S 19 87 49 108" />
-      <path class="flight-trace route-ochre" id="flight-route-c" data-delay="0.22" pathLength="1" d="M 51 -8 C 19 14 84 34 52 52 S 19 87 49 108" />
-    </svg>
-    <div class="flight-token flight-note" data-flight="flight-route-a">
-      <span class="note-dot"></span><span class="note-line note-line-one"></span><span class="note-line note-line-two"></span>
-    </div>
-    <div class="flight-token flight-spark" data-flight="flight-route-b"><span></span></div>
-    <div class="flight-token flight-orbit" data-flight="flight-route-c"><span></span></div>
-  </div>
-
-  <!-- Schwebender Header -->
-  <header class="top-bar">
-    <a class="brand" href="#start" aria-label="TheraRec Startseite">
-      <span class="brand-dot" aria-hidden="true"></span>
-      <span>TheraRec</span>
-    </a>
-
-    <div class="top-actions">
-      <div class="status-pill">
-        <span class="lime-indicator" aria-hidden="true"></span>
-        <span>Dev-Build · Nicht final</span>
+  <!-- Schwebende Navigation -->
+  <header class="site-header" id="site-header">
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a class="brand" href="#start" aria-label="TheraRec Startseite">
+        <span class="brand-orb" aria-hidden="true"></span>
+        <span>TheraRec</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#idee">Die Idee</a></li>
+        <li><a href="#screenshots">Einblicke</a></li>
+        <li><a href="#ablauf">Ablauf</a></li>
+        <li><a href="#datenschutz">Datenschutz</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="nav-cta" href="#screenshots">Stand ansehen <span aria-hidden="true">↓</span></a>
+        <button class="nav-toggle" type="button" id="menu-open" aria-expanded="false" aria-controls="menu-overlay">
+          Menü
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
+        </button>
       </div>
-      <button class="menu-btn" type="button" id="menu-open" aria-expanded="false" aria-controls="menu-overlay">
-        <span>Menu</span>
-        <span aria-hidden="true">≡</span>
-      </button>
-    </div>
+    </nav>
   </header>
 
-  <!-- Vollbild-Menü Overlay -->
-  <div class="menu-overlay" id="menu-overlay" role="dialog" aria-modal="true" aria-label="Navigation">
-    <div class="menu-overlay-head">
-      <span class="brand" style="background: transparent; color: var(--dark-ink); border-color: var(--line-dark);">
-        <span class="brand-dot"></span>
-        <span>TheraRec</span>
-      </span>
+  <!-- Vollbild-Menü (mobil) -->
+  <div class="menu-overlay" id="menu-overlay" role="dialog" aria-modal="true" aria-label="Navigation" aria-hidden="true">
+    <div class="menu-head">
+      <span class="brand" aria-hidden="true"><span class="brand-orb"></span><span>TheraRec</span></span>
       <button class="menu-close" type="button" id="menu-close">Schließen ×</button>
     </div>
-
-    <nav class="menu-links" aria-label="Hauptnavigation">
-      <a href="#idee"><span>[01]</span> Wofür ich TheraRec baue</a>
-      <a href="#screenshots"><span>[02]</span> Einblicke &amp; Dev-Builds</a>
-      <a href="#ablauf"><span>[03]</span> So funktioniert es</a>
-      <a href="#beispiel"><span>[04]</span> Fiktives Beispiel</a>
-      <a href="#datenschutz"><span>[05]</span> Datenschutz &amp; Speicherung</a>
-      <a href="#entwicklung"><span>[06]</span> Stand der Entwicklung</a>
-      <a href="#ich"><span>[07]</span> Über das Projekt</a>
-      <a href="#faq"><span>[08]</span> Häufige Fragen</a>
+    <nav class="menu-nav" aria-label="Mobile Navigation">
+      <a href="#idee"><span>01</span> Die Idee</a>
+      <a href="#screenshots"><span>02</span> Einblicke</a>
+      <a href="#ablauf"><span>03</span> Ablauf</a>
+      <a href="#beispiel"><span>04</span> Beispiel</a>
+      <a href="#datenschutz"><span>05</span> Datenschutz</a>
+      <a href="#entwicklung"><span>06</span> Entwicklung</a>
+      <a href="#faq"><span>07</span> Häufige Fragen</a>
     </nav>
-
-    <div class="menu-overlay-foot">
+    <div class="menu-foot">
       <span>Ein unabhängiges Projekt von Nicholas Wiedemann</span>
-      <a href="https://github.com/NicholasWiedemann" style="color: var(--lime);">GitHub &amp; Kontakt ↗</a>
+      <a href="https://github.com/NicholasWiedemann">GitHub &amp; Kontakt ↗</a>
     </div>
   </div>
 
-  <!-- Rechte vertikale Scroll-Skala -->
-  <aside class="scroll-rail" aria-hidden="true">
-    <span class="rail-dot active"></span>
-    <span class="rail-dot"></span>
-    <span class="rail-dot"></span>
-    <span class="rail-dot"></span>
-    <span class="rail-dot"></span>
-    <span class="rail-dot"></span>
-    <span class="rail-dot"></span>
-    <span class="rail-dot"></span>
-  </aside>
-
-  <!-- Unterer schwebender Fortschritts-Dock -->
-  <div class="bottom-dock" role="region" aria-label="Kapitelanzeige">
-    <span class="dock-counter" id="dock-counter">01 / 08 · EINFÜHRUNG</span>
-    <a class="dock-cta" href="https://github.com/NicholasWiedemann">GitHub &amp; Kontakt ↗</a>
-  </div>
-
-  <main>
-    <!-- =====================================================================
-         [01] HERO MIT EINFLIEGENDEM RADIAL-ORBIT & PARALLAX (00:00–00:02)
-         ===================================================================== -->
-    <section class="hero-stage" id="start" data-chapter="01 / 08 · EINFÜHRUNG">
-      <div class="orbit-wrapper">
-        <svg class="orbit-ring-svg" viewBox="0 0 980 660" fill="none" aria-hidden="true">
-          <circle cx="490" cy="330" r="285" stroke="rgba(27,29,27,0.13)" stroke-width="1" stroke-dasharray="3 5" />
-          <circle cx="490" cy="330" r="228" stroke="rgba(27,29,27,0.06)" stroke-width="1" />
-        </svg>
-
-        <!-- Schwebende Farbkacheln mit Parallax-Speed -->
-        <span class="orbit-item color-tile tile-sage tile-pos-1" data-parallax-speed="-0.16" aria-hidden="true"></span>
-        <span class="orbit-item color-tile tile-ochre tile-pos-2" data-parallax-speed="0.22" aria-hidden="true"></span>
-        <span class="orbit-item color-tile tile-slate tile-pos-3" data-parallax-speed="-0.2" aria-hidden="true"></span>
-        <span class="orbit-item color-tile tile-lime tile-pos-4" data-parallax-speed="0.18" aria-hidden="true"></span>
-
-        <!-- Screenshots fliegen aus der Mitte auf ihre Ring-Positionen -->
-        <div class="orbit-item orbit-shot pos-1" data-parallax-speed="-0.12" data-zoom="Screenshot_20261128_191043.jpg" data-caption="Hauptansicht · Build 28.11">
-          <img src="Screenshot_20261128_191043.jpg" alt="TheraRec Development Build – Startansicht" fetchpriority="high">
-        </div>
-        <div class="orbit-item orbit-shot pos-2" data-parallax-speed="0.14" data-zoom="Screenshot_20261128_191048.jpg" data-caption="Ansicht 02 · Dev-Build">
-          <img src="Screenshot_20261128_191048.jpg" alt="TheraRec Dev Build Ansicht 2">
-        </div>
-        <div class="orbit-item orbit-shot pos-3" data-parallax-speed="-0.18" data-zoom="Screenshot_20261128_191054.jpg" data-caption="Ansicht 03 · Dev-Build">
-          <img src="Screenshot_20261128_191054.jpg" alt="TheraRec Dev Build Ansicht 3">
-        </div>
-        <div class="orbit-item orbit-shot pos-4" data-parallax-speed="0.16" data-zoom="Screenshot_20261128_191059.jpg" data-caption="Ansicht 04 · Dev-Build">
-          <img src="Screenshot_20261128_191059.jpg" alt="TheraRec Dev Build Ansicht 4">
-        </div>
-        <div class="orbit-item orbit-shot pos-5" data-parallax-speed="-0.14" data-zoom="Screenshot_20261128_191107.jpg" data-caption="Ansicht 05 · Dev-Build">
-          <img src="Screenshot_20261128_191107.jpg" alt="TheraRec Dev Build Ansicht 5">
-        </div>
-        <div class="orbit-item orbit-shot pos-6" data-parallax-speed="0.19" data-zoom="Screenshot_20261128_191114.jpg" data-caption="Ansicht 06 · Dev-Build">
-          <img src="Screenshot_20261128_191114.jpg" alt="TheraRec Dev Build Ansicht 6">
-        </div>
-        <div class="orbit-item orbit-shot pos-7" data-parallax-speed="-0.15" data-zoom="Screenshot_20261128_191239.jpg" data-caption="Ansicht 07 · Dev-Build">
-          <img src="Screenshot_20261128_191239.jpg" alt="TheraRec Dev Build Ansicht 7">
-        </div>
-        <div class="orbit-item orbit-shot pos-8" data-parallax-speed="0.13" data-zoom="Screenshot_20261128_191246.jpg" data-caption="Ansicht 08 · Dev-Build">
-          <img src="Screenshot_20261128_191246.jpg" alt="TheraRec Dev Build Ansicht 8">
-        </div>
-
-        <!-- Zentrale Editorial-Headline -->
-        <div class="hero-center">
-          <div class="hero-intro-whisper">Zwischen zwei Sitzungen vergeht oft viel Zeit.</div>
-          <span class="index-tag">[01 · DEV-BUILD · FRÜHE ENTWICKLUNGSVERSION]</span>
-          <h1>Behalte im Blick, was du aus deiner Therapie <em>mitnehmen möchtest.</em></h1>
-          <p class="hero-sub">Mit TheraRec kannst du Sitzungen nachbereiten, Gedanken festhalten und persönliche Aufgaben organisieren. So findest du wichtige Inhalte auch zwischen zwei Terminen wieder.</p>
-          <div class="hero-links">
-            <a class="pill-button" href="#screenshots">Aktuellen Stand ansehen ↓</a>
-            <a class="pill-button-ghost" href="#datenschutz">Umgang mit Daten</a>
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="start" aria-labelledby="hero-title">
+      <h1 class="hero-title" id="hero-title">TheraRec</h1>
+      <div class="hero-sofa" aria-hidden="true">
+        <img src="assets/couch-hero.webp" width="1037" height="369" alt="" decoding="async">
+      </div>
+      <div class="hero-foot">
+        <div class="hero-copy">
+          <p>Ein ruhiger Ort zwischen zwei Sitzungen. Halte fest, was du aus deiner Therapie mitnehmen willst – und finde es wieder, wenn du es brauchst.</p>
+          <div class="hero-actions">
+            <a class="btn btn--peach" href="#screenshots">Aktuellen Stand ansehen <span class="arrow" aria-hidden="true">↓</span></a>
+            <a class="btn btn--ghost-dark" href="#ablauf">So funktioniert’s</a>
           </div>
         </div>
+        <div class="hero-meta" aria-hidden="true"><i></i> Dev-Build · 2026</div>
       </div>
     </section>
 
-    <!-- =====================================================================
-         [02] IDEE & KERNFUNKTIONEN (Zeilen-Einblendung & gestaffelter Fly-In)
-         ===================================================================== -->
-    <section class="editorial-section" id="idee" data-chapter="02 / 08 · IDEE & FUNKTIONEN">
-      <span class="bg-float-tile color-tile tile-sage" style="top: 16%; right: 9%; width: 26px; height: 26px;" data-parallax-speed="-0.22" aria-hidden="true"></span>
-      <span class="bg-float-tile color-tile tile-ochre" style="bottom: 18%; left: 5%; width: 20px; height: 28px;" data-parallax-speed="0.18" aria-hidden="true"></span>
+    <!-- LAUFBAND -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>Gedanken festhalten</span><i>✦</i>
+          <span>Sitzungen nachbereiten</span><i>✦</i>
+          <span>Aufgaben sortieren</span><i>✦</i>
+          <span>Gedanken wiederfinden</span><i>✦</i>
+        </div>
+        <div class="marquee-group">
+          <span>Gedanken festhalten</span><i>✦</i>
+          <span>Sitzungen nachbereiten</span><i>✦</i>
+          <span>Aufgaben sortieren</span><i>✦</i>
+          <span>Gedanken wiederfinden</span><i>✦</i>
+        </div>
+      </div>
+    </div>
 
+    <!-- 01 · DIE IDEE -->
+    <section class="section section--light" id="idee" aria-labelledby="idee-title">
       <div class="container">
-        <div class="statement-block reveal-up">
-          <span class="index-tag">[02 · WOFÜR ICH THERAREC BAUE]</span>
-          <h2>
-            <span class="line-mask"><span>Wichtige Gedanken sollen</span></span>
-            <span class="line-mask delay-1"><span>mit <span class="inline-pill-tag"><i></i>THERAREC</span> nicht verschwinden.</span></span>
-            <span class="line-mask delay-2"><span class="muted-line">Ein ruhiger Ort zwischen zwei Terminen.</span></span>
-          </h2>
-          <p class="reveal-up delay-2">Manchmal fällt einem erst nach einer Sitzung ein, was man noch ansprechen wollte. Oder eine vereinbarte Übung gerät im Alltag in Vergessenheit. TheraRec soll dabei helfen, solche Dinge festzuhalten und den eigenen Überblick zu behalten.</p>
+        <div class="idea-head">
+          <div class="reveal">
+            <span class="eyebrow"><b>01</b> Die Idee</span>
+            <h2 class="display" id="idee-title">Wichtige Gedanken sollen mit <span class="accent">TheraRec</span> nicht verschwinden.</h2>
+          </div>
+          <div class="idea-aside reveal" style="--d:.12s">
+            <p class="lead">Manchmal fällt einem erst nach einer Sitzung ein, was man noch ansprechen wollte. Oder eine vereinbarte Übung gerät im Alltag in Vergessenheit. TheraRec soll dabei helfen, solche Dinge festzuhalten und den eigenen Überblick zu behalten.</p>
+            <span class="soft-tag"><i aria-hidden="true">✦</i> Ein ruhiger Ort zwischen zwei Terminen.</span>
+          </div>
         </div>
 
-        <div class="editorial-list" id="funktionen">
-          <article class="editorial-row reveal-up">
-            <div class="row-num">
-              <span class="lime-pill">01</span>
-              <span>Nach der Sitzung</span>
-            </div>
-            <h3>Sitzungen <em>nachbereiten</em></h3>
+        <div class="pillars">
+          <article class="pillar pillar--velvet reveal">
+            <span class="pillar-num" aria-hidden="true">01</span>
+            <span class="pillar-tag">Nach der Sitzung</span>
+            <h3>Sitzungen nachbereiten</h3>
             <p>Aufnahmen können mit Einverständnis aller Beteiligten erstellt und anschließend mit KI zusammengefasst werden. Die Ergebnisse kannst du prüfen und bearbeiten.</p>
           </article>
-
-          <article class="editorial-row reveal-up delay-1">
-            <div class="row-num">
-              <span class="lime-pill">02</span>
-              <span>Im Alltag</span>
-            </div>
-            <h3>Aufgaben und Termine <em>im Blick behalten</em></h3>
+          <article class="pillar reveal" style="--d:.1s">
+            <span class="pillar-num" aria-hidden="true">02</span>
+            <span class="pillar-tag">Im Alltag</span>
+            <h3>Aufgaben und Termine im Blick behalten</h3>
             <p>Persönliche Übungen, nächste Schritte und Therapietermine lassen sich an einem Ort organisieren.</p>
           </article>
-
-          <article class="editorial-row reveal-up delay-2">
-            <div class="row-num">
-              <span class="lime-pill">03</span>
-              <span>Für später</span>
-            </div>
-            <h3>Gedanken <em>wiederfinden</em></h3>
+          <article class="pillar reveal" style="--d:.2s">
+            <span class="pillar-num" aria-hidden="true">03</span>
+            <span class="pillar-tag">Für später</span>
+            <h3>Gedanken wiederfinden</h3>
             <p>Text- und Sprachnotizen sowie frühere Sitzungsinhalte bleiben in deinem persönlichen Archiv erreichbar. Hilfsangebote sind ebenfalls verlinkt.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- =====================================================================
-         [03] DEV-BUILDS GALERIE (Karten fliegen gestaffelt ins Bild)
-         ===================================================================== -->
-    <section class="builds-section" id="screenshots" data-chapter="03 / 08 · DEV-BUILDS">
+    <!-- 02 · EINBLICKE -->
+    <section class="section section--dark" id="screenshots" aria-labelledby="screenshots-title">
       <div class="container">
-        <div class="builds-header">
-          <div class="reveal-left">
-            <span class="index-tag">[03 · EINBLICKE IN DEN AKTUELLEN STAND]</span>
-            <h2>Screenshots aus der laufenden Entwicklung</h2>
+        <div class="gallery-head">
+          <div class="reveal">
+            <span class="eyebrow"><b>02</b> Einblicke</span>
+            <h2 class="display" id="screenshots-title">Screenshots aus der laufenden Entwicklung.</h2>
           </div>
-          <div class="dev-notice-box reveal-right">
-            <span class="dev-notice-badge">Hinweis zum Stand</span>
-            <div>Alle gezeigten Bilder stammen direkt aus aktuellen Development Builds. Oberfläche, Texte und Abläufe befinden sich noch aktiv in Arbeit und entsprechen nicht dem finalen Produkt. Klicke auf eine Ansicht, um sie zu vergrößern.</div>
+          <div class="gallery-side reveal" style="--d:.12s">
+            <span class="dev-badge"><i></i> Hinweis zum Stand</span>
+            <p>Alle gezeigten Bilder stammen direkt aus aktuellen Development Builds. Oberfläche, Texte und Abläufe befinden sich noch aktiv in Arbeit und entsprechen nicht dem finalen Produkt. Klicke auf eine Ansicht, um sie zu vergrößern.</p>
+            <div class="gallery-toolbar">
+              <span class="gallery-count">Build 28.11.2026 · 09 Ansichten</span>
+              <div class="gallery-nav">
+                <button class="icon-btn" type="button" id="gallery-prev" aria-label="Vorherige Ansicht">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>
+                </button>
+                <button class="icon-btn" type="button" id="gallery-next" aria-label="Nächste Ansicht">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
+      </div>
 
-        <div class="builds-toolbar reveal-up">
-          <span>BUILD 28.11.2026 · 09 ANSICHTEN</span>
-          <div class="builds-nav" aria-label="Galerie steuern">
-            <button class="circle-arrow" type="button" id="scroll-left" aria-label="Nach links scrollen">←</button>
-            <button class="circle-arrow" type="button" id="scroll-right" aria-label="Nach rechts scrollen">→</button>
-          </div>
-        </div>
-
-        <div class="screenshot-strip" id="screenshot-strip">
-          <figure class="shot-card" style="transition-delay: 0.04s;">
-            <div class="shot-frame" data-parallax-speed="-0.26">
-              <img src="Screenshot_20261128_191043.jpg" alt="TheraRec Hauptansicht" loading="lazy">
-            </div>
-            <figcaption class="shot-meta"><span>01 · Hauptansicht</span><span class="shot-pill">Dev-Build</span></figcaption>
-          </figure>
-          <figure class="shot-card" style="transition-delay: 0.11s;">
-            <div class="shot-frame" data-parallax-speed="0.21">
-              <img src="Screenshot_20261128_191048.jpg" alt="TheraRec Dev Build Ansicht 2" loading="lazy">
-            </div>
-            <figcaption class="shot-meta"><span>02 · Ansicht 02</span><span class="shot-pill">Dev-Build</span></figcaption>
-          </figure>
-          <figure class="shot-card" style="transition-delay: 0.18s;">
-            <div class="shot-frame" data-parallax-speed="-0.18">
-              <img src="Screenshot_20261128_191054.jpg" alt="TheraRec Dev Build Ansicht 3" loading="lazy">
-            </div>
-            <figcaption class="shot-meta"><span>03 · Ansicht 03</span><span class="shot-pill">Dev-Build</span></figcaption>
-          </figure>
-          <figure class="shot-card" style="transition-delay: 0.25s;">
-            <div class="shot-frame" data-parallax-speed="0.25">
-              <img src="Screenshot_20261128_191059.jpg" alt="TheraRec Dev Build Ansicht 4" loading="lazy">
-            </div>
-            <figcaption class="shot-meta"><span>04 · Ansicht 04</span><span class="shot-pill">Dev-Build</span></figcaption>
-          </figure>
-          <figure class="shot-card" style="transition-delay: 0.32s;">
-            <div class="shot-frame" data-parallax-speed="-0.22">
-              <img src="Screenshot_20261128_191107.jpg" alt="TheraRec Dev Build Ansicht 5" loading="lazy">
-            </div>
-            <figcaption class="shot-meta"><span>05 · Ansicht 05</span><span class="shot-pill">Dev-Build</span></figcaption>
-          </figure>
-          <figure class="shot-card" style="transition-delay: 0.39s;">
-            <div class="shot-frame" data-parallax-speed="0.17">
-              <img src="Screenshot_20261128_191114.jpg" alt="TheraRec Dev Build Ansicht 6" loading="lazy">
-            </div>
-            <figcaption class="shot-meta"><span>06 · Ansicht 06</span><span class="shot-pill">Dev-Build</span></figcaption>
-          </figure>
-          <figure class="shot-card" style="transition-delay: 0.46s;">
-            <div class="shot-frame" data-parallax-speed="-0.24">
-              <img src="Screenshot_20261128_191239.jpg" alt="TheraRec Dev Build Ansicht 7" loading="lazy">
-            </div>
-            <figcaption class="shot-meta"><span>07 · Ansicht 07</span><span class="shot-pill">Dev-Build</span></figcaption>
-          </figure>
-          <figure class="shot-card" style="transition-delay: 0.53s;">
-            <div class="shot-frame" data-parallax-speed="0.20">
-              <img src="Screenshot_20261128_191246.jpg" alt="TheraRec Dev Build Ansicht 8" loading="lazy">
-            </div>
-            <figcaption class="shot-meta"><span>08 · Ansicht 08</span><span class="shot-pill">Dev-Build</span></figcaption>
-          </figure>
-          <figure class="shot-card" style="transition-delay: 0.60s;">
-            <div class="shot-frame" data-parallax-speed="-0.16">
-              <img src="Screenshot_20261128_191252.jpg" alt="TheraRec Dev Build Ansicht 9" loading="lazy">
-            </div>
-            <figcaption class="shot-meta"><span>09 · Ansicht 09</span><span class="shot-pill">Dev-Build</span></figcaption>
-          </figure>
-        </div>
+      <div class="gallery-track reveal" id="gallery-track" role="group" aria-label="Screenshot-Galerie" tabindex="0" style="--d:.18s">
+        <figure class="shot">
+          <button class="shot-frame" type="button" data-caption="01 · Bereit für die Sitzung" aria-label="Ansicht 01 vergrößern: Bereit für die Sitzung">
+            <img src="Screenshot_20261128_191043.jpg" alt="TheraRec Dashboard mit Glühbirnen-Maskottchen und Startknopf für die Aufnahme" loading="lazy" width="1080" height="2106">
+          </button>
+          <figcaption class="shot-meta"><span><b>01</b>Bereit für die Sitzung</span><span class="shot-tag">Dev-Build</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <button class="shot-frame" type="button" data-caption="02 · Interner Kalender" aria-label="Ansicht 02 vergrößern: Interner Kalender">
+            <img src="Screenshot_20261128_191048.jpg" alt="TheraRec Interner Kalender mit Therapietermin und Aufgaben" loading="lazy" width="1080" height="2106">
+          </button>
+          <figcaption class="shot-meta"><span><b>02</b>Interner Kalender</span><span class="shot-tag">Dev-Build</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <button class="shot-frame" type="button" data-caption="03 · Archiv &amp; Protokolle" aria-label="Ansicht 03 vergrößern: Archiv und Protokolle">
+            <img src="Screenshot_20261128_191054.jpg" alt="TheraRec Archiv und Protokolle mit Suche, Aufnahmen und Notizen" loading="lazy" width="1080" height="2106">
+          </button>
+          <figcaption class="shot-meta"><span><b>03</b>Archiv &amp; Protokolle</span><span class="shot-tag">Dev-Build</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <button class="shot-frame" type="button" data-caption="04 · Profil &amp; Einstellungen" aria-label="Ansicht 04 vergrößern: Profil und Einstellungen">
+            <img src="Screenshot_20261128_191059.jpg" alt="TheraRec Profil und Einstellungen mit Maskottchen und Farbschema" loading="lazy" width="1080" height="2106">
+          </button>
+          <figcaption class="shot-meta"><span><b>04</b>Profil &amp; Einstellungen</span><span class="shot-tag">Dev-Build</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <button class="shot-frame" type="button" data-caption="05 · Aufnahme läuft" aria-label="Ansicht 05 vergrößern: Aufnahme läuft">
+            <img src="Screenshot_20261128_191107.jpg" alt="TheraRec Dashboard während einer laufenden Hintergrund-Aufnahme" loading="lazy" width="1080" height="2106">
+          </button>
+          <figcaption class="shot-meta"><span><b>05</b>Aufnahme läuft</span><span class="shot-tag">Dev-Build</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <button class="shot-frame" type="button" data-caption="06 · Analyse auswählen" aria-label="Ansicht 06 vergrößern: Analyse auswählen">
+            <img src="Screenshot_20261128_191114.jpg" alt="TheraRec Sitzungsanalyse mit der Auswahl lokal oder CloudCompute" loading="lazy" width="1080" height="2106">
+          </button>
+          <figcaption class="shot-meta"><span><b>06</b>Analyse auswählen</span><span class="shot-tag">Dev-Build</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <button class="shot-frame" type="button" data-caption="07 · Gehirn-Maskottchen" aria-label="Ansicht 07 vergrößern: Gehirn-Maskottchen">
+            <img src="Screenshot_20261128_191239.jpg" alt="TheraRec Dashboard mit rosa Gehirn-Maskottchen und Startknopf" loading="lazy" width="1080" height="2106">
+          </button>
+          <figcaption class="shot-meta"><span><b>07</b>Gehirn-Maskottchen</span><span class="shot-tag">Dev-Build</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <button class="shot-frame" type="button" data-caption="08 · Soforthilfe" aria-label="Ansicht 08 vergrößern: Soforthilfe">
+            <img src="Screenshot_20261128_191246.jpg" alt="TheraRec Dashboard mit Soforthilfe und Telefonseelsorge" loading="lazy" width="1080" height="2106">
+          </button>
+          <figcaption class="shot-meta"><span><b>08</b>Soforthilfe</span><span class="shot-tag">Dev-Build</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <button class="shot-frame" type="button" data-caption="09 · Baum-Maskottchen" aria-label="Ansicht 09 vergrößern: Baum-Maskottchen">
+            <img src="Screenshot_20261128_191252.jpg" alt="TheraRec Dashboard mit grünem Baum-Maskottchen und Startknopf" loading="lazy" width="1080" height="2106">
+          </button>
+          <figcaption class="shot-meta"><span><b>09</b>Baum-Maskottchen</span><span class="shot-tag">Dev-Build</span></figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- =====================================================================
-         [04] EXPANDIERENDE DUNKLE BÜHNE + ANIMIERTE KREISBÖGEN (00:04–00:06)
-         ===================================================================== -->
-    <div class="expand-stage-wrap">
-      <section class="dark-flow-section" id="ablauf" data-chapter="04 / 08 · ABLAUF">
-        <div class="container">
-          <div class="dark-header reveal-up">
-            <span class="index-tag">[04 · SO FUNKTIONIERT ES]</span>
-            <h2>Von der Aufnahme zur eigenen Notiz.</h2>
-            <p>Nach einer Sitzung kann TheraRec die Aufnahme aufbereiten und wichtige Inhalte übersichtlich darstellen. Du entscheidest anschließend selbst, welche Vorschläge du behalten möchtest.</p>
-          </div>
-
-          <div class="radial-steps">
-            <article class="radial-card reveal-up">
-              <div class="radial-dial" aria-hidden="true">
-                <svg viewBox="0 0 120 120">
-                  <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1" stroke-dasharray="2 4" />
-                  <circle class="dial-arc" cx="60" cy="60" r="52" fill="none" stroke="#ffffff" stroke-width="1.6" style="--target-offset: 218;" />
-                </svg>
-                <span class="dial-center-pill">01 / 03</span>
-              </div>
-              <h3>1. Eine Sitzung aufnehmen</h3>
-              <p>Sprich vorher mit deiner Therapeutin oder deinem Therapeuten. Eine Aufnahme darf nur mit dem ausdrücklichen Einverständnis aller Beteiligten starten.</p>
-            </article>
-
-            <article class="radial-card reveal-up delay-1">
-              <div class="radial-dial" aria-hidden="true">
-                <svg viewBox="0 0 120 120">
-                  <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1" stroke-dasharray="2 4" />
-                  <circle class="dial-arc" cx="60" cy="60" r="52" fill="none" stroke="#ffffff" stroke-width="1.6" style="--target-offset: 109;" />
-                </svg>
-                <span class="dial-center-pill">02 / 03</span>
-              </div>
-              <h3>2. Inhalte aufbereiten lassen</h3>
-              <p>Die Audioanalyse erstellt eine Zusammenfassung und kann Themen oder mögliche Aufgaben vorschlagen.</p>
-            </article>
-
-            <article class="radial-card reveal-up delay-2">
-              <div class="radial-dial" aria-hidden="true">
-                <svg viewBox="0 0 120 120">
-                  <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1" stroke-dasharray="2 4" />
-                  <circle class="dial-arc" cx="60" cy="60" r="52" fill="none" stroke="#d8e552" stroke-width="1.8" style="--target-offset: 0;" />
-                </svg>
-                <span class="dial-center-pill">03 / 03</span>
-              </div>
-              <h3>3. Prüfen und übernehmen</h3>
-              <p>Ergebnisse lassen sich in Ruhe durchsehen und bei Bedarf in Aufgaben, Termine oder Notizen übernehmen.</p>
-            </article>
-          </div>
+    <!-- 03 · ABLAUF -->
+    <section class="flow" id="ablauf" aria-labelledby="ablauf-title">
+      <div class="container flow-grid">
+        <div class="flow-intro reveal">
+          <span class="eyebrow"><b>03</b> Ablauf</span>
+          <h2 class="display" id="ablauf-title">Von der Aufnahme zur eigenen Notiz.</h2>
+          <p>Nach einer Sitzung kann TheraRec die Aufnahme aufbereiten und wichtige Inhalte übersichtlich darstellen. Du entscheidest anschließend selbst, welche Vorschläge du behalten möchtest.</p>
+          <span class="flow-note"><i aria-hidden="true">✦</i> Aufnahme nur mit ausdrücklichem Einverständnis aller Beteiligten.</span>
         </div>
-      </section>
-    </div>
+        <ol class="flow-steps">
+          <li class="reveal">
+            <span class="flow-num" aria-hidden="true">1</span>
+            <div>
+              <h3>Eine Sitzung aufnehmen</h3>
+              <p>Sprich vorher mit deiner Therapeutin oder deinem Therapeuten. Eine Aufnahme darf nur mit dem ausdrücklichen Einverständnis aller Beteiligten starten.</p>
+            </div>
+          </li>
+          <li class="reveal" style="--d:.08s">
+            <span class="flow-num" aria-hidden="true">2</span>
+            <div>
+              <h3>Inhalte aufbereiten lassen</h3>
+              <p>Die Audioanalyse erstellt eine Zusammenfassung und kann Themen oder mögliche Aufgaben vorschlagen.</p>
+            </div>
+          </li>
+          <li class="reveal" style="--d:.16s">
+            <span class="flow-num" aria-hidden="true">3</span>
+            <div>
+              <h3>Prüfen und übernehmen</h3>
+              <p>Ergebnisse lassen sich in Ruhe durchsehen und bei Bedarf in Aufgaben, Termine oder Notizen übernehmen.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-    <!-- =====================================================================
-         [05] EIN FIKTIVES BEISPIEL (Zentrierte Papier-Karte wie 00:10)
-         ===================================================================== -->
-    <section class="example-stage" id="beispiel" data-chapter="05 / 08 · BEISPIEL">
+    <!-- 04 · BEISPIEL -->
+    <section class="section section--light" id="beispiel" aria-labelledby="beispiel-title">
       <div class="container example-grid">
-        <div class="example-intro reveal-left">
-          <span class="index-tag">[05 · EIN FIKTIVES BEISPIEL]</span>
-          <h2>Aus einer Sprachnotiz wird eine sortierte Erinnerung.</h2>
+        <div class="example-intro reveal">
+          <span class="eyebrow"><b>04</b> Beispiel</span>
+          <h2 class="display" id="beispiel-title">Aus einer Sprachnotiz wird eine sortierte Erinnerung.</h2>
           <p>So könnte eine Nachbereitung aussehen. Der folgende Inhalt ist ein erfundenes Beispiel und stammt nicht aus einer echten Therapiesitzung.</p>
-          <div class="segmented-switch" role="group" aria-label="Beispielansicht auswählen">
+          <div class="segmented" role="group" aria-label="Beispielansicht auswählen">
             <button type="button" class="seg-btn active" data-example="raw" aria-pressed="true">Sprachnotiz</button>
             <button type="button" class="seg-btn" data-example="summary" aria-pressed="false">Aufbereitet</button>
           </div>
         </div>
 
-        <div class="editorial-sheet reveal-scale" aria-live="polite">
-          <div class="sheet-top">
+        <div class="note-card reveal" style="--d:.12s" aria-live="polite">
+          <div class="note-top">
             <span id="example-label">Fiktive Sprachnotiz</span>
             <span>Beispiel · Vorschau</span>
           </div>
-
-          <div id="example-raw" class="sheet-body">
-            <p style="margin-bottom: 0;">„Ich wollte eigentlich sagen, dass mir die Situation bei der Arbeit noch nachhängt. Ich habe wieder Ja gesagt, obwohl ich eigentlich keine Zeit hatte. Vielleicht könnte ich mir vorher überlegen, wie ich nächstes Mal reagieren möchte.“</p>
+          <div id="example-raw" class="note-body">
+            <p class="quote">„Ich wollte eigentlich sagen, dass mir die Situation bei der Arbeit noch nachhängt. Ich habe wieder Ja gesagt, obwohl ich eigentlich keine Zeit hatte. Vielleicht könnte ich mir vorher überlegen, wie ich nächstes Mal reagieren möchte.“</p>
+            <div class="note-wave" aria-hidden="true">
+              <i style="--h:22%"></i><i style="--h:40%"></i><i style="--h:64%"></i><i style="--h:46%"></i><i style="--h:84%"></i><i style="--h:58%"></i><i style="--h:94%"></i><i style="--h:70%"></i><i style="--h:52%"></i><i style="--h:86%"></i><i style="--h:62%"></i><i style="--h:100%"></i><i style="--h:74%"></i><i style="--h:48%"></i><i style="--h:66%"></i><i style="--h:38%"></i><i style="--h:54%"></i><i style="--h:30%"></i><i style="--h:20%"></i>
+            </div>
           </div>
-
-          <div id="example-summary" class="sheet-body" hidden>
+          <div id="example-summary" class="note-body" hidden>
             <h3>Mögliche Themen</h3>
             <ul>
               <li>Eigene Grenzen bei der Arbeit</li>
               <li>Schwierigkeit, eine Bitte abzulehnen</li>
             </ul>
             <h3>Persönlicher nächster Schritt</h3>
-            <p class="next-step-p">Vor einer ähnlichen Situation eine mögliche Antwort überlegen.</p>
-            <p class="sheet-footnote">Nur ein Vorschlag – du entscheidest, was davon zu dir passt.</p>
+            <p>Vor einer ähnlichen Situation eine mögliche Antwort überlegen.</p>
+            <p class="note-foot">Nur ein Vorschlag – du entscheidest, was davon zu dir passt.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =====================================================================
-         [06] DATENSCHUTZ & ZEICHNENDES VERZWEIGUNGS-DIAGRAMM (00:07)
-         ===================================================================== -->
-    <section class="privacy-editorial" id="datenschutz" data-chapter="06 / 08 · DATENSCHUTZ">
+    <!-- 05 · DATENSCHUTZ -->
+    <section class="section section--dark" id="datenschutz" aria-labelledby="datenschutz-title">
       <div class="container">
-        <div class="privacy-top">
-          <div class="reveal-left">
-            <span class="index-tag">[06 · DATENSCHUTZ]</span>
-            <h2>Was mit deinen Daten passiert</h2>
+        <div class="privacy-head">
+          <div class="reveal">
+            <span class="eyebrow"><b>05</b> Datenschutz</span>
+            <h2 class="display" id="datenschutz-title">Was mit deinen Daten passiert.</h2>
           </div>
-          <p class="reveal-right">In TheraRec können sehr persönliche Inhalte landen. Deshalb ist wichtig, verständlich zu zeigen, wo sie gespeichert und verarbeitet werden. Die konkrete Verarbeitung hängt davon ab, ob die lokale Analyse oder ein Cloud-Dienst genutzt wird.</p>
+          <p class="reveal" style="--d:.12s">In TheraRec können sehr persönliche Inhalte landen. Deshalb ist wichtig, verständlich zu zeigen, wo sie gespeichert und verarbeitet werden. Die konkrete Verarbeitung hängt davon ab, ob die lokale Analyse oder ein Cloud-Dienst genutzt wird.</p>
         </div>
 
-        <!-- Verzweigungs-Diagramm mit animierten SVG-Pfaden -->
-        <div class="schema-box reveal-up">
-          <div class="schema-caption">
-            <span>VERARBEITUNGSWEGE · ARCHITEKTUR-ÜBERSICHT</span>
-            <span>ABHÄNGIG VON DER KONFIGURATION</span>
+        <div class="arch reveal" role="group" aria-label="Verarbeitungswege der Daten">
+          <div class="arch-node arch-base">
+            <span class="arch-tag">Basis</span>
+            <h3>Verschlüsselter Datentresor</h3>
+            <p>Aufzeichnungen und persönliche Inhalte liegen lokal geschützt im App-Speicher auf deinem Gerät.</p>
           </div>
-          <div class="schema-branches">
-            <div class="schema-node">
-              <span class="schema-node-tag">BASIS</span>
-              <h3>Verschlüsselter Datentresor</h3>
-              <p>Aufzeichnungen und persönliche Inhalte liegen lokal geschützt im App-Speicher auf deinem Gerät.</p>
+          <svg class="arch-connector" viewBox="0 0 100 58" preserveAspectRatio="none" fill="none" aria-hidden="true">
+            <path d="M50 0 V18 C50 36 25 34 25 58 M50 0 V18 C50 36 75 34 75 58" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <div class="arch-branches">
+            <div class="arch-node">
+              <span class="arch-tag">Weg A · Lokal</span>
+              <h3>Lokale KI-Verarbeitung</h3>
+              <p>Audioanalyse direkt auf dem Gerät (in der aktuellen Version für Android vorgesehen).</p>
             </div>
-
-            <svg class="schema-connector" viewBox="0 0 80 160" fill="none" aria-hidden="true">
-              <path d="M0 80 H40 V36 H80" stroke="rgba(255,255,255,0.45)" stroke-width="1.4" />
-              <path d="M0 80 H40 V124 H80" stroke="#d8e552" stroke-width="1.4" />
-            </svg>
-
-            <div class="schema-split">
-              <div class="schema-node">
-                <span class="schema-node-tag">WEG A · LOKAL</span>
-                <h3>Lokale KI-Verarbeitung</h3>
-                <p>Audioanalyse direkt auf dem Gerät (in der aktuellen Version für Android vorgesehen).</p>
-              </div>
-              <div class="schema-node">
-                <span class="schema-node-tag">WEG B · OPTIONAL</span>
-                <h3>Cloud-Analyse</h3>
-                <p>Separat konfigurierter Server für die Audioanalyse, wenn kein lokales Modell genutzt wird.</p>
-              </div>
+            <div class="arch-node">
+              <span class="arch-tag arch-tag--alt">Weg B · Optional</span>
+              <h3>Cloud-Analyse</h3>
+              <p>Separat konfigurierter Server für die Audioanalyse, wenn kein lokales Modell genutzt wird.</p>
             </div>
           </div>
         </div>
 
-        <div class="privacy-grid">
-          <div class="privacy-card reveal-up">
+        <div class="privacy-facts">
+          <div class="fact reveal">
+            <span class="fact-num">01</span>
             <strong>Verschlüsselter Datentresor</strong>
             <p>Aufzeichnungen und persönliche Inhalte werden in einem verschlüsselten App-Speicher abgelegt.</p>
           </div>
-          <div class="privacy-card reveal-up delay-1">
+          <div class="fact reveal" style="--d:.06s">
+            <span class="fact-num">02</span>
             <strong>Gerätegestützte Schlüssel</strong>
             <p>Die Schlüsselverwaltung nutzt die Sicherheitsfunktionen des jeweiligen Betriebssystems.</p>
           </div>
-          <div class="privacy-card reveal-up delay-2">
+          <div class="fact reveal" style="--d:.12s">
+            <span class="fact-num">03</span>
             <strong>Lokale KI-Verarbeitung</strong>
             <p>Die lokale Audioanalyse ist in der aktuellen Version für Android vorgesehen.</p>
           </div>
-          <div class="privacy-card reveal-up delay-3">
+          <div class="fact reveal" style="--d:.18s">
+            <span class="fact-num">04</span>
             <strong>Optionale Cloud-Analyse</strong>
             <p>Alternativ kann ein separat konfigurierter Cloud-Dienst für die Audioanalyse eingebunden werden.</p>
           </div>
         </div>
 
-        <div class="transparency-bar reveal-up delay-2">
-          <strong>Transparenz-Hinweis:</strong> Bei einer Cloud-Analyse werden Audiodaten an den dafür konfigurierten Server übertragen. Die Daten verlassen dabei das Gerät. Welche Infrastruktur zum Einsatz kommt, hängt von der Bereitstellung ab. TheraRec ist deshalb nicht pauschal als vollständig offline zu verstehen.
-        </div>
+        <p class="transparency reveal"><strong>Transparenz-Hinweis:</strong> Bei einer Cloud-Analyse werden Audiodaten an den dafür konfigurierten Server übertragen. Die Daten verlassen dabei das Gerät. Welche Infrastruktur zum Einsatz kommt, hängt von der Bereitstellung ab. TheraRec ist deshalb nicht pauschal als vollständig offline zu verstehen.</p>
       </div>
     </section>
 
-    <!-- =====================================================================
-         [07] STAND DER ENTWICKLUNG & ÜBER DAS PROJEKT
-         ===================================================================== -->
-    <section class="roadmap-editorial" id="entwicklung" data-chapter="07 / 08 · ENTWICKLUNG & PROJEKT">
+    <!-- 06 · ENTWICKLUNG & PROJEKT -->
+    <section class="section section--light" id="entwicklung" aria-labelledby="entwicklung-title">
       <div class="container">
-        <div class="reveal-up">
-          <span class="index-tag">[07 · STAND DER ENTWICKLUNG]</span>
-          <h2>Was schon funktioniert – und was noch ansteht.</h2>
-          <p class="roadmap-lead">Ich entwickle TheraRec Schritt für Schritt weiter. Die gezeigten Screenshots stammen aus Testversionen; vor einer Veröffentlichung müssen Abläufe und Datenschutz weiter geprüft werden.</p>
+        <div class="roadmap-head">
+          <div class="reveal">
+            <span class="eyebrow"><b>06</b> Entwicklung</span>
+            <h2 class="display" id="entwicklung-title">Was schon funktioniert – und was noch ansteht.</h2>
+          </div>
+          <p class="reveal" style="--d:.12s">Ich entwickle TheraRec Schritt für Schritt weiter. Die gezeigten Screenshots stammen aus Testversionen; vor einer Veröffentlichung müssen Abläufe und Datenschutz weiter geprüft werden.</p>
         </div>
 
-        <div class="roadmap-cols">
-          <article class="roadmap-card reveal-up">
+        <div class="roadmap-grid">
+          <article class="roadmap-card reveal" data-num="01">
             <span class="step-pill">Aktuell</span>
             <h3>Kernfunktionen stehen</h3>
             <p>Aufnahmen, KI-gestützte Nachbereitung, Kalender, Aufgaben und ein persönliches Archiv laufen bereits in den aktuellen Test-Builds.</p>
           </article>
-          <article class="roadmap-card reveal-up delay-1">
+          <article class="roadmap-card reveal" data-num="02" style="--d:.1s">
             <span class="step-pill">Nächste Schritte</span>
             <h3>Stabilität &amp; Feinschliff</h3>
             <p>Vor einer öffentlichen Version stehen Fehlerbehebung, klare Einwilligungsprozesse und die Absicherung des Betriebs an erster Stelle.</p>
           </article>
-          <article class="roadmap-card reveal-up delay-2">
+          <article class="roadmap-card reveal" data-num="03" style="--d:.2s">
             <span class="step-pill">Austausch</span>
             <h3>Rückmeldungen sammeln</h3>
             <p>Ich freue mich über konkrete Hinweise von Menschen, Fachpersonen und Organisationen. Ideen und Fehler kannst du direkt auf GitHub melden.</p>
           </article>
         </div>
-      </div>
-    </section>
 
-    <section class="creator-editorial" id="ich">
-      <div class="container creator-wrap">
-        <div class="creator-photo-frame reveal-left">
-          <img src="https://avatars.githubusercontent.com/u/203149953?v=4" alt="GitHub-Profilbild von Nicholas Wiedemann" loading="lazy">
-          <span class="color-tile tile-lime" aria-hidden="true"></span>
-        </div>
-        <div class="creator-text reveal-right">
-          <span class="index-tag">[HINTER THERAREC]</span>
-          <h2>Ein unabhängiges Projekt – entwickelt von mir.</h2>
-          <p>Ich bin Nicholas und entwickle TheraRec eigenständig. Mich beschäftigt, wie Menschen wichtige Gedanken aus ihrer Therapie im Alltag festhalten und wiederfinden können. Daraus ist dieses Projekt entstanden.</p>
-          <p>Ich teile den Entwicklungsstand bewusst früh: Die App ist noch nicht veröffentlicht, und vieles wird weiter verbessert. Wenn du Fragen, Ideen oder fachliche Hinweise hast, freue ich mich auf den Austausch.</p>
-          <a class="pill-button-ghost" href="https://github.com/NicholasWiedemann" style="margin-top: 8px;">Mein GitHub-Profil ansehen ↗</a>
+        <div class="creator reveal">
+          <div class="creator-photo" role="img" aria-label="Monogramm von Nicholas Wiedemann">
+            <span class="creator-mono" aria-hidden="true">N</span>
+          </div>
+          <div class="creator-copy">
+            <span class="eyebrow eyebrow--plain">Hinter TheraRec</span>
+            <h2>Ein unabhängiges Projekt – entwickelt von mir.</h2>
+            <p>Ich bin Nicholas und entwickle TheraRec eigenständig. Mich beschäftigt, wie Menschen wichtige Gedanken aus ihrer Therapie im Alltag festhalten und wiederfinden können. Daraus ist dieses Projekt entstanden.</p>
+            <p>Ich teile den Entwicklungsstand bewusst früh: Die App ist noch nicht veröffentlicht, und vieles wird weiter verbessert. Wenn du Fragen, Ideen oder fachliche Hinweise hast, freue ich mich auf den Austausch.</p>
+            <a class="btn btn--ghost-dark" href="https://github.com/NicholasWiedemann">Mein GitHub-Profil ansehen <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- =====================================================================
-         [08] HÄUFIGE FRAGEN & ABSCHLUSS
-         ===================================================================== -->
-    <section class="faq-editorial" id="faq" data-chapter="08 / 08 · HÄUFIGE FRAGEN">
-      <div class="container faq-split">
-        <div class="reveal-left">
-          <span class="index-tag">[08 · HÄUFIGE FRAGEN]</span>
-          <h2>Was du vielleicht noch wissen möchtest.</h2>
+    <!-- 07 · HÄUFIGE FRAGEN -->
+    <section class="section section--dark" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-grid">
+        <div class="faq-intro reveal">
+          <span class="eyebrow"><b>07</b> Häufige Fragen</span>
+          <h2 class="display" id="faq-title">Was du vielleicht noch wissen möchtest.</h2>
           <p>Ein paar Dinge sind noch offen. Ich möchte das lieber klar sagen, statt schon Versprechen für eine fertige App zu machen.</p>
         </div>
 
-        <div class="faq-items reveal-right">
-          <details>
-            <summary>Wann kann ich TheraRec nutzen? <span class="faq-plus" aria-hidden="true">+</span></summary>
-            <p>Aktuell gibt es eine interne Entwicklungsversion. Ein Veröffentlichungstermin steht noch nicht fest.</p>
+        <div class="faq-list reveal" style="--d:.12s">
+          <details class="faq-item" open>
+            <summary>Wann kann ich TheraRec nutzen? <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+            <div class="faq-answer"><p>Aktuell gibt es eine interne Entwicklungsversion. Ein Veröffentlichungstermin steht noch nicht fest.</p></div>
           </details>
-          <details>
-            <summary>Was wird die App kosten? <span class="faq-plus" aria-hidden="true">+</span></summary>
-            <p>Ein endgültiges Preismodell gibt es noch nicht. Mein Ziel ist eine kostenlose Nutzung, die möglichst durch Partner oder Organisationen finanziert wird.</p>
+          <details class="faq-item">
+            <summary>Was wird die App kosten? <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+            <div class="faq-answer"><p>Ein endgültiges Preismodell gibt es noch nicht. Mein Ziel ist eine kostenlose Nutzung, die möglichst durch Partner oder Organisationen finanziert wird.</p></div>
           </details>
-          <details>
-            <summary>Für welche Geräte ist TheraRec gedacht? <span class="faq-plus" aria-hidden="true">+</span></summary>
-            <p>Die hier gezeigten Screenshots stammen aus einem Android-Testbuild. Welche Plattformen zum ersten öffentlichen Start unterstützt werden, ist noch nicht abschließend festgelegt.</p>
+          <details class="faq-item">
+            <summary>Für welche Geräte ist TheraRec gedacht? <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+            <div class="faq-answer"><p>Die hier gezeigten Screenshots stammen aus einem Android-Testbuild. Welche Plattformen zum ersten öffentlichen Start unterstützt werden, ist noch nicht abschließend festgelegt.</p></div>
           </details>
-          <details>
-            <summary>Was passiert, wenn ich mein Handy verliere? <span class="faq-plus" aria-hidden="true">+</span></summary>
-            <p>Ein endgültiger Backup- und Wiederherstellungsprozess ist noch nicht festgelegt. Deshalb möchte ich aktuell keine Zusage machen, dass lokale Daten auf einem neuen Gerät wiederhergestellt werden können.</p>
+          <details class="faq-item">
+            <summary>Was passiert, wenn ich mein Handy verliere? <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+            <div class="faq-answer"><p>Ein endgültiger Backup- und Wiederherstellungsprozess ist noch nicht festgelegt. Deshalb möchte ich aktuell keine Zusage machen, dass lokale Daten auf einem neuen Gerät wiederhergestellt werden können.</p></div>
           </details>
-          <details>
-            <summary>Kann TheraRec eine Therapie oder Hilfe in einer Krise ersetzen? <span class="faq-plus" aria-hidden="true">+</span></summary>
-            <p>Nein. TheraRec ist ein Werkzeug zum Festhalten und Organisieren persönlicher Inhalte. Die App stellt keine Diagnosen und ist kein Krisendienst oder Ersatz für professionelle Unterstützung.</p>
+          <details class="faq-item">
+            <summary>Kann TheraRec eine Therapie oder Hilfe in einer Krise ersetzen? <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+            <div class="faq-answer"><p>Nein. TheraRec ist ein Werkzeug zum Festhalten und Organisieren persönlicher Inhalte. Die App stellt keine Diagnosen und ist kein Krisendienst oder Ersatz für professionelle Unterstützung.</p></div>
           </details>
         </div>
       </div>
     </section>
 
-    <section class="closing-editorial">
-      <div class="container">
-        <div class="closing-box reveal-scale">
-          <div>
-            <h2>Du hast eine Idee oder möchtest Feedback geben?</h2>
-            <p>Fehler, Fragen und Vorschläge kannst du direkt im öffentlichen GitHub-Repository teilen.</p>
-          </div>
-          <a class="pill-button" href="https://github.com/NicholasWiedemann/TheraRecWeb/issues">Feedback auf GitHub geben ↗</a>
+    <!-- ABSCHLUSS -->
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="container closing-grid">
+        <div class="closing-copy reveal">
+          <span class="eyebrow eyebrow--plain">Austausch</span>
+          <h2 class="display" id="closing-title">Du hast eine Idee oder möchtest Feedback geben?</h2>
+          <p>Fehler, Fragen und Vorschläge kannst du direkt im öffentlichen GitHub-Repository teilen.</p>
+          <a class="btn btn--peach" href="https://github.com/NicholasWiedemann/TheraRecWeb/issues">Feedback auf GitHub geben <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+        <div class="closing-art reveal" style="--d:.12s" aria-hidden="true">
+          <img src="assets/couch-hero.webp" width="1037" height="369" alt="" loading="lazy" decoding="async">
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
+  <footer class="site-footer">
     <div class="container footer-row">
-      <span>THERAREC · EIN UNABHÄNGIGES PROJEKT VON NICHOLAS WIEDEMANN</span>
-      <span>DEMO-STAND: 05.12.2026</span>
+      <div class="footer-brand">
+        <strong>TheraRec</strong>
+        <span>Ein unabhängiges Projekt von Nicholas Wiedemann</span>
+      </div>
+      <span>Demo-Stand: 05.12.2026</span>
       <div class="footer-links">
-        <a href="https://github.com/NicholasWiedemann/TheraRecWeb/issues">FEEDBACK</a> ·
-        <a href="https://github.com/NicholasWiedemann">GITHUB ↗</a>
+        <a href="https://github.com/NicholasWiedemann/TheraRecWeb/issues">Feedback</a>
+        <a href="https://github.com/NicholasWiedemann">GitHub ↗</a>
       </div>
     </div>
   </footer>
 
-  <!-- Lightbox für vergrößerte Ansicht der Dev-Screenshots -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vergrößerte Screenshot-Ansicht">
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vergrößerte Screenshot-Ansicht" aria-hidden="true">
     <div class="lightbox-inner">
-      <button class="lightbox-close" type="button" id="lightbox-close" aria-label="Schließen">SCHLIESSEN ×</button>
-      <img id="lightbox-img" src="" alt="">
+      <button class="lightbox-close" type="button" id="lightbox-close" aria-label="Schließen">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M2.5 2.5l11 11M13.5 2.5l-11 11"/></svg>
+      </button>
+      <img id="lightbox-img" alt="">
       <div class="lightbox-caption" id="lightbox-caption"></div>
     </div>
   </div>
 
-  <script>
-    // 1. Hero-Einflug-Sequenz beim Laden (wie 00:00 -> 00:02 im Video)
-    window.addEventListener('DOMContentLoaded', () => {
-      const heroStage = document.querySelector('.hero-stage');
-      const orbitItems = document.querySelectorAll('.orbit-item');
-      requestAnimationFrame(() => {
-        heroStage.classList.add('is-loaded');
-        orbitItems.forEach(item => item.classList.add('is-landed'));
-      });
-    });
-
-    // 2. Scroll-Reveal Observer für alle einfliegenden Elemente, Linien & SVG-Bögen
-    const revealTargets = document.querySelectorAll(
-      '.reveal-up, .reveal-left, .reveal-right, .reveal-scale, .shot-card, .radial-card, .schema-box'
-    );
-
-    const revealObserver = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-in');
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
-
-    revealTargets.forEach(el => revealObserver.observe(el));
-
-    // 3. Scroll-Engine: Parallax, Seitenfortschritt und SVG-Flugbahnen.
-    const parallaxEls = document.querySelectorAll('[data-parallax-speed]');
-    const darkStage = document.querySelector('.dark-flow-section');
-    const progressFill = document.getElementById('page-progress-fill');
-    const flightPaths = document.querySelectorAll('.flight-trace');
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const cinemaWorld = document.getElementById('cinema-world');
-    const cinemaFrames = Array.from(document.querySelectorAll('[data-film-frame]'));
-    const cinemaRouteIds = [
-      { id: 'cinema-route-one', start: 0.00, end: 0.38 },
-      { id: 'cinema-route-two', start: 0.28, end: 0.73 },
-      { id: 'cinema-route-three', start: 0.62, end: 1.00 }
-    ];
-    const cinemaRouteBead = document.getElementById('cinema-route-bead');
-    const cinemaCaptionKicker = document.getElementById('cinema-caption-kicker');
-    const cinemaCaptionCount = document.getElementById('cinema-caption-count');
-    const heroSection = document.querySelector('.hero-stage');
-    const gallerySection = document.querySelector('.builds-section');
-    const galleryStrip = document.getElementById('screenshot-strip');
-    const darkWrap = document.querySelector('.expand-stage-wrap');
-    const exampleSection = document.querySelector('.example-stage');
-    const privacySection = document.querySelector('.privacy-editorial');
-
-    const filmKeyframes = {
-      one: [
-        [0.00, -18, 72, -24, .48, 0], [0.045, 12, 57, -15, .86, .34],
-        [.14, 86, 34, 18, .92, .30], [.22, 111, 18, 28, .62, 0]
-      ],
-      two: [
-        [.15, 118, 72, 22, .58, 0], [.25, 82, 57, 14, .88, .31],
-        [.40, 17, 47, -11, 1.0, .34], [.52, -18, 27, -25, .66, 0]
-      ],
-      three: [
-        [.46, -18, 80, -22, .55, 0], [.58, 17, 55, -12, .92, .32],
-        [.73, 84, 39, 14, .96, .31], [.82, 116, 22, 25, .62, 0]
-      ],
-      four: [
-        [.70, 116, 70, 24, .58, 0], [.81, 80, 52, 13, .90, .30],
-        [.94, 13, 43, -13, 1.0, .32], [1.00, -18, 28, -24, .68, 0]
-      ]
-    };
-
-    const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
-    const smooth = value => {
-      const t = clamp(value, 0, 1);
-      return t * t * (3 - 2 * t);
-    };
-    const lerp = (a, b, t) => a + (b - a) * t;
-
-    const sampleFilm = (frames, progress) => {
-      if (progress <= frames[0][0]) return frames[0].slice(1);
-      for (let i = 1; i < frames.length; i++) {
-        if (progress <= frames[i][0]) {
-          const a = frames[i - 1], b = frames[i];
-          const t = smooth((progress - a[0]) / (b[0] - a[0]));
-          return a.slice(1).map((value, index) => lerp(value, b[index + 1], t));
-        }
-      }
-      return frames[frames.length - 1].slice(1);
-    };
-
-    const sectionProgress = (section, scrollY, vh) => {
-      if (!section) return 0;
-      const top = section.getBoundingClientRect().top + scrollY;
-      const span = Math.max(1, section.offsetHeight - vh);
-      return clamp((scrollY - top) / span, 0, 1);
-    };
-
-    const updateFilmWorld = (pageProgress, scrollY, vh) => {
-      if (reduceMotion || !cinemaWorld) return;
-      const drift = pageProgress * Math.PI * 2;
-      cinemaWorld.style.setProperty('--film-rotation', `${(pageProgress * 42 - 18).toFixed(2)}deg`);
-      cinemaWorld.style.setProperty('--film-portal-scale', (0.88 + Math.sin(drift * 1.2) * 0.055 + pageProgress * 0.12).toFixed(4));
-      cinemaWorld.style.setProperty('--portal-opacity', (0.18 + Math.sin(drift + 0.8) * 0.07).toFixed(3));
-      cinemaWorld.style.setProperty('--grid-y', `${(pageProgress - .5) * -150}px`);
-      document.body.style.setProperty('--film-glow-x', `${50 + Math.sin(drift * .8) * 24}%`);
-      document.body.style.setProperty('--film-glow-y', `${48 + Math.cos(drift * .7) * 19}%`);
-      document.body.style.setProperty('--film-bg-x', `${Math.sin(drift) * 18}px`);
-      document.body.style.setProperty('--film-bg-y', `${Math.cos(drift * .8) * 24}px`);
-
-      cinemaFrames.forEach(frame => {
-        const name = frame.dataset.filmFrame;
-        const values = sampleFilm(filmKeyframes[name], pageProgress);
-        const [x, y, rz, scale, alpha] = values;
-        const depth = name === 'two' || name === 'four' ? 110 : -80;
-        const tilt = Math.sin(pageProgress * Math.PI * 3 + name.length) * 8;
-        frame.style.setProperty('--film-x', `${(x / 100 * window.innerWidth).toFixed(1)}px`);
-        frame.style.setProperty('--film-y', `${(y / 100 * vh).toFixed(1)}px`);
-        frame.style.setProperty('--film-z', `${depth}px`);
-        frame.style.setProperty('--film-rx', `${tilt.toFixed(2)}deg`);
-        frame.style.setProperty('--film-ry', `${(Math.cos(pageProgress * Math.PI * 2 + name.length) * 9).toFixed(2)}deg`);
-        frame.style.setProperty('--film-rz', `${rz.toFixed(2)}deg`);
-        frame.style.setProperty('--film-scale', scale.toFixed(3));
-        frame.style.setProperty('--film-alpha', alpha.toFixed(3));
-      });
-
-      let activeRoute = cinemaRouteIds[0];
-      cinemaRouteIds.forEach(route => {
-        const path = document.getElementById(route.id);
-        const routeProgress = clamp((pageProgress - route.start) / (route.end - route.start), 0, 1);
-        if (path) path.style.strokeDashoffset = String(1 - routeProgress);
-        if (pageProgress >= route.start && pageProgress <= route.end) activeRoute = route;
-        if (route.id === activeRoute.id && path && cinemaRouteBead) {
-          const length = path.getTotalLength();
-          const point = path.getPointAtLength(length * routeProgress);
-          cinemaRouteBead.style.left = `${point.x / 10}vw`;
-          cinemaRouteBead.style.top = `${point.y / 10}vh`;
-          cinemaRouteBead.style.opacity = routeProgress > .015 && routeProgress < .99 ? '.9' : '0';
-        }
-      });
-
-      const captions = [
-        [0, .11, 'THERAREC · EIN GEDANKE', '01 — 09'],
-        [.11, .23, 'KAPITEL 02 · DIE IDEE', '02 — 09'],
-        [.23, .36, 'KAPITEL 03 · EINBLICKE', '03 — 09'],
-        [.36, .49, 'KAPITEL 04 · DER ABLAUF', '04 — 09'],
-        [.49, .60, 'KAPITEL 05 · SORTIEREN', '05 — 09'],
-        [.60, .73, 'KAPITEL 06 · VERTRAUEN', '06 — 09'],
-        [.73, .84, 'KAPITEL 07 · ENTWICKLUNG', '07 — 09'],
-        [.84, .92, 'KAPITEL 08 · DAHINTER', '08 — 09'],
-        [.92, 1.01, 'THERAREC · WEITERDENKEN', '09 — 09']
-      ];
-      const caption = captions.find(item => pageProgress >= item[0] && pageProgress < item[1]) || captions[captions.length - 1];
-      if (cinemaCaptionKicker) cinemaCaptionKicker.textContent = caption[2];
-      if (cinemaCaptionCount) cinemaCaptionCount.textContent = caption[3];
-      cinemaWorld.style.setProperty('--caption-x', `${Math.sin(drift * .65) * 14}px`);
-      cinemaWorld.style.setProperty('--caption-y', `${Math.cos(drift * .55) * 8}px`);
-    };
-
-    const updateDirectedScenes = (scrollY, vh) => {
-      if (reduceMotion) return;
-
-      // Whole-section camera movement: each chapter drifts through a shared 3D space.
-      const sceneSections = document.querySelectorAll('.editorial-section, .privacy-editorial, .roadmap-editorial, .creator-editorial, .faq-editorial, .closing-editorial');
-      sceneSections.forEach((section, index) => {
-        const target = section.querySelector(':scope > .container');
-        if (!target) return;
-        if (!target.classList.contains('cinema-camera-target')) target.classList.add('cinema-camera-target');
-        const rect = section.getBoundingClientRect();
-        const progress = clamp((vh * .82 - rect.top) / (rect.height + vh * .56), 0, 1);
-        const wave = Math.sin(progress * Math.PI * 2 + index * .64);
-        const depth = Math.sin(progress * Math.PI);
-        target.style.setProperty('--camera-x', `${(wave * 16).toFixed(2)}px`);
-        target.style.setProperty('--camera-y', `${((.5 - progress) * 48 + Math.cos(progress * Math.PI * 2 + index) * 8).toFixed(2)}px`);
-        target.style.setProperty('--camera-scale', (0.985 + depth * .022).toFixed(4));
-        target.style.setProperty('--camera-rx', `${(Math.cos(progress * Math.PI * 2 + index * .5) * 1.45).toFixed(2)}deg`);
-        target.style.setProperty('--camera-ry', `${(wave * 1.75).toFixed(2)}deg`);
-        target.style.setProperty('--camera-rz', `${(wave * .32).toFixed(2)}deg`);
-        target.style.setProperty('--camera-blur', `${(Math.abs(progress - .5) * .7).toFixed(2)}px`);
-      });
-
-      // Hero camera: the orbit and central message move as one opening shot.
-      if (heroSection) {
-        const p = sectionProgress(heroSection, scrollY, vh);
-        const smoothP = smooth(p);
-        heroSection.style.setProperty('--hero-progress', smoothP.toFixed(4));
-        heroSection.style.setProperty('--hero-camera-x', `${(Math.sin(smoothP * Math.PI) * -3.2).toFixed(2)}deg`);
-        heroSection.style.setProperty('--hero-camera-scale', (1 + smoothP * .075).toFixed(4));
-        heroSection.style.setProperty('--hero-halo-opacity', (0.34 + smoothP * .5).toFixed(3));
-        heroSection.style.setProperty('--hero-halo-scale', (1 + smoothP * .35).toFixed(3));
-        const orbit = heroSection.querySelector('.orbit-wrapper');
-        if (orbit) {
-          orbit.style.setProperty('--hero-ring-rotation', `${(smoothP * 38).toFixed(2)}deg`);
-          orbit.style.setProperty('--hero-ring-scale', (1 + smoothP * .24).toFixed(3));
-          orbit.style.setProperty('--hero-copy-y', `${(-smoothP * 116).toFixed(2)}px`);
-          orbit.style.setProperty('--hero-copy-scale', (1 - smoothP * .16).toFixed(4));
-          orbit.style.setProperty('--hero-copy-opacity', (1 - smoothP * .76).toFixed(3));
-          orbit.style.setProperty('--hero-copy-blur', `${(smoothP * 5).toFixed(2)}px`);
-          orbit.style.setProperty('--hero-item-x', `${(smoothP * 54).toFixed(2)}px`);
-          orbit.style.setProperty('--hero-item-y', `${(-smoothP * 36).toFixed(2)}px`);
-          orbit.style.setProperty('--hero-item-scale', (1 + smoothP * .12).toFixed(4));
-          orbit.style.setProperty('--hero-item-rotate', `${(smoothP * 8).toFixed(2)}deg`);
-        }
-      }
-
-      // The gallery is a continuous horizontal camera move, driven by vertical scroll.
-      if (gallerySection && galleryStrip) {
-        const p = smooth(sectionProgress(gallerySection, scrollY, vh));
-        galleryStrip.style.setProperty('--gallery-film-x', `${(-p * Math.min(720, window.innerWidth * .66)).toFixed(2)}px`);
-        galleryStrip.style.setProperty('--gallery-film-y', `${(Math.sin(p * Math.PI) * -12).toFixed(2)}px`);
-        galleryStrip.style.setProperty('--gallery-image-scale', (1 + Math.sin(p * Math.PI) * .045).toFixed(4));
-      }
-
-      // Dark workflow stage: the three steps fan out like one connected sequence.
-      if (darkWrap) {
-        const p = smooth(sectionProgress(darkWrap, scrollY, vh));
-        const dark = darkWrap.querySelector('.dark-flow-section');
-        if (dark) {
-          dark.style.setProperty('--dark-camera-x', `${(Math.sin(p * Math.PI) * -1.7).toFixed(2)}deg`);
-          dark.style.setProperty('--dark-camera-scale', (1 + Math.sin(p * Math.PI) * .022).toFixed(4));
-          dark.style.setProperty('--dark-header-y', `${(-p * 34).toFixed(2)}px`);
-          dark.style.setProperty('--dark-header-opacity', (1 - p * .18).toFixed(3));
-          dark.style.setProperty('--steps-tilt', `${(Math.sin(p * Math.PI) * -3.5).toFixed(2)}deg`);
-          dark.style.setProperty('--steps-y', `${(p * -26).toFixed(2)}px`);
-          dark.style.setProperty('--dark-light-opacity', (.18 + Math.sin(p * Math.PI) * .27).toFixed(3));
-          dark.style.setProperty('--dark-light-x', `${20 + p * 60}%`);
-          dark.style.setProperty('--dark-light-y', `${(p - .5) * 70}px`);
-          dark.querySelectorAll('.radial-card').forEach((card, index) => {
-            const spread = (index - 1) * p * 24;
-            card.style.setProperty('--step-x', `${spread.toFixed(2)}px`);
-            card.style.setProperty('--step-y', `${(Math.sin(p * Math.PI + index * .6) * -12).toFixed(2)}px`);
-            card.style.setProperty('--step-z', `${(Math.sin(p * Math.PI) * 48).toFixed(2)}px`);
-            card.style.setProperty('--step-ry', `${((index - 1) * p * 5).toFixed(2)}deg`);
-            card.style.setProperty('--step-scale', (1 + Math.sin(p * Math.PI) * .035).toFixed(4));
-          });
-        }
-      }
-
-      // Example sheet changes perspective as the camera moves from narration to content.
-      if (exampleSection) {
-        const p = smooth(sectionProgress(exampleSection, scrollY, vh));
-        const intro = exampleSection.querySelector('.example-intro');
-        const sheet = exampleSection.querySelector('.editorial-sheet');
-        if (intro) {
-          intro.style.setProperty('--example-intro-x', `${(-p * 34).toFixed(2)}px`);
-          intro.style.setProperty('--example-intro-y', `${(-p * 22).toFixed(2)}px`);
-          intro.style.setProperty('--example-intro-scale', (1 - p * .055).toFixed(4));
-          intro.style.setProperty('--example-intro-opacity', (1 - p * .22).toFixed(3));
-          intro.style.setProperty('--example-intro-blur', `${(p * 1.3).toFixed(2)}px`);
-        }
-        if (sheet) {
-          sheet.style.setProperty('--sheet-x', `${(p * 18).toFixed(2)}px`);
-          sheet.style.setProperty('--sheet-y', `${(Math.sin(p * Math.PI) * -18).toFixed(2)}px`);
-          sheet.style.setProperty('--sheet-rotate', `${(p * -5.5).toFixed(2)}deg`);
-          sheet.style.setProperty('--sheet-tilt', `${(Math.sin(p * Math.PI) * 2).toFixed(2)}deg`);
-          sheet.style.setProperty('--sheet-scale', (1 + Math.sin(p * Math.PI) * .055).toFixed(4));
-        }
-      }
-
-      // Privacy architecture approaches the viewer and then opens back into the page.
-      if (privacySection) {
-        const schema = privacySection.querySelector('.schema-box');
-        if (schema) {
-          const p = smooth(sectionProgress(privacySection, scrollY, vh));
-          schema.style.setProperty('--schema-x', `${((.5 - p) * 22).toFixed(2)}px`);
-          schema.style.setProperty('--schema-y', `${(Math.sin(p * Math.PI) * -14).toFixed(2)}px`);
-          schema.style.setProperty('--schema-rotate', `${((.5 - p) * 3.2).toFixed(2)}deg`);
-          schema.style.setProperty('--schema-scale', (1 + Math.sin(p * Math.PI) * .045).toFixed(4));
-        }
-      }
-    };
-    let ticking = false;
-
-    const updateFlightPaths = (pageProgress) => {
-      if (reduceMotion) return;
-
-      flightPaths.forEach(path => {
-        const delay = parseFloat(path.dataset.delay || '0');
-        const routeProgress = clamp((pageProgress - delay) / (1 - delay), 0, 1);
-        path.style.strokeDashoffset = String(1 - routeProgress);
-
-        const token = document.querySelector(`[data-flight="${path.id}"]`);
-        if (!token) return;
-
-        const length = path.getTotalLength();
-        const distance = length * routeProgress;
-        const point = path.getPointAtLength(distance);
-        const sampleDistance = clamp(distance + (routeProgress < 0.98 ? 2 : -2), 0, length);
-        const nextPoint = path.getPointAtLength(sampleDistance);
-        const angle = Math.atan2(nextPoint.y - point.y, nextPoint.x - point.x) * (180 / Math.PI);
-        const visible = routeProgress > 0.015 && routeProgress < 0.985;
-
-        token.style.left = `${point.x}%`;
-        token.style.top = `${point.y}%`;
-        token.style.transform = `translate(-50%, -50%) rotate(${angle.toFixed(1)}deg)`;
-        token.style.opacity = visible ? String(Math.min(0.82, 0.24 + Math.min(routeProgress, 1 - routeProgress) * 2.2)) : '0';
-      });
-    };
-
-    const updateScrollMotion = () => {
-      const scrollY = window.scrollY;
-      const vh = window.innerHeight;
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
-      const pageProgress = clamp(scrollY / maxScroll, 0, 1);
-
-      if (progressFill) progressFill.style.transform = `scaleX(${pageProgress.toFixed(4)})`;
-
-      parallaxEls.forEach(el => {
-        const speed = parseFloat(el.dataset.parallaxSpeed || '0');
-        const rect = el.getBoundingClientRect();
-        const centerOffset = (rect.top + rect.height / 2) - vh / 2;
-        const shift = clamp(centerOffset * speed * -0.75, -125, 125);
-        el.style.setProperty('--parallax-y', `${shift.toFixed(1)}px`);
-        if (el.classList.contains('bg-float-tile')) {
-          el.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
-        }
-      });
-
-      updateFlightPaths(pageProgress);
-      updateFilmWorld(pageProgress, scrollY, vh);
-      updateDirectedScenes(scrollY, vh);
-
-      if (darkStage) {
-        const rect = darkStage.getBoundingClientRect();
-        darkStage.classList.toggle('is-expanded', rect.top < vh * 0.68 && rect.bottom > vh * 0.22);
-      }
-
-      ticking = false;
-    };
-
-    const requestScrollUpdate = () => {
-      if (!ticking) {
-        requestAnimationFrame(updateScrollMotion);
-        ticking = true;
-      }
-    };
-
-    window.addEventListener('scroll', requestScrollUpdate, { passive: true });
-    window.addEventListener('resize', requestScrollUpdate, { passive: true });
-    updateScrollMotion();
-
-    // 4. Vollbild-Menü
-    const menuOpen = document.getElementById('menu-open');
-    const menuClose = document.getElementById('menu-close');
-    const menuOverlay = document.getElementById('menu-overlay');
-
-    const toggleMenu = (open) => {
-      menuOverlay.classList.toggle('open', open);
-      menuOpen.setAttribute('aria-expanded', String(open));
-      document.body.style.overflow = open ? 'hidden' : '';
-    };
-
-    menuOpen.addEventListener('click', () => toggleMenu(true));
-    menuClose.addEventListener('click', () => toggleMenu(false));
-    menuOverlay.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => toggleMenu(false));
-    });
-
-    // 5. Umschalter für das fiktive Vorher-/Nachher-Beispiel
-    const segButtons = document.querySelectorAll('.seg-btn');
-    const exampleRaw = document.getElementById('example-raw');
-    const exampleSummary = document.getElementById('example-summary');
-    const exampleLabel = document.getElementById('example-label');
-
-    segButtons.forEach(btn => btn.addEventListener('click', () => {
-      const showSummary = btn.dataset.example === 'summary';
-      exampleRaw.hidden = showSummary;
-      exampleSummary.hidden = !showSummary;
-      exampleLabel.textContent = showSummary ? 'Mögliche Zusammenfassung' : 'Fiktive Sprachnotiz';
-      segButtons.forEach(item => {
-        const active = item === btn;
-        item.classList.toggle('active', active);
-        item.setAttribute('aria-pressed', String(active));
-      });
-    }));
-
-    // 6. Galerie Scroll-Buttons
-    const strip = document.getElementById('screenshot-strip');
-    document.getElementById('scroll-left').addEventListener('click', () => {
-      strip.scrollBy({ left: -300, behavior: 'smooth' });
-    });
-    document.getElementById('scroll-right').addEventListener('click', () => {
-      strip.scrollBy({ left: 300, behavior: 'smooth' });
-    });
-
-    // 7. Lightbox für Screenshots & Orbit-Karten
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const lightboxCaption = document.getElementById('lightbox-caption');
-    const closeLightbox = () => lightbox.classList.remove('open');
-
-    const openLightbox = (src, caption) => {
-      lightboxImg.src = src;
-      lightboxImg.alt = caption;
-      lightboxCaption.textContent = caption + ' (Development Build – nicht final)';
-      lightbox.classList.add('open');
-    };
-
-    document.querySelectorAll('.shot-frame img').forEach(img => {
-      img.addEventListener('click', () => openLightbox(img.src, img.alt));
-    });
-
-    document.querySelectorAll('.orbit-shot').forEach(card => {
-      card.addEventListener('click', () => openLightbox(card.dataset.zoom, card.dataset.caption));
-    });
-
-    document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        if (lightbox.classList.contains('open')) closeLightbox();
-        if (menuOverlay.classList.contains('open')) toggleMenu(false);
-      }
-    });
-
-    // 8. Kapitel-Tracker für den unteren Dock & die rechte Scroll-Skala
-    const chapters = document.querySelectorAll('[data-chapter]');
-    const dockCounter = document.getElementById('dock-counter');
-    const railDots = document.querySelectorAll('.rail-dot');
-
-    const chapterObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          dockCounter.textContent = entry.target.dataset.chapter;
-          const idx = Array.from(chapters).indexOf(entry.target);
-          railDots.forEach((dot, i) => dot.classList.toggle('active', i === idx));
-        }
-      });
-    }, { rootMargin: '-35% 0px -45% 0px' });
-
-    chapters.forEach(sec => chapterObserver.observe(sec));
-  </script>
+  <script src="assets/site.js"></script>
 </body>
 </html>
